@@ -348,6 +348,57 @@ html:not(.motion) .reach{position:static;opacity:1;margin-top:24px}
 html.motion .s-promise{background:var(--dark)}
 .svc{padding-bottom:calc(clamp(48px,7vw,100px) + var(--tx) * .5svh)}
 .svc span{color:#46464C;font-size:max(15px,1.05vw);line-height:1.5}
+
+/* ---------- filmes: categorias + grade + player em tela cheia ---------- */
+.fx-head{flex-wrap:wrap;align-items:center;row-gap:14px}
+.fx-tabs{display:flex;flex-wrap:wrap;gap:6px clamp(16px,2vw,30px)}
+.fx-tabs button{background:none;border:0;padding:4px 0;margin:0;color:inherit;font:inherit;cursor:pointer;opacity:.42;transition:opacity .3s;position:relative}
+.fx-tabs button sup{font-size:.72em;margin-left:5px;opacity:.75;vertical-align:.5em}
+.fx-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fx-tabs button[aria-selected="true"]{opacity:1}.fx-tabs button[aria-selected="true"]::after{transform:scaleX(1)}
+.fx-tabs button:hover{opacity:.85}.fx-tabs button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.fx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,3.2vw,48px) clamp(16px,1.8vw,28px)}
+@media(max-width:1100px){.fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.fx-grid{grid-template-columns:minmax(0,1fr)}}
+.fx-grid li{opacity:0;transform:translateY(18px);animation:fxIn .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 70ms)}
+@keyframes fxIn{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fx-grid li{animation:none;opacity:1;transform:none}}
+.fx-card{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fx-card .th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--tile)}
+.fx-card .th i{position:absolute;inset:0;background:center/cover no-repeat;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.fx-card .th::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0;transition:opacity .4s}
+.fx-card .fx-play{opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.fx-card:hover .th i,.fx-card:focus-visible .th i{transform:scale(1.045)}
+.fx-card:hover .th::after,.fx-card:focus-visible .th::after{opacity:1}
+.fx-card:hover .fx-play,.fx-card:focus-visible .fx-play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.fx-card:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.fx-card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:14px}
+.fx-card .cl{font-weight:600}.fx-card .pj{display:block;opacity:.68;margin-top:2px}
+.fx-card .ag{opacity:.5;white-space:nowrap;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media(hover:none){.fx-card .fx-play{opacity:1;transform:translate(-50%,-50%) scale(.7)}}
+.fxo{position:fixed;inset:0;z-index:9999;background:rgba(10,10,11,.97);color:#F2F2F0;display:flex;flex-direction:column;opacity:0;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
+.fxo.on{opacity:1}
+.fxo-bar{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,40px);flex:none}
+.fxo-n{opacity:.6}
+.fxo-x{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;position:relative;margin-right:-10px}
+.fxo-x::before,.fxo-x::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:1.5px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.fxo-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.fxo-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:0 clamp(16px,6vw,96px) clamp(24px,4vh,48px)}
+.fxo-stage{position:relative;width:min(100%,calc((100svh - 230px) * 16 / 9));min-width:min(100%,560px);aspect-ratio:16/9;background:#000;flex:none}
+.fxo-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fxo-info{width:min(100%,calc((100svh - 230px) * 16 / 9));min-width:min(100%,560px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;margin-top:20px;transition:opacity .35s}
+.fxo-info .k{opacity:.62;grid-column:1/-1}
+.fxo-info h3{margin:0;font-family:var(--display);font-weight:760;font-size:clamp(22px,2.2vw,34px);line-height:1;letter-spacing:-.01em}
+.fxo-info p{margin:0;max-width:62ch;color:rgba(242,242,240,.74);grid-column:1}
+.fxo-info dl{margin:0;display:flex;flex-direction:column;gap:4px;grid-column:2;grid-row:2/span 2;text-align:right}
+.fxo-info dl div{display:flex;gap:10px;justify-content:flex-end}.fxo-info dt{opacity:.55}.fxo-info dd{margin:0}
+@media(max-width:700px){.fxo-info{grid-template-columns:minmax(0,1fr)}.fxo-info dl{grid-column:1;grid-row:auto;text-align:left}.fxo-info dl div{justify-content:flex-start}}
+.fxo-nav{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;border:0;background:none;color:inherit;cursor:pointer;opacity:.55;transition:opacity .25s}
+.fxo-nav:hover{opacity:1}.fxo-nav.prev{left:clamp(4px,1.5vw,24px)}.fxo-nav.next{right:clamp(4px,1.5vw,24px)}
+.fxo-nav::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:translate(-70%,-50%) rotate(45deg)}
+.fxo-nav.prev::before{transform:translate(-30%,-50%) rotate(-135deg)}
+@media(max-width:860px){.fxo-nav{top:auto;bottom:10px;margin:0}}
+.fxo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Animamus", "alternateName": "Animamus Production & Post Production", "url": "https://animamus.art.br/", "logo": "https://animamus.art.br/apple-touch-icon.png", "image": "https://animamus.art.br/og.jpg", "description": "Produtora criativa independente, fundada em São Paulo. Criação, produção e finalização de filmes.", "telephone": "+55 11 98983-7204", "email": "fabio@animamus.art.br", "address": {"@type": "PostalAddress", "streetAddress": "Av. Macuco, 726, 1 andar, sala 1101", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04523-001", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/animamusfilms/", "https://www.facebook.com/animamusfilms"]}</script>
@@ -376,7 +427,7 @@ html.motion .s-promise{background:var(--dark)}
 
   <section class="scene s-feat" id="destaques" style="--len:380" aria-label="Destaques"><div class="stage"><div class="fe-track" id="feTrack"></div><nav class="fe-nav" id="feNav" aria-label="Destaques"></nav></div></section>
 
-  <section class="s-films pad" id="trabalhos" aria-labelledby="fxH"><div class="fx-head"><h2 id="fxH">Filmes</h2><span class="mono" id="fxCount"></span></div><div class="fx"><div class="fx-main"><div class="fx-stage" id="fxStage"></div><div class="fx-info" id="fxInfo" aria-live="polite"></div></div><div class="fx-side"><ol class="fx-list" id="fxList"></ol></div></div></section>
+  <section class="s-films pad" id="trabalhos" aria-labelledby="fxH"><div class="fx-head"><h2 id="fxH">Filmes</h2><div class="fx-tabs" id="fxTabs" role="tablist"></div></div><ul class="fx-grid" id="fxGrid"></ul></section>
 
   <section class="scene s-prov" style="--len:190" aria-label="Provocação"><div class="stage"><h2 class="prov-line" id="provLine">Nunca foi tão fácil fazer uma imagem.<br>Nem tão difícil fazer uma que alguém lembre.</h2></div></section>
 
@@ -418,24 +469,31 @@ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const lerp=(a,b,k)=>a+(b-a)*k;
 const KIND={filme:{pt:'Filme',en:'Film'},campanha:{pt:'Campanha',en:'Campaign'},evento:{pt:'Evento',en:'Event'},animacao:{pt:'Animação',en:'Animation'}};
 const W=[
-  {id:'wellhub',cl:'Wellhub',tt:{pt:'Life at Wellhub',en:'Life at Wellhub'},ag:'Grupo Nose',k:'filme',f:1,c:['#FF7A2E','#FF3D9A','#FFC247'],b:'#2a0f1c',d:{pt:'Um filme sobre cultura, feito para atrair talentos. Antes de tudo, sobre as pessoas que fazem essa cultura existir todos os dias.',en:'A culture film made to attract talent. Above all, it’s about the people who make that culture happen every day.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Edição',en:'Editing'},'Rodrigo Lopes'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]},
+  {id:'wellhub',cl:'Wellhub',tt:{pt:'Life at Wellhub',en:'Life at Wellhub'},ag:'Grupo Nose',k:'corporate',f:1,c:['#FF7A2E','#FF3D9A','#FFC247'],b:'#2a0f1c',d:{pt:'Um filme sobre cultura, feito para atrair talentos. Antes de tudo, sobre as pessoas que fazem essa cultura existir todos os dias.',en:'A culture film made to attract talent. Above all, it’s about the people who make that culture happen every day.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Edição',en:'Editing'},'Rodrigo Lopes'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]},
   {id:'googlebf',cl:'Google',tt:{pt:'Black Friday Connections',en:'Black Friday Connections'},ag:'Hands',k:'evento',c:['#4285F4','#EA4335','#FBBC05'],b:'#0e1122',d:{pt:'Cobertura e filmes do maior evento do Google na Black Friday, com a jornada de cada consumidor como fio condutor.',en:'Coverage and films for Google’s biggest Black Friday event, built around each shopper’s journey.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Edição',en:'Editing'},'Rodrigo Lopes'],[{pt:'Motion',en:'Motion'},'Daniel Aguiar']]},
   {id:'youtube',cl:'YouTube',tt:{pt:'Evento global',en:'Global event'},ag:'Hands',k:'evento',c:['#ff0000','#ffffff','#7C5CFF'],b:'#120608',d:{pt:'Cobertura do evento global da plataforma.',en:'Coverage of the platform’s global event.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Edição',en:'Editing'},'Fabio Lopes'],[{pt:'Motion',en:'Motion'},'Marcel Lopes']]},
-  {id:'accenture',cl:'Accenture',tt:{pt:'A história de uma área',en:'A department’s story'},ag:'—',k:'filme',c:['#a100ff','#35C8FF','#ffffff'],b:'#0d0616',d:{pt:'Animação que conta a história de uma área da empresa.',en:'An animation telling the story of one of the company’s departments.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]},
-  {id:'chilli',cl:'Chilli Beans',tt:{pt:'Promo',en:'Promo'},ag:'Tridente',k:'filme',c:['#e30613','#111111','#FFD23F'],b:'#140404',d:{pt:'Promo com direção de arte feita pela produtora.',en:'A promo with art direction by the studio.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]},
-  {id:'alvarez',cl:'Alvarez & Marsal',tt:{pt:'Filme institucional',en:'Corporate film'},ag:'—',k:'filme',c:['#003a70','#35C8FF','#ffffff'],b:'#040a14',d:{pt:'Institucional de uma consultoria global.',en:'A corporate film for a global consultancy.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Edição',en:'Editing'},'Rodrigo Lopes'],[{pt:'Motion',en:'Motion'},'Marcel Lopes']]},
- {id:'bourbon',cl:'Bourbon',tt:{pt:'Bourbon Resort',en:'Bourbon Resort'},ag:'—',k:'filme',c:['#0b5d3b','#f2c14e','#ffffff'],b:'#06140e',d:{pt:'Filme do Bourbon Resort.',en:'A film for Bourbon Resort.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Edição',en:'Editing'},'Pedro'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]},
- {id:'accenture-renew',cl:'Accenture',tt:{pt:'Renew Resources',en:'Renew Resources'},ag:'—',k:'filme',c:['#a100ff','#35C8FF','#ffffff'],b:'#0d0616',d:{pt:'Motion design para a Accenture.',en:'Motion design for Accenture.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]}
+  {id:'accenture',cl:'Accenture',tt:{pt:'A história de uma área',en:'A department’s story'},ag:'—',k:'animacao',c:['#a100ff','#35C8FF','#ffffff'],b:'#0d0616',d:{pt:'Animação que conta a história de uma área da empresa.',en:'An animation telling the story of one of the company’s departments.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]},
+  {id:'chilli',cl:'Chilli Beans',tt:{pt:'Promo',en:'Promo'},ag:'Tridente',k:'campanha',c:['#e30613','#111111','#FFD23F'],b:'#140404',d:{pt:'Promo com direção de arte feita pela produtora.',en:'A promo with art direction by the studio.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]},
+  {id:'alvarez',cl:'Alvarez & Marsal',tt:{pt:'Filme institucional',en:'Corporate film'},ag:'—',k:'corporate',c:['#003a70','#35C8FF','#ffffff'],b:'#040a14',d:{pt:'Institucional de uma consultoria global.',en:'A corporate film for a global consultancy.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Edição',en:'Editing'},'Rodrigo Lopes'],[{pt:'Motion',en:'Motion'},'Marcel Lopes']]},
+ {id:'bourbon',cl:'Bourbon',tt:{pt:'Bourbon Resort',en:'Bourbon Resort'},ag:'—',k:'campanha',c:['#0b5d3b','#f2c14e','#ffffff'],b:'#06140e',d:{pt:'Filme do Bourbon Resort.',en:'A film for Bourbon Resort.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Edição',en:'Editing'},'Pedro'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]},
+ {id:'accenture-renew',cl:'Accenture',tt:{pt:'Renew Resources',en:'Renew Resources'},ag:'—',k:'animacao',c:['#a100ff','#35C8FF','#ffffff'],b:'#0d0616',d:{pt:'Motion design para a Accenture.',en:'Motion design for Accenture.'},x:[[{pt:'Direção',en:'Director'},'Fabio Aniya'],[{pt:'Motion',en:'Motion'},'Adriano Lopes']]}
 , {id:'adidas',cl:'adidas',tt:{pt:'Inevitable',en:'Inevitable'},ag:'Independente',k:'case',c:['#0a3cff','#ffffff','#e30613'],b:'#05070f',d:{pt:'Para lançar o novo uniforme do Club América, a voz que gravou o pregão “fierro viejo” há trinta anos foi chamada para gravá-lo de novo. Os torcedores trocam qualquer camisa antiga por uma nova. 63,6 milhões de alcance e mais de 150 matérias em 24 horas.',en:'To launch Club América’s new kit, the voice behind the “fierro viejo” scrap-truck call recorded it again thirty years later. Fans trade any old shirt for a new one. 63.6M reach and 150+ articles in 24 hours.'},x:[[{pt:'Direção, edição e liderança criativa',en:'Direction, editing and creative lead'},'Edu Menezes'],[{pt:'Roteiro',en:'Script'},'Pedro Rosas'],[{pt:'Motion',en:'Motion'},'Caio Gandolfi']]},
  {id:'hermeto',cl:'Budweiser',tt:{pt:'Hermeto: Made of Music',en:'Hermeto: Made of Music'},ag:'Africa',k:'case',c:['#e30613','#f2c14e','#ffffff'],b:'#140404',d:{pt:'Apresenta Hermeto Pascoal a uma geração que nunca o ouviu: parâmetros tirados das gravações dele distorcem a foto do visitante e a transformam numa capa de playlist. Mais de 9.000 capas e buscas por Hermeto +600%. Cannes Lions: Prata. One Show: Bronze.',en:'Introduces Hermeto Pascoal to a generation that never heard him: parameters from his recordings distort a visitor’s photo into a playlist cover. 9,000+ covers, searches for Hermeto up 600%. Cannes Lions Silver. One Show Bronze.'},x:[[{pt:'Motion',en:'Motion'},'Edu Menezes'],[{pt:'Direção de arte',en:'Art direction'},'Fernando Marar'],[{pt:'Direção de criação executiva',en:'Executive creative director'},'Matias Menendez']]},
  {id:'airsilva',cl:'Volt Sport',tt:{pt:'Air Silva',en:'Air Silva'},ag:'Africa',k:'case',c:['#f2c14e','#0b5d3b','#ffffff'],b:'#06140e',d:{pt:'Leônidas da Silva, o inventor da bicicleta no futebol, volta ao jogo. Buscas por Leônidas +4.562% e 91% de menções positivas.',en:'Leônidas da Silva, inventor of the bicycle kick, back in the game. Searches for Leônidas up 4,562% and 91% positive mentions.'},x:[[{pt:'Direção de criação',en:'Creative director'},'Sergio Gordilho'],[{pt:'Edição',en:'Editing'},'Fernando Freitas']]},
  {id:'spaten',cl:'Spaten',tt:{pt:'Fight Night',en:'Fight Night'},ag:'GUT',k:'case',c:['#0b5d3b','#f2c14e','#ffffff'],b:'#06140e',d:{pt:'Primeiro evento ao vivo da Spaten em São Paulo, a última luta de Anderson Silva no Brasil e a maior audiência de boxe da TV Globo desde 2004. Segunda edição em 2025.',en:'Spaten’s first live event in São Paulo, Anderson Silva’s last fight in Brazil and TV Globo’s biggest boxing audience since 2004. Second edition in 2025.'},x:[[{pt:'Motion',en:'Motion'},'Edu Menezes'],[{pt:'Direção de criação',en:'Creative director'},'Lucas Adam']]},
  {id:'simone',cl:'Itaú',tt:{pt:'Letters From Simone',en:'Letters From Simone'},ag:'ATENAS.ag',k:'case',c:['#ec7000','#ffffff','#003a70'],b:'#140a04',d:{pt:'Fernanda Montenegro lê Simone de Beauvoir num parque de São Paulo e quinze mil pessoas se sentam na grama para ouvir. Sem CGI: uma mesa, um copo d’água e a interpretação. BEA World Festival 2025: Bronze e duas Pratas.',en:'Fernanda Montenegro reads Simone de Beauvoir in a São Paulo park and fifteen thousand people sit on the grass to listen. No CGI: a desk, a glass of water, the performance. BEA World Festival 2025: Bronze and two Silvers.'},x:[[{pt:'Motion',en:'Motion'},'Edu Menezes'],[{pt:'Edição',en:'Editing'},'Fernando Freitas']]},
- {id:'autism',cl:'Vivo',tt:{pt:'The Autism Journey',en:'The Autism Journey'},ag:'Africa',k:'case',c:['#660099','#ffffff','#35C8FF'],b:'#0d0616',d:{pt:'Case de motion design para a Vivo.',en:'Motion design case for Vivo.'},x:[[{pt:'Motion',en:'Motion'},'Edu Menezes']]}
+ {id:'autism',cl:'Vivo',tt:{pt:'The Autism Journey',en:'The Autism Journey'},ag:'Africa',k:'case',c:['#660099','#ffffff','#35C8FF'],b:'#0d0616',d:{pt:'Case de motion design para a Vivo.',en:'Motion design case for Vivo.'},x:[[{pt:'Motion',en:'Motion'},'Edu Menezes']]},
+ {id:'heineken-star',cl:'Heineken',tt:{pt:'Sensitive Star',en:'Sensitive Star'},ag:'—',k:'case',d:{pt:'',en:''},x:[],img:'/filmes/posters/heineken-sensitive-star.jpg',vm:'1246780352'},
+ {id:'desperados',cl:'Heineken',tt:{pt:'Galeria Desperados',en:'Galeria Desperados'},ag:'—',k:'case',d:{pt:'',en:''},x:[],img:'/filmes/posters/heineken-desperados.jpg',vm:'1246781930'},
+ {id:'eleve-bonitona',cl:'Clínica Eleve',tt:{pt:'Bonitona',en:'Bonitona'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/eleve-bonitona.jpg',vm:'1247624078'},
+ {id:'eleve-olheiras',cl:'Clínica Eleve',tt:{pt:'Olheiras',en:'Olheiras'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/eleve-olheiras.jpg',vm:'1247624076'},
+ {id:'eleve-bocejo',cl:'Clínica Eleve',tt:{pt:'Bocejo',en:'Bocejo'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/eleve-bocejo.jpg',vm:'1247624075'},
+ {id:'fmu',cl:'FMU',tt:{pt:'Qual é o seu Q',en:'Qual é o seu Q'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/fmu-qual-e-o-seu-q.jpg',vm:'1247626830'},
+ {id:'acer',cl:'Acer',tt:{pt:'Acer',en:'Acer'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/acer.jpg',vm:'1247627454'}
 ];
 const FB="/filmes/";const LOC={"adidas": "adidas-inevitable","hermeto": "hermeto-made-of-music","airsilva": "air-silva","spaten": "spaten-fight-night","simone": "letters-from-simone","autism": "autism-journey", "youtube": "youtube-brandcast", "alvarez": "alvarez-marsal", "wellhub": "wellhub", "accenture": "accenture-telefonica", "googlebf": "google-black-friday-2024", "chilli": "chilli-beans", "bourbon": "bourbon-resort", "accenture-renew": "accenture-renew"};const VM={"adidas": "1241292110","hermeto": "1241299729","airsilva": "1241293210","spaten": "1241316363","simone": "1241305729","autism": "1241299730", "youtube": "1240949430", "alvarez": "1240991923", "wellhub": "1240940230", "accenture": "1240497375", "googlebf": "1241117565", "chilli": "1241115334", "bourbon": "1240982577", "accenture-renew": "1240920626"};
 W.forEach(w=>{const sl=LOC[w.id];if(sl)w.img=FB+'posters/'+sl+'.jpg';if(VM[w.id])w.vm=VM[w.id];w.x=(w.k==='case'?(w.x||[]):(w.x||[]).filter(r=>r[0].pt==='Direção'||(w.id==='wellhub'&&r[0].pt==='Edição')))});
-const rb=$('#reelBtn');if(rb)rb.onclick=()=>{const o=document.createElement('div');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px';const bx=document.createElement('div');bx.style.cssText='position:relative;width:min(1280px,100%,calc((100vh - 32px)*16/9));aspect-ratio:16/9';const fr=document.createElement('iframe');fr.src='https://player.vimeo.com/video/1252700069?dnt=1&autoplay=1&muted=0&title=0&byline=0&portrait=0&playsinline=1';fr.title='Animamus Reel';fr.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';fr.allowFullscreen=true;fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';bx.appendChild(fr);o.appendChild(bx);withVimeo(()=>{const pl=new Vimeo.Player(fr);pl.ready().then(()=>{pl.setMuted(false).catch(()=>{});pl.setVolume(1).catch(()=>{});pl.disableTextTrack().catch(()=>{});pl.play().catch(()=>{pl.setMuted(true).then(()=>pl.play()).catch(()=>{})})})});const kd=e=>{if(e.key==='Escape')close()};const close=()=>{o.remove();document.removeEventListener('keydown',kd)};o.onclick=e=>{if(e.target===o)close()};document.addEventListener('keydown',kd);document.body.appendChild(o)};
+const rb=$('#reelBtn');if(rb)rb.onclick=()=>openPlayer([{id:'',vm:'1252700069',cl:'Animamus',tt:'Reel'}],0,{bare:1,label:'Animamus Reel'});
 
 /* ---------- scene engine: wheel → progress, damped, never hijacks ---------- */
 const scenes=[];let raf=0,lastT=0;
@@ -497,48 +555,60 @@ if(MOTION)scene($('.s-hero'),p=>{
 
 /* ---------- Provocação: line settles in ---------- */
 if(MOTION)scene($('.s-prov'),p=>{const o=clamp01((p-.03)/.2);const l=$('#provLine');l.style.opacity=o.toFixed(3);l.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'});else $('#provLine').style.opacity=1;
-/* ---------- filmes: lista + player (Vimeo carrega só no clique) ---------- */
-const ORDER=['adidas','hermeto','airsilva','spaten','simone','autism','wellhub','alvarez','bourbon','accenture','accenture-renew','chilli','googlebf','youtube'];
-const GRP={filme:{pt:'Institucional',en:'Corporate'},animacao:{pt:'Institucional',en:'Corporate'},evento:{pt:'Eventos',en:'Events'},case:{pt:'Cases',en:'Cases'}};
-const F=ORDER.map(id=>W.find(w=>w.id===id)).filter(Boolean);
-const fxStage=$('#fxStage'),fxInfo=$('#fxInfo'),fxList=$('#fxList');
-let fxCur=0,fxPlaying=false;
+/* ---------- filmes: categorias (curadoria do Fabio) + grade + player em tela cheia ---------- */
+const CATS=[['case',{pt:'Video cases',en:'Video cases'}],['campanha',{pt:'Campanhas',en:'Campaigns'}],['evento',{pt:'Eventos',en:'Events'}],['corporate',{pt:'Corporate',en:'Corporate'}],['sports',{pt:'Sports',en:'Sports'}],['animacao',{pt:'Animação',en:'Animation'}]];
+const ORDER={case:['adidas','heineken-star','hermeto','desperados','airsilva','spaten','simone','autism'],campanha:['bourbon','eleve-bonitona','eleve-olheiras','eleve-bocejo','fmu','acer','chilli'],evento:['googlebf','youtube'],corporate:['alvarez'],sports:[],animacao:['accenture']};
+const LIST={};CATS.forEach(([k])=>{LIST[k]=(ORDER[k]||[]).map(id=>W.find(w=>w.id===id)).filter(w=>w&&w.vm)});
+const F=[].concat(...CATS.map(([k])=>LIST[k]));
+const fxTabs=$('#fxTabs'),fxGrid=$('#fxGrid');let fxCat='case';
 let vq=null;function withVimeo(cb){if(window.Vimeo)return cb();if(vq)return vq.push(cb);vq=[cb];const sc=document.createElement('script');sc.src='https://player.vimeo.com/api/player.js';sc.onload=()=>{vq.forEach(f=>f());vq=[]};document.head.appendChild(sc)}
-const vurl=w=>'https://player.vimeo.com/video/'+w.vm+'?dnt=1&muted=0&title=0&byline=0&portrait=0&playsinline=1';
-function fxShow(i,play,hash){
-  i=(i+F.length)%F.length;const w=F[i];fxCur=i;fxPlaying=!!play;fxStage.innerHTML='';
-  if(play){const fr=document.createElement('iframe');fr.src=vurl(w);fr.title=t(w.cl)+' — '+t(w.tt);fr.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';fr.allowFullscreen=true;fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');fxStage.appendChild(fr);withVimeo(()=>{const pl=new Vimeo.Player(fr);const go=()=>{pl.setMuted(false).catch(()=>{});pl.setVolume(1).catch(()=>{});pl.disableTextTrack().catch(()=>{})};pl.ready().then(()=>{go();pl.play().catch(()=>{pl.setMuted(true).then(()=>pl.play()).catch(()=>{})})});pl.on('loaded',go);pl.on('ended',()=>{if(fxStage.contains(fr))fxShow(fxCur+1,true,true)})})}
-  else{const b=document.createElement('button');b.type='button';b.className='fx-poster';if(w.img)b.style.backgroundImage='url('+w.img+')';
-    b.innerHTML='<span class="fx-play" aria-hidden="true"></span>';b.setAttribute('aria-label',(L==='en'?'Play ':'Reproduzir ')+t(w.cl)+' — '+t(w.tt));b.onclick=()=>fxShow(fxCur,true);fxStage.appendChild(b)}
-  fxInfo.innerHTML='<div><span class="mono fx-k"></span><h3></h3><p></p></div><div class="fx-meta"><dl class="fx-f"></dl></div>';
-  fxInfo.querySelector('.fx-k').textContent=t(w.cl)+(w.ag!=='—'?' · '+w.ag:'');fxInfo.querySelector('h3').textContent=t(w.tt);fxInfo.querySelector('p').textContent=t(w.d);
-  const dl=fxInfo.querySelector('dl');(w.x||[]).forEach(([k,v])=>{const d=document.createElement('div');d.innerHTML='<dt class="mono"></dt><dd></dd>';d.firstChild.textContent=t(k);d.lastChild.textContent=v;dl.appendChild(d)});
-  [...fxList.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-current',k===i));
-  if(hash)history.replaceState(null,'','#/'+w.id)}
-function buildFilms(){
-  $('#fxCount').textContent=String(F.length).padStart(2,'0')+(L==='en'?' films':' filmes');
-  fxList.innerHTML='';
-  let lastG='';
-  F.forEach((w,i)=>{const gk=t(GRP[w.k]||GRP.filme);if(gk!==lastG){lastG=gk;const h=document.createElement('li');h.className='grp mono';h.setAttribute('role','presentation');h.textContent=gk;fxList.appendChild(h)}const li=document.createElement('li');li.innerHTML='<button type="button"><span class="mono n"></span><span class="th"></span><span><span class="cl"></span><span class="pj"></span></span></button>';
-    const b=li.firstChild;b.querySelector('.n').textContent=String(i+1).padStart(2,'0');if(w.img)b.querySelector('.th').style.backgroundImage='url('+w.img+')';
-    b.querySelector('.cl').textContent=t(w.cl);b.querySelector('.pj').textContent=t(w.tt);
-    b.onclick=()=>{fxShow(i,fxPlaying,true);if(innerWidth<=860)fxStage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};fxList.appendChild(li)});
-  fxShow(fxCur,fxPlaying);
-  if(!document.getElementById('fxLd')){const ld=document.createElement('script');ld.type='application/ld+json';ld.id='fxLd';ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':F.map(w=>({'@type':'VideoObject',name:t(w.cl)+' — '+t(w.tt),description:t(w.d),thumbnailUrl:'https://animamus.art.br'+w.img,uploadDate:'2026-10-29',embedUrl:'https://player.vimeo.com/video/'+w.vm,publisher:{'@type':'Organization',name:'Animamus'}}))});document.head.appendChild(ld)}}
-fxList.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const n=(fxCur+(e.key==='ArrowDown'?1:-1)+F.length)%F.length;fxShow(n,fxPlaying,true);fxList.querySelectorAll('button')[n].focus()});
-{const hm=location.hash.match(/^#\/([\w-]+)/);const k=hm?F.findIndex(w=>w.id===hm[1]):-1;if(k>=0){fxCur=k;addEventListener('load',()=>setTimeout(()=>{const s=$('#trabalhos');if(s)scrollTo(0,s.getBoundingClientRect().top+scrollY)},60))}}
+const vurl=w=>'https://player.vimeo.com/video/'+w.vm+'?dnt=1&autoplay=1&muted=0&title=0&byline=0&portrait=0&playsinline=1';
+let PV=null;
+function closePlayer(){if(!PV)return;const s=PV;PV=null;document.removeEventListener('keydown',s.kd);s.o.classList.remove('on');document.documentElement.style.overflow='';if(s.opt.hash)history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>s.o.remove(),reduce?0:450);try{s.back&&s.back.focus({preventScroll:true})}catch(e){}}
+function openPlayer(items,i,opt){opt=opt||{};closePlayer();
+  const many=items.length>1,en=L==='en';const o=document.createElement('div');o.className='fxo';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  o.innerHTML='<div class="fxo-bar"><span class="mono fxo-n"></span><button type="button" class="fxo-x"></button></div><div class="fxo-body"><div class="fxo-stage"></div>'+(opt.bare?'':'<div class="fxo-info"></div>')+'</div>'+(many?'<button type="button" class="fxo-nav prev"></button><button type="button" class="fxo-nav next"></button>':'');
+  o.querySelector('.fxo-x').setAttribute('aria-label',en?'Close':'Fechar');
+  const s={items,i,o,opt,back:document.activeElement};PV=s;
+  const stage=o.querySelector('.fxo-stage'),info=o.querySelector('.fxo-info'),num=o.querySelector('.fxo-n');
+  const go=d=>{s.i=(s.i+d+items.length)%items.length;load()};
+  function load(){const w=items[s.i];stage.innerHTML='';
+    const fr=document.createElement('iframe');fr.src=vurl(w);fr.title=t(w.cl)+' — '+t(w.tt);fr.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';fr.allowFullscreen=true;fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');stage.appendChild(fr);
+    withVimeo(()=>{const pl=new Vimeo.Player(fr);const on=()=>{pl.setMuted(false).catch(()=>{});pl.setVolume(1).catch(()=>{});pl.disableTextTrack().catch(()=>{})};pl.ready().then(()=>{on();pl.play().catch(()=>{pl.setMuted(true).then(()=>pl.play()).catch(()=>{})})});pl.on('loaded',on);if(many)pl.on('ended',()=>{if(PV===s&&stage.contains(fr))go(1)})});
+    num.textContent=opt.label?t(opt.label)+(many?' · '+String(s.i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0'):''):'';
+    if(info){info.innerHTML='<span class="mono k"></span><h3></h3><p></p><dl></dl>';info.querySelector('.k').textContent=t(w.cl)+(w.ag&&w.ag!=='—'?' · '+w.ag:'');info.querySelector('h3').textContent=t(w.tt);const p=info.querySelector('p');p.textContent=t(w.d||'');if(!p.textContent)p.remove();
+      const dl=info.querySelector('dl');(w.x||[]).forEach(([k,v])=>{const d=document.createElement('div');d.innerHTML='<dt class="mono"></dt><dd></dd>';d.firstChild.textContent=t(k);d.lastChild.textContent=v;dl.appendChild(d)});if(!dl.children.length)dl.remove()}
+    if(opt.hash&&w.id)history.replaceState(null,'','#/'+w.id)}
+  if(many){const pv=o.querySelector('.prev'),nx=o.querySelector('.next');pv.setAttribute('aria-label',en?'Previous':'Anterior');nx.setAttribute('aria-label',en?'Next':'Próximo');pv.onclick=()=>go(-1);nx.onclick=()=>go(1)}
+  o.querySelector('.fxo-x').onclick=closePlayer;
+  o.addEventListener('click',e=>{if(e.target===o||e.target.classList.contains('fxo-body'))closePlayer()});
+  s.kd=e=>{if(e.key==='Escape')closePlayer();else if(many&&e.key==='ArrowRight')go(1);else if(many&&e.key==='ArrowLeft')go(-1);else if(e.key==='Tab'){const f=[...o.querySelectorAll('button,iframe')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};
+  document.addEventListener('keydown',s.kd);document.documentElement.style.overflow='hidden';document.body.appendChild(o);
+  requestAnimationFrame(()=>o.classList.add('on'));load();o.querySelector('.fxo-x').focus({preventScroll:true})}
+function catOf(id){const c=CATS.find(([k])=>LIST[k].some(w=>w.id===id));return c?c[0]:null}
+function playFilm(id){const k=catOf(id);if(k)return openPlayer(LIST[k],LIST[k].findIndex(w=>w.id===id),{hash:1,label:CATS.find(c=>c[0]===k)[1]});const w=W.find(x=>x.id===id);if(w&&w.vm)openPlayer([w],0,{hash:1})}
+function buildGrid(){fxGrid.innerHTML='';LIST[fxCat].forEach((w,i)=>{const li=document.createElement('li');li.style.setProperty('--d',i);
+    li.innerHTML='<button type="button" class="fx-card"><span class="th"><i></i><span class="fx-play" aria-hidden="true"></span></span><span class="cap"><span><span class="cl"></span><span class="pj"></span></span><span class="ag mono"></span></span></button>';
+    const b=li.firstChild;if(w.img)b.querySelector('i').style.backgroundImage='url('+w.img+')';b.querySelector('.cl').textContent=t(w.cl);b.querySelector('.pj').textContent=t(w.tt);b.querySelector('.ag').textContent=w.ag&&w.ag!=='—'?w.ag:'';
+    b.setAttribute('aria-label',(L==='en'?'Play ':'Reproduzir ')+t(w.cl)+' — '+t(w.tt));b.onclick=()=>openPlayer(LIST[fxCat],i,{hash:1,label:CATS.find(c=>c[0]===fxCat)[1]});fxGrid.appendChild(li)})}
+function buildFilms(){fxTabs.innerHTML='';CATS.filter(([k])=>LIST[k].length).forEach(([k,lb])=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.className='mono';b.setAttribute('aria-selected',k===fxCat);b.textContent=t(lb);const sp=document.createElement('sup');sp.textContent=String(LIST[k].length).padStart(2,'0');b.appendChild(sp);
+    b.onclick=()=>{if(fxCat===k)return;fxCat=k;[...fxTabs.children].forEach(x=>x.setAttribute('aria-selected',x===b));buildGrid()};fxTabs.appendChild(b)});
+  fxTabs.onkeydown=e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...fxTabs.children];const n=(bs.findIndex(x=>x.getAttribute('aria-selected')==='true')+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[n].click();bs[n].focus()};
+  buildGrid();
+  if(!document.getElementById('fxLd')){const ld=document.createElement('script');ld.type='application/ld+json';ld.id='fxLd';ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':F.map(w=>({'@type':'VideoObject',name:t(w.cl)+' — '+t(w.tt),description:t(w.d)||t(w.cl)+' — '+t(w.tt),thumbnailUrl:'https://animamus.art.br'+w.img,uploadDate:'2026-10-29',embedUrl:'https://player.vimeo.com/video/'+w.vm,publisher:{'@type':'Organization',name:'Animamus'}}))});document.head.appendChild(ld)}}
+{const hm=location.hash.match(/^#\/([\w-]+)/);const k=hm?catOf(hm[1]):null;if(k){fxCat=k;addEventListener('load',()=>setTimeout(()=>{const s=$('#trabalhos');if(s)scrollTo(0,s.getBoundingClientRect().top+scrollY)},60))}}
 
 /* ---------- destaques: um filme por vez, em tela cheia ---------- */
 const FEAT=['adidas','hermeto','simone','airsilva','wellhub'];
 const feSec=$('#destaques'),feTrack=$('#feTrack'),feNav=$('#feNav');let feBtns=[];
 function buildFeat(){feTrack.innerHTML='';feNav.innerHTML='';
-  const fs=FEAT.map(id=>({w:F.find(x=>x.id===id),i:F.findIndex(x=>x.id===id)})).filter(o=>o.w);
+  const fs=FEAT.map(id=>({w:W.find(x=>x.id===id)})).filter(o=>o.w&&o.w.vm);
   feSec.style.setProperty('--len',MOTION?100+110*(fs.length-1):0);
   fs.forEach((o,k)=>{const w=o.w;const sl=document.createElement('div');sl.className='fe-slide';
     sl.innerHTML='<button type="button" class="fe-card"><span class="fe-play"></span><span class="fe-info"><span class="k mono"></span><h3></h3><p></p></span></button>';
     const c=sl.firstChild;if(w.img){c.style.backgroundImage='url('+w.img+')';c.style.setProperty('--img','url('+w.img+')')}c.setAttribute('aria-label',t(w.cl)+' — '+t(w.tt));
     c.querySelector('.k').textContent=t(w.cl)+(w.ag&&w.ag!=='—'?' · '+w.ag:'');c.querySelector('h3').textContent=t(w.tt);c.querySelector('p').textContent=t(w.d);
-    c.onclick=()=>{fxShow(o.i,true,true);fxStage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};feTrack.appendChild(sl);
+    c.onclick=()=>playFilm(w.id);feTrack.appendChild(sl);
     const b=document.createElement('button');b.type='button';b.innerHTML='<i></i><span class="mono"></span>';b.lastChild.textContent=t(w.cl);b.setAttribute('aria-label',t(w.cl)+' — '+t(w.tt));
     b.onclick=()=>{const span=feSec.offsetHeight-VH-(feSec.classList.contains('tx-out')?TX:0);const p=.06+.88*(k/Math.max(1,fs.length-1));scrollTo({top:feSec.getBoundingClientRect().top+scrollY+span*p,behavior:reduce?'auto':'smooth'})};feNav.appendChild(b)});
   feBtns=[...feNav.children];feTrack.style.width=(fs.length*100)+'%';[...feTrack.children].forEach(s=>s.style.flexBasis=(100/fs.length)+'%')}
@@ -571,7 +641,7 @@ const EN={"Produtora criativa independente, fundada em São Paulo.":"Independent
 const ATTR={'Animamus, início':'Animamus, home','Principal':'Main'};
 const META={pt:{t:'Animamus — Produtora de filmes em São Paulo',d:'Animamus, produtora de filmes em São Paulo. Criação, produção e finalização de filmes de marca, conteúdo e eventos.'},en:{t:'Animamus — Film production company in São Paulo',d:'Animamus, a film production company in São Paulo. Creation, production and post-production for brands, content and events.'}};
 function setMeta(l){const m=META[l==='en'?'en':'pt'];document.title=m.t;document.querySelector('meta[name=description]').setAttribute('content',m.d);document.querySelector('meta[property="og:title"]').setAttribute('content',m.t);document.querySelector('meta[property="og:description"]')&&document.querySelector('meta[property="og:description"]').setAttribute('content',m.d)}
-const nodes=[];{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,svg,#fxStage,#fxInfo,#fxList,#fxCount,#wordsH'))return NodeFilter.FILTER_REJECT;return EN[n.nodeValue.trim()]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+const nodes=[];{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,svg,#fxTabs,#fxGrid,#wordsH'))return NodeFilter.FILTER_REJECT;return EN[n.nodeValue.trim()]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
   while(tw.nextNode()){const n=tw.currentNode,raw=n.nodeValue,k=raw.trim(),pre=raw.match(/^\s*/)[0],post=raw.match(/\s*$/)[0];nodes.push({n,pt:raw,en:pre+EN[k]+post})}}
 const attrs=$$('[aria-label]').filter(e=>ATTR[e.getAttribute('aria-label')]).map(e=>({e,pt:e.getAttribute('aria-label')}));
 function setLang(l){L=l;document.documentElement.lang=l==='en'?'en':'pt-BR';setMeta(l);nodes.forEach(o=>o.n.nodeValue=l==='en'?o.en:o.pt);attrs.forEach(a=>a.e.setAttribute('aria-label',l==='en'?ATTR[a.pt]:a.pt));
