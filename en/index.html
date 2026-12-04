@@ -412,7 +412,7 @@ html.motion .s-promise{background:var(--dark)}
 
 @media(min-width:861px){.bar #langSeg{margin-left:48px}}
 
-.cl-head{justify-content:flex-end}.cl-head .ag{display:flex;flex-direction:column;gap:10px}.cl-head .cl-lab{color:#9A9AA2;font-size:max(12px,.78vw);opacity:1}.cl-head .cl-list{color:#F2F2F0}
+.cl-head{justify-content:flex-end}.cl-head .ag{display:flex;flex-direction:column;gap:10px}.cl-head .cl-lab{color:#9A9AA2;font-size:max(12px,.78vw);opacity:1}.cl-head .cl-list{color:#F2F2F0;display:flex;flex-wrap:wrap;gap:6px 30px}.cl-head .cl-list span{white-space:nowrap}
 
 /* tons de escuro por seção */
 .s-feat .stage{background:#0A0A0C!important}
@@ -719,7 +719,7 @@ $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.datas
     if(T.estudio){WORDS.pt=[{c:'l',t:T.estudio.pt||''}];WORDS.en=[{c:'l',t:T.estudio.en||T.estudio.pt||''}]}
     const pl=document.getElementById('provLine');if(pl&&T.tese)pl.innerHTML=tx(T.tese).split('\n').map(esc).join('<br>');
     const fl=document.getElementById('flow');if(fl){const h=fl.querySelector('.fl-h');if(h&&T.fluxo_titulo)h.textContent=tx(T.fluxo_titulo);const li=fl.querySelectorAll('.fl-steps li:not(.fl-line)');(T.fluxo||[]).forEach((e,i)=>{if(!li[i])return;li[i].querySelector('strong').textContent=tx(e.nome);li[i].querySelector('.fl-d').textContent=tx(e.texto)})}
-    const ag=document.querySelector('.cl-list');if(ag&&Array.isArray(T.agencias))ag.textContent=T.agencias.filter(Boolean).join(' · ');
+    const ag=document.querySelector('.cl-list');if(ag&&Array.isArray(T.agencias))agList(ag,T.agencias.filter(Boolean));
     const ct=T.contato,box=document.getElementById('contato');if(ct&&box){const d=box.children;
       if(d[0]){d[0].querySelector('.mono').textContent=tx(ct.cargo);d[0].querySelector('h3').textContent=ct.nome||'';const tel=String(ct.telefone||'').replace(/[^\d+]/g,'');d[0].querySelector('p').innerHTML='<a href="mailto:'+esc(ct.email)+'">'+esc(ct.email)+'</a><br><a href="tel:'+esc(tel)+'">'+esc(ct.telefone)+'</a>'}
       if(d[1]){d[1].querySelector('h3').textContent=ct.cidade||'';d[1].querySelector('address').innerHTML=tx(ct.endereco).split('\n').map(esc).join('<br>')}
@@ -727,6 +727,8 @@ $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.datas
     buildFilms();buildFeat();buildWords();if(typeof setupTx==='function')setupTx();scenes.forEach(s=>s.last=-1);kick()}
   const go=()=>fetch(API,{mode:'cors'}).then(r=>r.ok?r.json():null).then(apply).catch(()=>{});
   if(document.readyState==='complete')go();else addEventListener('load',go)})();
+function agList(el,a){el.textContent='';a.forEach(x=>{const e=document.createElement('span');e.textContent=x;el.appendChild(e)})}
+{const el=document.querySelector('.cl-list');if(el&&!el.children.length)agList(el,el.textContent.split('·').map(x=>x.trim()).filter(Boolean))}
 /* ---------- estúdio: Criação → Produção → Finalização se ligam com o scroll ---------- */
 (function(){const fl=document.getElementById('flow');if(!fl)return;const ln=fl.querySelector('.fl-line');const st=[...fl.querySelectorAll('.fl-steps li:not(.fl-line)')];const hd=fl.querySelector('.fl-h');
   if(!MOTION){st.forEach(x=>x.classList.add('on'));return}let rq=0,last=-1;
