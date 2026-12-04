@@ -617,7 +617,7 @@ const ORDER={case:['adidas','heineken-star','hermeto','amstel-district','despera
 const LIST={},F=[];function computeLists(){CATS.forEach(([k])=>{LIST[k]=(ORDER[k]||[]).map(id=>W.find(w=>w.id===id)).filter(w=>w&&w.vm)});F.length=0;CATS.forEach(([k])=>F.push(...LIST[k]))}computeLists();
 
 let vq=null;function withVimeo(cb){if(window.Vimeo)return cb();if(vq)return vq.push(cb);vq=[cb];const sc=document.createElement('script');sc.src='https://player.vimeo.com/api/player.js';sc.onload=()=>{vq.forEach(f=>f());vq=[]};document.head.appendChild(sc)}
-const vurl=w=>'https://player.vimeo.com/video/'+w.vm+'?dnt=1&autoplay=1&muted=0&title=0&byline=0&portrait=0&playsinline=1';
+const vurl=w=>'https://player.vimeo.com/video/'+w.vm+'?dnt=1&autoplay=1&muted=0&title=0&byline=0&portrait=0&badge=0&vimeo_logo=0&color=ffffff&pip=0&airplay=0&chromecast=0&transcript=0&playsinline=1';
 let PV=null;
 function closePlayer(){if(!PV)return;const s=PV;PV=null;document.removeEventListener('keydown',s.kd);s.o.classList.remove('on');document.documentElement.style.overflow='';if(s.opt.hash)history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>s.o.remove(),reduce?0:450);try{s.back&&s.back.focus({preventScroll:true})}catch(e){}}
 function openPlayer(items,i,opt){opt=opt||{};closePlayer();
