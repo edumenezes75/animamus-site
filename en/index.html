@@ -376,6 +376,7 @@ html.motion .s-promise{background:var(--dark)}
 .fx-card:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .fx-card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:14px}
 .fx-card .cl{font-weight:600}.fx-card .pj{display:block;opacity:.68;margin-top:2px}
+.fx-card .aw{display:block;margin-top:10px;font-size:11px;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .fx-card .ag{opacity:.5;white-space:nowrap;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 @media(hover:none){.fx-card .fx-play{opacity:1;transform:translate(-50%,-50%) scale(.7)}}
 .fxo{position:fixed;inset:0;z-index:9999;background:#0b0b0c;color:#F2F2F0;display:flex;flex-direction:column;opacity:0;transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
@@ -648,11 +649,11 @@ function buildFilms(){fxCats.innerHTML='';if(fxIO)fxIO.disconnect();fxIO='Inters
     const h=document.createElement('h3');h.className='fx-cat-h mono';h.textContent=t(lb);sec.appendChild(h);if(k==='case'){const it=FXI[L]||FXI.pt;const d=document.createElement('div');d.className='fx-intro';d.innerHTML='<p class="fi-lead"></p><div class="fi-body"></div>';d.firstChild.textContent=it[0];const bd=d.lastChild;it.slice(1).forEach((x,i)=>{const p=document.createElement('p');p.textContent=x;if(i===it.length-2)p.className='fi-end';bd.appendChild(p)});sec.appendChild(d);[d.firstChild,...bd.children].forEach((e,i)=>{e.classList.add('fi-r');e.style.setProperty('--d',(i*.08).toFixed(2)+'s');if(fxIO)fxIO.observe(e);else e.classList.add('in')})}
     const ul=document.createElement('ul');ul.className='fx-grid';
     LIST[k].forEach((w,i)=>{const li=document.createElement('li');li.style.setProperty('--d',i%3);
-      li.innerHTML='<button type="button" class="fx-card"><span class="th"><i></i><span class="fx-play" aria-hidden="true"></span></span><span class="cap"><span><span class="cl"></span><span class="pj"></span></span><span class="ag mono"></span></span></button>';
-      const b=li.firstChild;if(w.img)b.querySelector('i').style.backgroundImage='url('+w.img+')';b.querySelector('.cl').textContent=t(w.cl);b.querySelector('.pj').textContent=t(w.tt);b.querySelector('.ag').textContent=w.ag&&w.ag!=='—'?w.ag:'';
+      li.innerHTML='<button type="button" class="fx-card"><span class="th"><i></i><span class="fx-play" aria-hidden="true"></span></span><span class="cap"><span><span class="cl"></span><span class="pj"></span><span class="aw mono"></span></span><span class="ag mono"></span></span></button>';
+      const b=li.firstChild;if(w.img)b.querySelector('i').style.backgroundImage='url('+w.img+')';b.querySelector('.cl').textContent=t(w.cl);b.querySelector('.pj').textContent=t(w.tt);b.querySelector('.ag').textContent=w.ag&&w.ag!=='—'?w.ag:'';{const aw=b.querySelector('.aw');const x=(w.aw||[]).map(t).filter(Boolean);if(x.length)aw.textContent=x.join('  ·  ');else aw.remove()}
       b.setAttribute('aria-label',(L==='en'?'Play ':'Reproduzir ')+t(w.cl)+' — '+t(w.tt));b.onclick=()=>openPlayer(LIST[k],i,{hash:1,label:lb});ul.appendChild(li);if(fxIO)fxIO.observe(li);else li.classList.add('in')});
     sec.appendChild(ul);fxCats.appendChild(sec)});
-  if(!document.getElementById('fxLd')){const ld=document.createElement('script');ld.type='application/ld+json';ld.id='fxLd';ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':F.map(w=>({'@type':'VideoObject',name:t(w.cl)+' — '+t(w.tt),description:t(w.d)||t(w.cl)+' — '+t(w.tt),thumbnailUrl:'https://animamus.art.br'+w.img,uploadDate:'2026-10-29',embedUrl:'https://player.vimeo.com/video/'+w.vm,publisher:{'@type':'Organization',name:'Animamus'}}))});document.head.appendChild(ld)}}
+  if(!document.getElementById('fxLd')){const ld=document.createElement('script');ld.type='application/ld+json';ld.id='fxLd';ld.textContent=JSON.stringify({'@context':'https://schema.org','@graph':F.map(w=>({'@type':'VideoObject',name:t(w.cl)+' — '+t(w.tt),description:t(w.d)||t(w.cl)+' — '+t(w.tt),thumbnailUrl:/^https?:/.test(w.img||'')?w.img:'https://animamus.art.br'+w.img,uploadDate:'2026-10-29',embedUrl:'https://player.vimeo.com/video/'+w.vm,publisher:{'@type':'Organization',name:'Animamus'}}))});document.head.appendChild(ld)}}
 {const hm=location.hash.match(/^#\/([\w-]+)/);const k=hm?catOf(hm[1]):null;if(k){addEventListener('load',()=>setTimeout(()=>{const s=$('#trabalhos');if(s)scrollTo(0,s.getBoundingClientRect().top+scrollY)},60))}}
 
 /* ---------- destaques: um filme por vez, em tela cheia ---------- */
