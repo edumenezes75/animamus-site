@@ -120,6 +120,20 @@ html.motion .s-clients{--len:260!important}
 .s-brand .bm .talk:hover{opacity:.8}
 .s-brand .offices#contato{padding-top:clamp(24px,4vh,48px);padding-bottom:clamp(36px,6vh,64px)}
 @media (max-width:860px){.s-brand .bm .pains,.s-brand .bm .talk{font-size:clamp(22px,6vw,32px)}}
+
+/* prov → estúdio: horizontal push */
+.s-prov .stage{padding:0!important;display:block!important}
+.pw-track{display:flex;flex-direction:column}
+.pw-panel{box-sizing:border-box;min-height:100svh}
+.pw-prov{display:flex;align-items:center;padding:var(--bar) var(--gutter) 30px;background:linear-gradient(100deg,#232353 0%,#334694 40%,#CF5790 72%,#E8AA50 100%);color:#F2F0F5}
+.pw-panel.s-words{background:var(--bg);color:var(--ink,#111);box-shadow:-3px 0 0 var(--bg)}
+.s-words .wst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:var(--sp-3);align-items:start;align-content:center;min-height:100svh;box-sizing:border-box;padding:calc(var(--bar) + 28px) var(--gutter) 36px}
+@media (max-width:700px){.s-words .wst{grid-template-columns:1fr}}
+html.motion .pw-track{flex-direction:row;width:200%;height:100%;will-change:transform}
+html.motion .pw-panel{width:50%;height:100%;min-height:0;flex:none}
+html.motion .s-words .wst{height:100%;min-height:0}
+.pw-anchor{position:absolute;left:0;top:100svh;width:1px;height:1px;pointer-events:none}
+html.motion .pw-anchor{top:calc((var(--len) - 100) * .78svh)}
 </style>
 <title>Animamus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -472,14 +486,10 @@ html.motion .s-promise{background:var(--dark)}
 
   <section class="s-films pad" id="trabalhos" aria-labelledby="fxH"><div class="fx-head"><h2 id="fxH">Filmes</h2><span class="mono" id="fxCount"></span></div><div id="fxCats"></div></section>
 
-  <section class="scene s-prov" style="--len:190" aria-label="Provocação"><div class="stage"><h2 class="prov-line" id="provLine">Nunca foi tão fácil fazer uma imagem.<br>Nem tão difícil fazer uma que alguém lembre.</h2></div></section>
-
-  <section class="s-words" id="estudio" aria-labelledby="wordsH">
-    <div class="stage">
+  <section class="scene s-prov" style="--len:300" aria-label="Provocação"><span class="pw-anchor" id="estudio" aria-hidden="true"></span><div class="stage"><div class="pw-track" id="pwTrack"><div class="pw-panel pw-prov"><h2 class="prov-line" id="provLine">Nunca foi tão fácil fazer uma imagem.<br>Nem tão difícil fazer uma que alguém lembre.</h2></div><div class="pw-panel s-words" aria-labelledby="wordsH"><div class="wst">
       <span class="mono" style="color:var(--ink-2);margin-bottom:22px">Estúdio</span>
       <p class="words" id="wordsH" data-words>Em 22 anos, a ferramenta mudou: do analógico ao digital, do digital à IA. O trabalho continua o mesmo. Entender o que precisa ser dito, filmar, finalizar.</p>
-    </div>
-  </section>
+    </div></div></div></div></section>
   <div class="svc flow" id="flow">
     <p class="fl-h">Da ideia à entrega.</p>
     <ol class="fl-steps"><li class="fl-line" aria-hidden="true"><b></b></li>
@@ -569,12 +579,12 @@ function kick(){if(!raf)raf=requestAnimationFrame(tick)}
 function scene(el,apply){const s={el,apply,v:0,last:-1};scenes.push(s);return s}
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{scenes.forEach(s=>s.last=-1);kick()});
 /* ---------- transitions ---------- */
-const txIns=[];let barTx=null;
+const txIns=[];let barTx=null;let pwLight=false,pwDone=false;
 /* arrival curve: gentle departure, long soft landing (like a strong ease-in on the last keyframe) */
 function bez(x1,y1,x2,y2){const A=(a,b)=>1-3*b+3*a,B=(a,b)=>3*b-6*a,C=a=>3*a;const cv=(t,a,b)=>((A(a,b)*t+B(a,b))*t+C(a))*t,dv=(t,a,b)=>3*A(a,b)*t*t+2*B(a,b)*t+C(a);
   return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;for(let i=0;i<6;i++){const d=dv(t,x1,x2);if(Math.abs(d)<1e-6)break;t-=(cv(t,x1,x2)-x)/d}t=clamp01(t);return cv(t,y1,y2)}}
 const land=bez(.3,0,.4,1);
-function isDarkScene(el){return !!el&&(el.classList.contains('s-work')||el.classList.contains('s-prov')||el.classList.contains('s-promise')||el.classList.contains('s-gen')||el.classList.contains('s-feat')||el.classList.contains('s-clients')||el.classList.contains('s-archive'))}
+function isDarkScene(el){return !!el&&(el.classList.contains('s-work')||(el.classList.contains('s-prov')&&!pwLight)||el.classList.contains('s-promise')||el.classList.contains('s-gen')||el.classList.contains('s-feat')||el.classList.contains('s-clients')||el.classList.contains('s-archive'))}
 function setupTx(){txIns.length=0;
   const blocks=[...$$('main .scene, main .s-films, main .svc, main .offices')].sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   blocks.forEach(b=>b.classList.remove('tx-in','tx-out','tx-pair'));
@@ -595,8 +605,8 @@ function txRun(dt){let moving=false;barTx=null;
   txIns.forEach(x=>{const q=x.last;if(q>0&&q<1){const E=land(q);const top=(1-E)/2*VH;
     if(top<30)barTx=isDarkScene(x.el);else if(x.prev)barTx=(.04*E*VH)<30?isDarkScene(x.prevEl):false}});
   return moving}
-function veil(){const h=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar'))||61;let on=false;$$('.s-films,.svc,.offices,.foot').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<h-2&&r.bottom>0)on=true});const hero=$('.s-hero');if(hero&&hero.getBoundingClientRect().bottom<=2)on=true;const colored=$$('.s-prov,.s-promise,.s-gen,.s-clients,.s-hero,.s-brand').some(el=>{const r=el.getBoundingClientRect();return r.top<h&&r.bottom>0});document.body.classList.toggle('veil',on&&!colored)}
-function darkBar(){veil();const y=30;let dark=false;if(barTx!==null){document.body.classList.toggle('on-dark',barTx);return}$$('.s-work,.s-feat,.s-films,.s-promise,.s-prov,.s-gen,.s-clients,.s-brand,.offices,.foot').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>y)dark=true});
+function veil(){const h=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar'))||61;let on=false;$$('.s-films,.svc,.offices,.foot').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<h-2&&r.bottom>0)on=true});const hero=$('.s-hero');if(hero&&hero.getBoundingClientRect().bottom<=2)on=true;const colored=$$((pwDone?'':'.s-prov,')+'.s-promise,.s-gen,.s-clients,.s-hero,.s-brand').some(el=>{const r=el.getBoundingClientRect();return r.top<h&&r.bottom>0});document.body.classList.toggle('veil',on&&!colored)}
+function darkBar(){veil();const y=30;let dark=false;if(barTx!==null){document.body.classList.toggle('on-dark',barTx);return}$$('.s-work,.s-feat,.s-films,.s-promise,.s-prov,.s-gen,.s-clients,.s-brand,.offices,.foot').forEach(el=>{if(pwLight&&el.classList.contains('s-prov'))return;const r=el.getBoundingClientRect();if(r.top<=y&&r.bottom>y)dark=true});
   const hd=$('#heroDim');if(hd&&+hd.style.opacity>.5){const r=$('.s-hero').getBoundingClientRect();if(r.bottom>y)dark=true}document.body.classList.toggle('on-dark',dark)}
 
 /* ---------- 1 · hero: the blob swallows the screen ---------- */
@@ -611,7 +621,8 @@ if(MOTION)scene($('.s-hero'),p=>{
   });
 
 /* ---------- Provocação: line settles in ---------- */
-if(MOTION)scene($('.s-prov'),p=>{const o=clamp01((p-.03)/.2);const l=$('#provLine');l.style.opacity=o.toFixed(3);l.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'});else $('#provLine').style.opacity=1;
+
+if(MOTION)scene($('.s-prov'),p=>{const o=clamp01((p-.02)/.12);const l=$('#provLine');l.style.opacity=o.toFixed(3);l.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)';const k=land(clamp01((p-.34)/.44));$('#pwTrack').style.transform='translate3d('+(-50*k).toFixed(4)+'%,0,0)';pwLight=k>.5;pwDone=k>.97});else $('#provLine').style.opacity=1;
 /* ---------- filmes: categorias (curadoria do Fabio) + grade + player em tela cheia ---------- */
 const CATS=[['case',{pt:'Case stories',en:'Case stories'}],['campanha',{pt:'Publicidade',en:'Advertising'}],['evento',{pt:'Eventos',en:'Events'}],['corporate',{pt:'Institucional',en:'Corporate'}],['sports',{pt:'Esporte',en:'Sports'}],['animacao',{pt:'Animação',en:'Animation'}]];
 const ORDER={case:['adidas','heineken-star','hermeto','amstel-district','desperados','airsilva','heineken-greenride','heineken-beco','spaten','simone','autism'],campanha:['bourbon','eleve-bonitona','eleve-olheiras','eleve-bocejo','dukan-1','dukan-2','fmu','acer','rayban-gloria','colgate','chilli'],evento:['googlebf','youtube','rayban-ocupa'],corporate:['google-itau','wellhub','alvarez'],sports:['redbull-station'],animacao:['accenture','accenture-renew','hotel-bourbon']};
@@ -748,7 +759,7 @@ function agList(el,a){el.textContent='';a.forEach(x=>{const e=document.createEle
   addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',()=>{lastP=-1;draw()});draw()})();
 (function(){
 if(!document.documentElement.classList.contains('motion')||!('IntersectionObserver' in window))return;
-const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['#estudio .mono',0,''],['.s-brand .offices>div',.14,''],['.s-brand .foot',.1,'rv-f']];
+const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['.s-words .mono',0,''],['.s-brand .offices>div',.14,''],['.s-brand .foot',.1,'rv-f']];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -15% 0px'});
 G.forEach(([sel,st,extra])=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(extra)el.classList.add(extra);if(st)el.style.setProperty('--d',(i*st).toFixed(2)+'s');io.observe(el)}));
 })();
