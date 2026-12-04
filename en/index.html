@@ -293,7 +293,7 @@ html:not(.motion) .reach{position:static;opacity:1;margin-top:24px}
   .offices{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-.s-films{background:var(--dark);color:#F2F2F0;padding-block:clamp(96px,7.5vw,112px) calc(clamp(40px,5vw,80px) + var(--tx) * .5svh)}
+.s-films{background:var(--dark);color:#F2F2F0;padding-block:clamp(96px,7.5vw,112px) clamp(56px,6vw,96px)}
 .fx-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2vw,28px);padding-bottom:14px;border-bottom:1px solid rgba(242,242,240,.16)}
 .fx-head h2{margin:0;font-family:var(--display);font-weight:760;font-size:clamp(20px,1.8vw,26px);line-height:1;letter-spacing:-.01em}
 .fx-head .mono{opacity:.6}
@@ -580,7 +580,7 @@ function setupTx(){txIns.length=0;
   blocks.forEach(b=>b.classList.remove('tx-in','tx-out','tx-pair'));
   blocks.forEach((b,i)=>{if(i===0||!b.classList.contains('scene'))return;const a=blocks[i-1];b.classList.add('tx-in');
     const pair=a.classList.contains('scene');if(pair){a.classList.add('tx-out');b.classList.add('tx-pair')}
-    const x={el:b,st:b.querySelector('.stage'),prev:pair?a.querySelector('.stage'):null,prevEl:pair?a:null,v:-1,last:-1};txIns.push(x)})}
+    const x={el:b,st:b.querySelector('.stage'),prev:pair?a.querySelector('.stage'):null,prevEl:pair?a:null,early:!pair&&b.classList.contains('s-prov'),v:-1,last:-1};txIns.push(x)})}
 function txDraw(x,q){const st=x.st;
   if(q<=0){st.style.clipPath='inset(50%)';st.style.transform='';st.style.visibility='hidden';st.style.willChange=''}
   else if(q>=1){st.style.clipPath='none';st.style.transform='';st.style.visibility='';st.style.willChange=''}
@@ -588,7 +588,7 @@ function txDraw(x,q){const st=x.st;
     st.style.visibility='';st.style.willChange='transform,clip-path';st.style.clipPath='inset('+ins+' '+ins+' '+ins+' '+ins+')';st.style.transform='scale('+sc.toFixed(5)+')'}
   if(x.prev){const k=q<=0?0:q>=1?1:land(q),on=q>0&&q<1;x.prev.style.transform=on?'scale('+(1-.08*k).toFixed(5)+')':'';x.prev.style.willChange=on?'transform':'';x.prev.style.setProperty('--dim',on?(.55*k).toFixed(4):'0')}}
 function txRun(dt){let moving=false;barTx=null;
-  txIns.forEach(x=>{const r=x.el.getBoundingClientRect();const tg=clamp01(1-r.top/TX);
+  txIns.forEach(x=>{const r=x.el.getBoundingClientRect();const tg=clamp01((1-r.top/TX)*(x.early?1.6:1));
     if(x.v<0||r.top>VH*4||r.bottom<-VH*3)x.v=tg;else{x.v=step(x.v,tg,2.6,dt,TMIN_TX);if(Math.abs(tg-x.v)<.0004)x.v=tg;else moving=true}
     if(x.v!==x.last){x.last=x.v;txDraw(x,x.v)}
 });
