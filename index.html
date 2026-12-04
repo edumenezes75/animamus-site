@@ -134,6 +134,9 @@ html.motion .pw-panel{width:50%;height:100%;min-height:0;flex:none}
 html.motion .s-words .wst{height:100%;min-height:0}
 .pw-anchor{position:absolute;left:0;top:100svh;width:1px;height:1px;pointer-events:none}
 html.motion .pw-anchor{top:calc((var(--len) - 100) * .78svh)}
+
+/* parallax: camadas com translate próprio, sem brigar com transform */
+html.motion .fx-card .th i{inset:-9% 0}
 </style>
 <title>Animamus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -764,6 +767,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 G.forEach(([sel,st,extra])=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(extra)el.classList.add(extra);if(st)el.style.setProperty('--d',(i*st).toFixed(2)+'s');io.observe(el)}));
 })();
 (function(){const b=document.querySelector('[data-brand]');if(!b||!('IntersectionObserver' in window)){if(b)b.classList.add('in');return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('in');io.disconnect()}}),{threshold:.4});io.observe(b)})();
+
+/* ---------- parallax (só com motion) ---------- */
+if(MOTION){
+  const hb=$('#blob'),hm=$('#heroMark'),hf=$('#heroFoot');
+  scene($('.s-hero'),p=>{if(hb)hb.style.translate='0 '+(p*80).toFixed(1)+'px';if(hm)hm.style.translate='0 '+(p*-60).toFixed(1)+'px';if(hf)hf.style.translate='0 '+(p*-30).toFixed(1)+'px'});
+  let fxPx=false;
+  function fxParallax(){fxPx=false;const h=innerHeight;document.querySelectorAll('.fx-card .th i').forEach(i=>{const r=i.parentElement.getBoundingClientRect();if(r.bottom<-h||r.top>h*2)return;const d=(r.top+r.height/2-h/2)/h;i.style.translate='0 '+(d*-20).toFixed(1)+'px'})}
+  addEventListener('scroll',()=>{if(!fxPx){fxPx=true;requestAnimationFrame(fxParallax)}},{passive:true});
+  addEventListener('resize',fxParallax);fxParallax();
+}
 
 /* ---------- boot ---------- */
 $$('#langSeg [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
