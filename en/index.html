@@ -418,6 +418,7 @@ html.motion .s-promise{background:var(--dark)}
 .s-clients .stage{background:#1E1E22!important}
 .s-brand{background:#0D0D0F!important}
 .s-brand .bm{justify-content:center!important;padding-bottom:clamp(72px,14vh,160px)!important}
+.s-brand .bm .pains{text-decoration:none!important}.s-brand .bm .pains .pl{display:block;position:relative;width:max-content;max-width:100%}.s-brand .bm .pains .pl::after{content:'';position:absolute;left:0;right:0;top:54%;height:.06em;background:currentColor;transform:scaleX(var(--s,1));transform-origin:left center}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Animamus", "alternateName": "Animamus Production & Post Production", "url": "https://animamus.art.br/", "logo": "https://animamus.art.br/apple-touch-icon.png", "image": "https://animamus.art.br/og.jpg", "description": "Produtora criativa independente, fundada em São Paulo. Criação, produção e finalização de filmes.", "telephone": "+55 11 98983-7204", "email": "fabio@animamus.art.br", "address": {"@type": "PostalAddress", "streetAddress": "Av. Macuco, 726, 1 andar, sala 1101", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04523-001", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/animamusfilms/", "https://www.facebook.com/animamusfilms"]}</script>
@@ -646,7 +647,7 @@ function buildFeat(){feTrack.innerHTML='';feNav.innerHTML='';
     b.onclick=()=>{const span=feSec.offsetHeight-VH-(feSec.classList.contains('tx-out')?TX:0);const p=.06+.88*(k/Math.max(1,fs.length-1));scrollTo({top:feSec.getBoundingClientRect().top+scrollY+span*p,behavior:reduce?'auto':'smooth'})};feNav.appendChild(b)});
   feBtns=[...feNav.children];feTrack.style.width=(fs.length*100)+'%';[...feTrack.children].forEach(s=>s.style.flexBasis=(100/fs.length)+'%')}
 if(MOTION)scene(feSec,p=>{const n=feTrack.children.length;if(!n)return;const x=clamp01((p-.06)/.88)*(n-1);const k=Math.min(n-1,Math.floor(x));const f=x-k;const pos=k>=n-1?n-1:k+ease(clamp01((f-.65)/.35));
-  feTrack.style.transform='translate3d('+(-pos*100/n).toFixed(4)+'%,0,0)';feBtns.forEach((b,j)=>b.style.setProperty('--f',clamp01(1-Math.abs(pos-j)).toFixed(3)))});
+  feTrack.style.transform='translate3d('+(-pos*100/n).toFixed(4)+'%,0,0)';[...feTrack.children].forEach((sl,j)=>{const t=j===0?clamp01(p/.07):clamp01((x-(j-.35))/.35);if(sl._t===t)return;sl._t=t;const els=sl.querySelectorAll('.fe-aw,.k,h3,p,.fe-cr');const m=els.length;els.forEach((e,i)=>{const st=m>1?i*.5/(m-1):0;const v=ease(clamp01((t-st)/.5));e.style.opacity=v.toFixed(3);e.style.transform=v>=1?'':'translateY('+((1-v)*22).toFixed(1)+'px)'})});feBtns.forEach((b,j)=>b.style.setProperty('--f',clamp01(1-Math.abs(pos-j)).toFixed(3)))});
 
 
 /* ---------- 4 · words light up one by one ---------- */
@@ -681,10 +682,18 @@ function setLang(l){L=l;document.documentElement.lang=l==='en'?'en':'pt-BR';setM
   $$('#langSeg [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));buildFilms();buildFeat();buildWords();scenes.forEach(s=>s.last=-1);kick();try{localStorage.setItem('animamus-lang',l)}catch(e){}}
 $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==L)location.href=b.dataset.lang==='en'?'/en/':'/'}));
 
+/* ---------- contato: linhas surgem e o risco é desenhado com a rolagem ---------- */
+(function(){const bm=document.querySelector('.s-brand .bm');const pn=bm&&bm.querySelector('.pains');const tk=bm&&bm.querySelector('.talk');if(!pn||!tk)return;
+  const lines=pn.innerHTML.split(/<br\s*\/?>/i).map(x=>x.trim()).filter(Boolean);pn.innerHTML=lines.map(l=>'<span class="pl">'+l+'</span>').join('');
+  if(!MOTION)return;const pls=[...pn.querySelectorAll('.pl')];const n=pls.length;let lastP=-1,rq=0;
+  function draw(){rq=0;const r=bm.getBoundingClientRect();const p=clamp01((innerHeight-r.top)/(innerHeight*.75));if(p===lastP)return;lastP=p;
+    pls.forEach((el,i)=>{const a=i*.15;const v=ease(clamp01((p-a)/.16));const sx=ease(clamp01((p-a-.09)/.16));el.style.opacity=v.toFixed(3);el.style.transform=v>=1?'':'translateY('+((1-v)*20).toFixed(1)+'px)';el.style.setProperty('--s',sx.toFixed(3))});
+    const v=ease(clamp01((p-(n*.15+.06))/.18));tk.style.opacity=v.toFixed(3);tk.style.transform=v>=1?'':'translateY('+((1-v)*20).toFixed(1)+'px)'}
+  addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',()=>{lastP=-1;draw()});draw()})();
 (function(){
 if(!document.documentElement.classList.contains('motion')||!('IntersectionObserver' in window))return;
-const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['#estudio .mono',0,''],['.svc li',.14,''],['.s-brand .offices>div',.14,''],['.s-brand .bm',.1,''],['.s-brand .foot',.1,'rv-f']];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.matches('.s-brand .bm')){const f=document.querySelector('.s-brand .foot');if(f){f.style.setProperty('--d','.45s');f.classList.add('in');io.unobserve(f)}}}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
+const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['#estudio .mono',0,''],['.svc li',.14,''],['.s-brand .offices>div',.14,''],['.s-brand .foot',.1,'rv-f']];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
 G.forEach(([sel,st,extra])=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(extra)el.classList.add(extra);if(st)el.style.setProperty('--d',(i*st).toFixed(2)+'s');io.observe(el)}));
 })();
 (function(){const b=document.querySelector('[data-brand]');if(!b||!('IntersectionObserver' in window)){if(b)b.classList.add('in');return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('in');io.disconnect()}}),{threshold:.4});io.observe(b)})();
