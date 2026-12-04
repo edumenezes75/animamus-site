@@ -705,7 +705,7 @@ function setLang(l){L=l;document.documentElement.lang=l==='en'?'en':'pt-BR';setM
 $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==L)location.href=b.dataset.lang==='en'?'/en/':'/'}));
 
 /* ---------- conteúdo editável pelo painel (animamus.vercel.app/painel) ---------- */
-(function(){const API='https://animamus.vercel.app/api/content';const BASE_STAMP='2026-12-04T17:00:32.576Z';
+(function(){const API='https://animamus.vercel.app/api/content';const BASE_STAMP='2026-12-04T17:01:51.748Z';
   const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const tx=o=>o==null?'':(typeof o==='string'?o:(o[L]||o.pt||''));
   function apply(c){if(!c||!Array.isArray(c.filmes)||!c.textos||(BASE_STAMP&&c.atualizado===BASE_STAMP))return;const T=c.textos;
