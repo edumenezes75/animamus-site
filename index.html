@@ -124,13 +124,13 @@ html.motion .s-clients{--len:260!important}
 <title>Animamus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Hanken+Grotesk:wght@400;500;600&family=Martian+Mono:wdth,wght@87.5,400;87.5,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&family=Martian+Mono:wdth,wght@87.5,400;87.5,500&display=swap">
 <style>
 :root{
   --fs-display:clamp(40px,5.6vw,96px); --fs-statement:var(--fs-h1); --sp-3:24px; --fs-h1:clamp(30px,4.4vw,64px); --fs-h2:clamp(24px,2.8vw,40px);
   --fs-lead:clamp(18px,1.8vw,24px); --fs-body:18px; --fs-small:15px; --fs-micro:12px; --sp-2:12px;
   --bg:#F2F2F0; --ink:#111113; --ink-2:#5E5E64; --line:#D5D5D1; --dark:#111113; --tile:#1E1E21;
-  --display:"Anybody","Arial Narrow",system-ui,sans-serif;
+  --display:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
   --body:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
   --tx:50; --mono:"Martian Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --e-in:cubic-bezier(.22,1,.36,1);
@@ -145,7 +145,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .mono{font-family:var(--mono);font-size:max(13px,var(--fs-micro));letter-spacing:.07em;text-transform:uppercase}
-h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;font-variation-settings:"wdth" 88;text-wrap:balance}
+h1,h2,h3{font-family:var(--display);margin:0;font-weight:700;text-wrap:balance}
 .pad{padding-inline:var(--gutter)}
 
 
@@ -204,7 +204,7 @@ html:not(.motion) .mk-in,.mk-in.ready{opacity:1}
 .hero-step{position:absolute;left:0;right:0;top:50%;margin:0;transform:translateY(-50%);text-align:center;z-index:4;pointer-events:none;opacity:0;color:#F2F0F5;font-family:var(--display);font-weight:760;font-size:var(--fs-h1);line-height:1.02;letter-spacing:-.02em;padding:0 var(--gutter)}
 .hero-mark svg{display:block;width:100%;height:auto;aspect-ratio:606/92;shape-rendering:geometricPrecision}
 .bar .logo svg{aspect-ratio:606/92}
-.hero-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;text-align:center;color:#fff;font-family:var(--display);font-weight:760;font-size:var(--fs-display);line-height:.98;letter-spacing:-.02em;font-variation-settings:"wdth" 84;opacity:0;padding-inline:var(--gutter)}
+.hero-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;text-align:center;color:#fff;font-family:var(--display);font-weight:760;font-size:var(--fs-display);line-height:.98;letter-spacing:-.02em;opacity:0;padding-inline:var(--gutter)}
 .hero-foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);z-index:3;color:var(--ink-2)}
 .hero-dim{position:absolute;inset:0;background:var(--dark);opacity:0;z-index:4;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){.hero-blob{animation:blobDrift 22s ease-in-out infinite}}
@@ -216,7 +216,7 @@ html:not(.motion) .mk-in,.mk-in.ready{opacity:1}
 .arch{list-style:none;margin:0;padding:0;border-top:1.5px solid #333337}
 .arch button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.6fr) minmax(0,.6fr);gap:18px;align-items:baseline;width:100%;padding:13px 6px;border-bottom:1.5px solid #333337;transition:background .15s,color .15s}
 .arch button:hover,.arch button:focus-visible{background:#F2F2F0;color:var(--dark)}
-.arch .cl{font-family:var(--display);font-weight:700;font-size:var(--fs-lead);font-variation-settings:"wdth" 88}
+.arch .cl{font-family:var(--display);font-weight:700;font-size:var(--fs-lead);}
 .arch .mono{opacity:.85}
 
 
@@ -230,10 +230,10 @@ html:not(.motion) .mk-in,.mk-in.ready{opacity:1}
 
 
 .s-words .stage{background:var(--bg);display:grid;align-content:center;padding:calc(var(--bar) + 20px) var(--gutter) 30px}
-.words{text-wrap:balance;font-family:var(--display);font-weight:650;font-size:var(--fs-h1);line-height:1.06;letter-spacing:-.015em;font-variation-settings:"wdth" 88;max-width:22ch;margin:0}
+.words{text-wrap:balance;font-family:var(--display);font-weight:650;font-size:var(--fs-h1);line-height:1.06;letter-spacing:-.015em;max-width:22ch;margin:0}
 .words{max-width:none}
 .words .wseg{display:block}
-.words .wseg.l{font-size:var(--fs-h1);font-weight:760;line-height:1.04;letter-spacing:-.02em;font-variation-settings:"wdth" 84;margin-bottom:.6em;max-width:24em}
+.words .wseg.l{font-size:var(--fs-h1);font-weight:760;line-height:1.04;letter-spacing:-.02em;margin-bottom:.6em;max-width:24em}
 .words .wseg.b{font-size:var(--fs-h2);font-weight:500;line-height:1.3;letter-spacing:-.01em;margin-bottom:.9em;max-width:24em}
 .words .wseg.b:last-child{margin-top:1.6em;margin-bottom:0}
 .words .wseg.k{font-size:var(--fs-h2);font-weight:650;line-height:1.15;letter-spacing:-.015em;margin-bottom:.12em}
@@ -250,18 +250,18 @@ html:not(.motion) .mk-in,.mk-in.ready{opacity:1}
 .svc{list-style:none;margin:0;padding:0 var(--gutter) clamp(48px,7vw,100px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .svc li{padding:22px 24px 8px 0;border-top:1.5px solid var(--ink)}
 .svc li+li{padding-left:24px;border-left:1.5px solid var(--line)}
-.svc strong{display:block;font-family:var(--display);font-size:var(--fs-h2);font-variation-settings:"wdth" 92;margin-bottom:8px}
+.svc strong{display:block;font-family:var(--display);font-size:var(--fs-h2);margin-bottom:8px}
 .svc span{color:var(--ink-2)}
 
 
 .s-clients .stage{background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:var(--sp-3);padding-top:var(--bar)}
-.strip{display:flex;gap:.5em;white-space:nowrap;font-family:var(--display);font-weight:760;font-size:clamp(64px,12vw,190px);line-height:1;letter-spacing:-.02em;font-variation-settings:"wdth" 84;padding-left:var(--gutter);will-change:transform}
+.strip{display:flex;gap:.5em;white-space:nowrap;font-family:var(--display);font-weight:760;font-size:clamp(64px,12vw,190px);line-height:1;letter-spacing:-.02em;padding-left:var(--gutter);will-change:transform}
 .strip span.sl{color:var(--line)}
 .cl-head{padding-inline:var(--gutter);display:flex;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
 .cl-head .ag{color:var(--ink-2);max-width:70ch}
 
 
-.big{font-family:var(--display);font-weight:760;font-size:clamp(56px,14vw,230px);line-height:.9;letter-spacing:-.03em;font-variation-settings:"wdth" 84;will-change:transform}
+.big{font-family:var(--display);font-weight:760;font-size:clamp(56px,14vw,230px);line-height:.9;letter-spacing:-.03em;will-change:transform}
 .reach{position:absolute;left:0;right:0;bottom:clamp(28px,7vh,72px);display:flex;justify-content:center;gap:clamp(16px,4vw,56px);flex-wrap:wrap;opacity:0;padding-inline:var(--gutter)}
 .reach a{font-size:var(--fs-lead);text-underline-offset:5px;text-decoration-thickness:1px}
 .offices{background:none;color:#F2F2F0;padding:0 var(--gutter) clamp(48px,6vw,88px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);text-align:center}
@@ -407,14 +407,6 @@ html.motion .s-promise{background:var(--dark)}
 .fe-cr span b{font-weight:400;opacity:.6;margin-right:7px;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
 @media(max-width:860px){.fe-cr{display:none}}
 .fxo-aw{display:flex;flex-wrap:wrap;gap:6px;grid-column:1}
-</style>
-<script>try{const fv=new URLSearchParams(location.search).get('f');const FS={'1':'Instrument+Sans:wdth,wght@75..100,400..700','2':'Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..700','3':'Hanken+Grotesk:wght@400..800'};if(FS[fv]){document.documentElement.classList.add('f'+fv);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FS[fv]+'&display=swap';document.head.appendChild(l);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"],a[href^="#"]');if(a&&a.getAttribute('href').charAt(0)==='/'&&!a.href.includes('f=')){const u=new URL(a.href);u.searchParams.set('f',fv);a.href=u.toString()}},true)}}catch(e){}</script>
-<style>
-html.f1{--display:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;--body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;--mono:"Instrument Sans",ui-sans-serif,system-ui,sans-serif}
-html.f1 .mono{letter-spacing:.06em;font-weight:500}
-html.f2{--display:"Instrument Serif",Georgia,serif;--body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;--mono:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;font-synthesis:none}
-html.f2 .mono{letter-spacing:.06em;font-weight:500}
-html.f3{--display:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Animamus", "alternateName": "Animamus Production & Post Production", "url": "https://animamus.art.br/", "logo": "https://animamus.art.br/apple-touch-icon.png", "image": "https://animamus.art.br/og.jpg", "description": "Produtora criativa independente, fundada em São Paulo. Criação, produção e finalização de filmes.", "telephone": "+55 11 98983-7204", "email": "fabio@animamus.art.br", "address": {"@type": "PostalAddress", "streetAddress": "Av. Macuco, 726, 1 andar, sala 1101", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04523-001", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/animamusfilms/", "https://www.facebook.com/animamusfilms"]}</script>
