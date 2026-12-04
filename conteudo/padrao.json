@@ -1,0 +1,920 @@
+{
+ "versao": 1,
+ "filmes": [
+  {
+   "id": "adidas",
+   "categoria": "case",
+   "cliente": "adidas",
+   "titulo": {
+    "pt": "Inevitable",
+    "en": "Inevitable"
+   },
+   "agencia": "Independente",
+   "vimeo": "1241292110",
+   "capa": "/filmes/posters/adidas-inevitable.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Para lançar o novo uniforme do Club América, a voz que gravou o pregão “fierro viejo” há trinta anos foi chamada para gravá-lo de novo. Os torcedores trocam qualquer camisa antiga por uma nova. 63,6 milhões de alcance e mais de 150 matérias em 24 horas.",
+    "en": "To launch Club América’s new kit, the voice behind the “fierro viejo” scrap-truck call recorded it again thirty years later. Fans trade any old shirt for a new one. 63.6M reach and 150+ articles in 24 hours."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção, edição e liderança criativa",
+      "en": "Direction, editing and creative lead"
+     },
+     "nome": "Edu Menezes"
+    },
+    {
+     "funcao": {
+      "pt": "Roteiro",
+      "en": "Script"
+     },
+     "nome": "Pedro Rosas"
+    },
+    {
+     "funcao": {
+      "pt": "Motion",
+      "en": "Motion"
+     },
+     "nome": "Caio Gandolfi"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "heineken-star",
+   "categoria": "case",
+   "cliente": "Heineken",
+   "titulo": {
+    "pt": "Sensitive Star",
+    "en": "Sensitive Star"
+   },
+   "agencia": "",
+   "vimeo": "1246780352",
+   "capa": "/filmes/posters/heineken-sensitive-star.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "hermeto",
+   "categoria": "case",
+   "cliente": "Budweiser",
+   "titulo": {
+    "pt": "Hermeto: Made of Music",
+    "en": "Hermeto: Made of Music"
+   },
+   "agencia": "Africa",
+   "vimeo": "1241299729",
+   "capa": "/filmes/posters/hermeto-made-of-music.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Apresenta Hermeto Pascoal a uma geração que nunca o ouviu: parâmetros tirados das gravações dele distorcem a foto do visitante e a transformam numa capa de playlist. Mais de 9.000 capas e buscas por Hermeto +600%.",
+    "en": "Introduces Hermeto Pascoal to a generation that never heard him: parameters from his recordings distort a visitor’s photo into a playlist cover. 9,000+ covers, searches for Hermeto up 600%."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Motion",
+      "en": "Motion"
+     },
+     "nome": "Edu Menezes"
+    },
+    {
+     "funcao": {
+      "pt": "Direção de arte",
+      "en": "Art direction"
+     },
+     "nome": "Fernando Marar"
+    },
+    {
+     "funcao": {
+      "pt": "Direção de criação executiva",
+      "en": "Executive creative director"
+     },
+     "nome": "Matias Menendez"
+    }
+   ],
+   "premios": [
+    {
+     "pt": "Cannes Lions · Prata",
+     "en": "Cannes Lions · Silver"
+    },
+    {
+     "pt": "One Show · Bronze",
+     "en": "One Show · Bronze"
+    }
+   ]
+  },
+  {
+   "id": "amstel-district",
+   "categoria": "case",
+   "cliente": "Amstel",
+   "titulo": {
+    "pt": "Amstel District",
+    "en": "Amstel District"
+   },
+   "agencia": "Hands",
+   "vimeo": "1252720432",
+   "capa": "/filmes/posters/amstel-district.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "desperados",
+   "categoria": "case",
+   "cliente": "Heineken",
+   "titulo": {
+    "pt": "Galeria Desperados",
+    "en": "Galeria Desperados"
+   },
+   "agencia": "",
+   "vimeo": "1246781930",
+   "capa": "/filmes/posters/heineken-desperados.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "airsilva",
+   "categoria": "case",
+   "cliente": "Volt Sport",
+   "titulo": {
+    "pt": "Air Silva",
+    "en": "Air Silva"
+   },
+   "agencia": "Africa",
+   "vimeo": "1241293210",
+   "capa": "/filmes/posters/air-silva.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Leônidas da Silva, o inventor da bicicleta no futebol, volta ao jogo. Buscas por Leônidas +4.562% e 91% de menções positivas.",
+    "en": "Leônidas da Silva, inventor of the bicycle kick, back in the game. Searches for Leônidas up 4,562% and 91% positive mentions."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção de criação",
+      "en": "Creative director"
+     },
+     "nome": "Sergio Gordilho"
+    },
+    {
+     "funcao": {
+      "pt": "Edição",
+      "en": "Editing"
+     },
+     "nome": "Fernando Freitas"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "heineken-greenride",
+   "categoria": "case",
+   "cliente": "Heineken",
+   "titulo": {
+    "pt": "Green Ride",
+    "en": "Green Ride"
+   },
+   "agencia": "",
+   "vimeo": "1240497709",
+   "capa": "/filmes/posters/heineken-green-ride.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "heineken-beco",
+   "categoria": "case",
+   "cliente": "Heineken",
+   "titulo": {
+    "pt": "Beco das Garrafas",
+    "en": "Beco das Garrafas"
+   },
+   "agencia": "",
+   "vimeo": "1247632305",
+   "capa": "/filmes/posters/heineken-beco-das-garrafas.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "spaten",
+   "categoria": "case",
+   "cliente": "Spaten",
+   "titulo": {
+    "pt": "Fight Night",
+    "en": "Fight Night"
+   },
+   "agencia": "GUT",
+   "vimeo": "1241316363",
+   "capa": "/filmes/posters/spaten-fight-night.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Primeiro evento ao vivo da Spaten em São Paulo, a última luta de Anderson Silva no Brasil e a maior audiência de boxe da TV Globo desde 2004. Segunda edição em 2025.",
+    "en": "Spaten’s first live event in São Paulo, Anderson Silva’s last fight in Brazil and TV Globo’s biggest boxing audience since 2004. Second edition in 2025."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Motion",
+      "en": "Motion"
+     },
+     "nome": "Edu Menezes"
+    },
+    {
+     "funcao": {
+      "pt": "Direção de criação",
+      "en": "Creative director"
+     },
+     "nome": "Lucas Adam"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "simone",
+   "categoria": "case",
+   "cliente": "Itaú",
+   "titulo": {
+    "pt": "Letters From Simone",
+    "en": "Letters From Simone"
+   },
+   "agencia": "ATENAS.ag",
+   "vimeo": "1241305729",
+   "capa": "/filmes/posters/letters-from-simone.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Fernanda Montenegro lê Simone de Beauvoir num parque de São Paulo e quinze mil pessoas se sentam na grama para ouvir. Sem CGI: uma mesa, um copo d’água e a interpretação.",
+    "en": "Fernanda Montenegro reads Simone de Beauvoir in a São Paulo park and fifteen thousand people sit on the grass to listen. No CGI: a desk, a glass of water, the performance."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Motion",
+      "en": "Motion"
+     },
+     "nome": "Edu Menezes"
+    },
+    {
+     "funcao": {
+      "pt": "Edição",
+      "en": "Editing"
+     },
+     "nome": "Fernando Freitas"
+    }
+   ],
+   "premios": [
+    {
+     "pt": "BEA World 2025 · 2 Pratas",
+     "en": "BEA World 2025 · 2 Silvers"
+    },
+    {
+     "pt": "BEA World 2025 · Bronze",
+     "en": "BEA World 2025 · Bronze"
+    }
+   ]
+  },
+  {
+   "id": "autism",
+   "categoria": "case",
+   "cliente": "Vivo",
+   "titulo": {
+    "pt": "The Autism Journey",
+    "en": "The Autism Journey"
+   },
+   "agencia": "Africa",
+   "vimeo": "1241299730",
+   "capa": "/filmes/posters/autism-journey.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Case de motion design para a Vivo.",
+    "en": "Motion design case for Vivo."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Motion",
+      "en": "Motion"
+     },
+     "nome": "Edu Menezes"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "bourbon",
+   "categoria": "campanha",
+   "cliente": "Bourbon",
+   "titulo": {
+    "pt": "Bourbon Resort",
+    "en": "Bourbon Resort"
+   },
+   "agencia": "",
+   "vimeo": "1240982577",
+   "capa": "/filmes/posters/bourbon-resort.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Filme do Bourbon Resort.",
+    "en": "A film for Bourbon Resort."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção",
+      "en": "Director"
+     },
+     "nome": "Fabio Aniya"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "eleve-bonitona",
+   "categoria": "campanha",
+   "cliente": "Clínica Eleve",
+   "titulo": {
+    "pt": "Bonitona",
+    "en": "Bonitona"
+   },
+   "agencia": "",
+   "vimeo": "1247624078",
+   "capa": "/filmes/posters/eleve-bonitona.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "eleve-olheiras",
+   "categoria": "campanha",
+   "cliente": "Clínica Eleve",
+   "titulo": {
+    "pt": "Olheiras",
+    "en": "Olheiras"
+   },
+   "agencia": "",
+   "vimeo": "1247624076",
+   "capa": "/filmes/posters/eleve-olheiras.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "eleve-bocejo",
+   "categoria": "campanha",
+   "cliente": "Clínica Eleve",
+   "titulo": {
+    "pt": "Bocejo",
+    "en": "Bocejo"
+   },
+   "agencia": "",
+   "vimeo": "1247624075",
+   "capa": "/filmes/posters/eleve-bocejo.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "dukan-1",
+   "categoria": "campanha",
+   "cliente": "Dr Dukan",
+   "titulo": {
+    "pt": "Receita Dukan",
+    "en": "Receita Dukan"
+   },
+   "agencia": "",
+   "vimeo": "1252720433",
+   "capa": "/filmes/posters/dukan-receita.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "dukan-2",
+   "categoria": "campanha",
+   "cliente": "Dr Dukan",
+   "titulo": {
+    "pt": "Receita Dukan 2",
+    "en": "Receita Dukan 2"
+   },
+   "agencia": "",
+   "vimeo": "1252720434",
+   "capa": "/filmes/posters/dukan-receita-2.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "fmu",
+   "categoria": "campanha",
+   "cliente": "FMU",
+   "titulo": {
+    "pt": "Qual é o seu Q",
+    "en": "Qual é o seu Q"
+   },
+   "agencia": "",
+   "vimeo": "1247626830",
+   "capa": "/filmes/posters/fmu-qual-e-o-seu-q.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "acer",
+   "categoria": "campanha",
+   "cliente": "Acer",
+   "titulo": {
+    "pt": "Acer",
+    "en": "Acer"
+   },
+   "agencia": "",
+   "vimeo": "1247627454",
+   "capa": "/filmes/posters/acer.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "rayban-gloria",
+   "categoria": "campanha",
+   "cliente": "Ray-Ban",
+   "titulo": {
+    "pt": "Gloria Groove",
+    "en": "Gloria Groove"
+   },
+   "agencia": "",
+   "vimeo": "1252720678",
+   "capa": "/filmes/posters/rayban-gloria-groove.jpg",
+   "vertical": true,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "colgate",
+   "categoria": "campanha",
+   "cliente": "Colgate",
+   "titulo": {
+    "pt": "Colgate",
+    "en": "Colgate"
+   },
+   "agencia": "",
+   "vimeo": "1247629362",
+   "capa": "/filmes/posters/colgate.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "chilli",
+   "categoria": "campanha",
+   "cliente": "Chilli Beans",
+   "titulo": {
+    "pt": "Promo",
+    "en": "Promo"
+   },
+   "agencia": "Tridente",
+   "vimeo": "1241115334",
+   "capa": "/filmes/posters/chilli-beans.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Promo com direção de arte feita pela produtora.",
+    "en": "A promo with art direction by the studio."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção",
+      "en": "Director"
+     },
+     "nome": "Fabio Aniya"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "googlebf",
+   "categoria": "evento",
+   "cliente": "Google",
+   "titulo": {
+    "pt": "Black Friday Connections",
+    "en": "Black Friday Connections"
+   },
+   "agencia": "Hands",
+   "vimeo": "1240939093",
+   "capa": "/filmes/posters/google-black-friday-evento.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Cobertura e filmes do maior evento do Google na Black Friday, com a jornada de cada consumidor como fio condutor.",
+    "en": "Coverage and films for Google’s biggest Black Friday event, built around each shopper’s journey."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção",
+      "en": "Director"
+     },
+     "nome": "Fabio Aniya"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "youtube",
+   "categoria": "evento",
+   "cliente": "YouTube",
+   "titulo": {
+    "pt": "Evento global",
+    "en": "Global event"
+   },
+   "agencia": "Hands",
+   "vimeo": "1240949430",
+   "capa": "/filmes/posters/youtube-brandcast.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Cobertura do evento global da plataforma.",
+    "en": "Coverage of the platform’s global event."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção",
+      "en": "Director"
+     },
+     "nome": "Fabio Aniya"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "rayban-ocupa",
+   "categoria": "evento",
+   "cliente": "Ray-Ban",
+   "titulo": {
+    "pt": "Ocupa",
+    "en": "Ocupa"
+   },
+   "agencia": "",
+   "vimeo": "1240930283",
+   "capa": "/filmes/posters/rayban-ocupa.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "google-itau",
+   "categoria": "corporate",
+   "cliente": "Google",
+   "titulo": {
+    "pt": "Google + Itaú",
+    "en": "Google + Itaú"
+   },
+   "agencia": "",
+   "vimeo": "1240497602",
+   "capa": "/filmes/posters/google-itau.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "wellhub",
+   "categoria": "corporate",
+   "cliente": "Wellhub",
+   "titulo": {
+    "pt": "Life at Wellhub",
+    "en": "Life at Wellhub"
+   },
+   "agencia": "Grupo Nose",
+   "vimeo": "1240940230",
+   "capa": "/filmes/posters/wellhub.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Um filme sobre cultura, feito para atrair talentos. Antes de tudo, sobre as pessoas que fazem essa cultura existir todos os dias.",
+    "en": "A culture film made to attract talent. Above all, it’s about the people who make that culture happen every day."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção",
+      "en": "Director"
+     },
+     "nome": "Fabio Aniya"
+    },
+    {
+     "funcao": {
+      "pt": "Edição",
+      "en": "Editing"
+     },
+     "nome": "Rodrigo Lopes"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "alvarez",
+   "categoria": "corporate",
+   "cliente": "Alvarez & Marsal",
+   "titulo": {
+    "pt": "Filme institucional",
+    "en": "Corporate film"
+   },
+   "agencia": "",
+   "vimeo": "1240991923",
+   "capa": "/filmes/posters/alvarez-marsal.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Institucional de uma consultoria global.",
+    "en": "A corporate film for a global consultancy."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção",
+      "en": "Director"
+     },
+     "nome": "Fabio Aniya"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "redbull-station",
+   "categoria": "sports",
+   "cliente": "Red Bull",
+   "titulo": {
+    "pt": "Red Bull Station · Ironman 70.3",
+    "en": "Red Bull Station · Ironman 70.3"
+   },
+   "agencia": "",
+   "vimeo": "1247630363",
+   "capa": "/filmes/posters/redbull-station.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  },
+  {
+   "id": "accenture",
+   "categoria": "animacao",
+   "cliente": "Accenture",
+   "titulo": {
+    "pt": "A história de uma área",
+    "en": "A department’s story"
+   },
+   "agencia": "",
+   "vimeo": "1240497375",
+   "capa": "/filmes/posters/accenture-telefonica.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Animação que conta a história de uma área da empresa.",
+    "en": "An animation telling the story of one of the company’s departments."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção",
+      "en": "Director"
+     },
+     "nome": "Fabio Aniya"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "accenture-renew",
+   "categoria": "animacao",
+   "cliente": "Accenture",
+   "titulo": {
+    "pt": "Renew Resources",
+    "en": "Renew Resources"
+   },
+   "agencia": "",
+   "vimeo": "1240920626",
+   "capa": "/filmes/posters/accenture-renew.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "Motion design para a Accenture.",
+    "en": "Motion design for Accenture."
+   },
+   "creditos": [
+    {
+     "funcao": {
+      "pt": "Direção",
+      "en": "Director"
+     },
+     "nome": "Fabio Aniya"
+    }
+   ],
+   "premios": []
+  },
+  {
+   "id": "hotel-bourbon",
+   "categoria": "animacao",
+   "cliente": "Bourbon",
+   "titulo": {
+    "pt": "Hotel Bourbon",
+    "en": "Hotel Bourbon"
+   },
+   "agencia": "",
+   "vimeo": "1247628512",
+   "capa": "/filmes/posters/hotel-bourbon.jpg",
+   "vertical": false,
+   "descricao": {
+    "pt": "",
+    "en": ""
+   },
+   "creditos": [],
+   "premios": []
+  }
+ ],
+ "destaques": [
+  "hermeto",
+  "simone",
+  "adidas",
+  "heineken-star",
+  "airsilva",
+  "spaten"
+ ],
+ "textos": {
+  "tese": {
+   "pt": "Nunca foi tão fácil fazer uma imagem.\nNem tão difícil fazer uma que alguém lembre.",
+   "en": "Making an image has never been easier.\nMaking one that someone remembers, never harder."
+  },
+  "cases_intro": {
+   "pt": [
+    "A ação acaba. O filme fica.",
+    "Nem toda ação nasce memorável. Algumas se tornam.",
+    "Existe uma diferença entre registrar uma história e fazer dela um grande case.",
+    "A gente conhece essa diferença. São mais de 20 anos de experiência, muitos filmes, prêmios, acertos e erros que viraram método.",
+    "Fabio Aniya e Eduardo Menezes, nosso parceiro em direção criativa e motion, unem repertório, visão e uma certa obsessão por contar boas histórias.",
+    "Não basta ter um case. Tem que saber contar."
+   ],
+   "en": [
+    "The activation ends. The film stays.",
+    "Not every activation is born memorable. Some become it.",
+    "There’s a difference between recording a story and turning it into a great case.",
+    "We know that difference. More than 20 years of experience, many films, awards, hits and misses that became method.",
+    "Fabio Aniya and Eduardo Menezes, our partner in creative direction and motion, bring together repertoire, vision and a certain obsession with telling good stories.",
+    "Having a case isn’t enough. You have to know how to tell it."
+   ]
+  },
+  "estudio": {
+   "pt": "22 anos de experiência nos ensinaram uma coisa simples: trabalho bom não precisa ser complicado.",
+   "en": "22 years of experience have shaped a simple belief: good work doesn’t have to be complicated."
+  },
+  "fluxo_titulo": {
+   "pt": "Da ideia à entrega.",
+   "en": "From idea to delivery."
+  },
+  "fluxo": [
+   {
+    "nome": {
+     "pt": "Criação",
+     "en": "Creative"
+    },
+    "texto": {
+     "pt": "Conceito, roteiro, direção de arte, storyboard e animatic.",
+     "en": "Concept, script, art direction, storyboard and animatic."
+    }
+   },
+   {
+    "nome": {
+     "pt": "Produção",
+     "en": "Production"
+    },
+    "texto": {
+     "pt": "Direção, fotografia e equipe de set. Filmes de marca, conteúdo e cobertura de eventos.",
+     "en": "Direction, cinematography and crew. Brand films, content and event coverage."
+    }
+   },
+   {
+    "nome": {
+     "pt": "Finalização",
+     "en": "Finishing"
+    },
+    "texto": {
+     "pt": "Edição, motion design, cor, som, versões e entregas para cada meio.",
+     "en": "Editing, motion design, color, sound, versioning and delivery for every platform."
+    }
+   }
+  ],
+  "clientes": [
+   "Google",
+   "YouTube",
+   "Wellhub",
+   "Heineken",
+   "Budweiser",
+   "Spaten",
+   "Havaianas",
+   "Colgate",
+   "Itaú",
+   "Accenture",
+   "Ray-Ban",
+   "Electrolux",
+   "Red Bull",
+   "Monster Energy",
+   "Unilever",
+   "Cheetos",
+   "Lay’s",
+   "Chilli Beans",
+   "Alvarez & Marsal",
+   "Facebook",
+   "Bumble"
+  ],
+  "agencias": [
+   "Africa",
+   "AlmapBBDO",
+   "GUT",
+   "Hands",
+   "RED",
+   "Grupo Nose",
+   "Tridente",
+   "Sherpa 42",
+   "Touch Branding",
+   "PalmEra"
+  ],
+  "contato": {
+   "nome": "Fabio Aniya",
+   "cargo": {
+    "pt": "Produtor executivo",
+    "en": "Executive producer"
+   },
+   "email": "fabio@animamus.art.br",
+   "telefone": "+55 11 98983-7204",
+   "endereco": {
+    "pt": "Av. Macuco, 726, 1 andar, sala 1101\nMoema, São Paulo, SP, 04523-001",
+    "en": "Av. Macuco, 726, 1st floor, room 1101\nMoema, São Paulo, SP, 04523-001"
+   },
+   "cidade": "São Paulo"
+  }
+ }
+}

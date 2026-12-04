@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Animamus · Painel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap">
+<style>
+:root{--bg:#F2F2F0;--card:#fff;--ink:#111113;--ink2:#5E5E64;--line:#DCDCD8;--accent:#111113;--ok:#1F7A4D;--err:#B3261E;--r:10px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Hanken Grotesk",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.hide{display:none!important}
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:24px}
+.login form{width:min(380px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px}
+.login h1{margin:0 0 4px;font-size:22px}.login p{margin:0 0 24px;color:var(--ink2)}
+/* layout */
+header{position:sticky;top:0;z-index:20;background:rgba(242,242,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.04em}
+.tabs{display:flex;gap:4px;background:#E6E6E2;border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:600;color:var(--ink2)}
+.tabs button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sp{flex:1}
+.status{font-size:13px;color:var(--ink2)}.status.dirty{color:#A15C00}.status.ok{color:var(--ok)}.status.err{color:var(--err)}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 120px}
+.btn{border:1px solid var(--line);background:var(--card);padding:9px 16px;border-radius:999px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:#B8B8B2}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:disabled{opacity:.45;cursor:default}
+.btn.sm{padding:5px 11px;font-size:13px}
+.btn.ghost{background:none;border-color:transparent}
+.btn.danger{color:var(--err)}
+.ico{border:1px solid var(--line);background:var(--card);width:32px;height:32px;border-radius:8px;display:inline-grid;place-items:center;font-size:14px;line-height:1}
+.ico:disabled{opacity:.3;cursor:default}
+h2{font-size:20px;margin:0}
+h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:32px 0 10px;font-weight:700}
+.help{color:var(--ink2);font-size:13px;margin:4px 0 0}
+/* film list */
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 18px;overflow:hidden}
+.cat-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cat-h h2{font-size:17px}.cat-h .n{color:var(--ink2);font-size:13px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 16px;border-top:1px solid #EFEFEC}
+.row:first-of-type{border-top:0}
+.thumb{width:96px;aspect-ratio:16/9;border-radius:6px;background:#DDD center/cover no-repeat}
+.row .t1{font-weight:700}.row .t2{color:var(--ink2);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .acts{display:flex;gap:6px;align-items:center}
+.star{border:1px solid var(--line);background:var(--card);height:32px;padding:0 10px;border-radius:8px;font-size:13px;color:var(--ink2)}
+.star.on{background:#FFF3C4;border-color:#E9CF6A;color:#6B5200;font-weight:700}
+.empty{padding:16px;color:var(--ink2)}
+.vit{display:flex;gap:10px;flex-wrap:wrap;padding:14px 16px}
+.vit .chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;background:#FAFAF8;font-size:14px}
+/* forms */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:block;margin:0 0 14px}
+label.f>span{display:block;font-size:13px;font-weight:700;margin:0 0 5px}
+label.f>span i{font-style:normal;font-weight:400;color:var(--ink2)}
+input[type=text],input[type=password],input[type=url],input[type=email],select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;outline:none}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 6px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 4px}.card .help{margin:0 0 14px}
+.list-item{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin:0 0 8px;align-items:center}
+.list-item.two{grid-template-columns:1fr 1fr auto}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(17,17,19,.35);z-index:50;display:flex;justify-content:flex-end}
+.drawer{width:min(720px,100%);height:100%;background:var(--bg);overflow:auto;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.dh{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:10px;align-items:center;z-index:2}
+.db{padding:20px}
+.capa{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
+.capa .thumb{width:240px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;z-index:80;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.toast.err{background:var(--err)}
+@media(max-width:720px){.grid2,.capa,.list-item,.list-item.two{grid-template-columns:1fr}.row{grid-template-columns:72px minmax(0,1fr)}.row .acts{grid-column:1/-1;flex-wrap:wrap}.thumb{width:72px}.capa .thumb{width:100%}}
+</style>
+</head>
+<body>
+
+<section class="login" id="login">
+  <form id="loginForm">
+    <h1>Animamus · Painel</h1>
+    <p>Filmes e textos do site.</p>
+    <label class="f"><span>Senha</span><input type="password" id="senha" autocomplete="current-password" required></label>
+    <button class="btn pri" style="width:100%">Entrar</button>
+    <p class="help" id="loginErr" style="color:var(--err);margin-top:12px"></p>
+  </form>
+</section>
+
+<div id="app" class="hide">
+  <header><div class="bar">
+    <span class="brand">ANIMAMUS</span>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="filmes" aria-selected="true">Filmes</button><button role="tab" data-tab="textos" aria-selected="false">Textos</button></div>
+    <span class="sp"></span>
+    <span class="status" id="status">Carregando…</span>
+    <a class="btn" href="https://animamus.vercel.app/" target="_blank" rel="noopener">Ver site</a>
+    <button class="btn pri" id="save" disabled>Publicar</button>
+  </div></header>
+  <main>
+    <section id="tab-filmes"></section>
+    <section id="tab-textos" class="hide"></section>
+  </main>
+</div>
+
+<script>
+(function(){
+const API='/api';
+const CATS=[['case','Case stories'],['campanha','Publicidade'],['evento','Eventos'],['corporate','Institucional'],['sports','Esporte'],['animacao','Animação']];
+let C=null, dirty=false, token=localStorage.getItem('animamus-painel')||'';
+const $=s=>document.querySelector(s);
+const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bi=o=>({pt:(o&&o.pt)||'',en:(o&&o.en)||''});
+function toast(msg,err){const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),err?5000:2800)}
+function status(txt,cls){const s=$('#status');s.textContent=txt;s.className='status '+(cls||'')}
+function mark(){dirty=true;$('#save').disabled=false;status('Alterações não publicadas','dirty')}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- login ---------- */
+$('#loginForm').onsubmit=async e=>{e.preventDefault();$('#loginErr').textContent='';
+  try{const r=await fetch(API+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:$('#senha').value})});const j=await r.json();
+    if(!r.ok)throw new Error(j.erro||'Não foi possível entrar');token=j.token;localStorage.setItem('animamus-painel',token);start()}
+  catch(err){$('#loginErr').textContent=err.message}};
+
+async function start(){$('#login').classList.add('hide');$('#app').classList.remove('hide');
+  try{let r=await fetch(API+'/content?fresh=1',{cache:'no-store'});if(r.status===404)r=await fetch('/conteudo/padrao.json',{cache:'no-store'});if(!r.ok)throw new Error();C=await r.json()}
+  catch(e){status('Erro ao carregar o conteúdo','err');return}
+  norm();renderFilms();renderTexts();status(C.atualizado?'Publicado em '+new Date(C.atualizado).toLocaleString('pt-BR'):'Conteúdo original do site','ok')}
+function norm(){C.filmes=C.filmes||[];C.destaques=(C.destaques||[]).filter(id=>C.filmes.some(f=>f.id===id));C.textos=C.textos||{};}
+if(token)start();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#tab-filmes').classList.toggle('hide',b.dataset.tab!=='filmes');$('#tab-textos').classList.toggle('hide',b.dataset.tab!=='textos');scrollTo(0,0)});
+
+/* ---------- publicar ---------- */
+$('#save').onclick=async()=>{const b=$('#save');b.disabled=true;status('Publicando…');
+  try{const r=await fetch(API+'/content',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(C)});const j=await r.json().catch(()=>({}));
+    if(r.status===401){localStorage.removeItem('animamus-painel');throw new Error('Sessão expirada. Recarregue a página e entre de novo.')}
+    if(!r.ok)throw new Error(j.erro||'Erro ao publicar');C.atualizado=j.atualizado;dirty=false;status('Publicado. Aparece no site em até 1 minuto.','ok');toast('Publicado')}
+  catch(err){b.disabled=false;status(err.message,'err');toast(err.message,true)}};
+
+/* ---------- filmes ---------- */
+function vimeoId(v){const m=String(v||'').match(/(\d{6,12})/);return m?m[1]:''}
+function slug(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'filme'}
+function uniqueId(base){let id=slug(base),i=2;while(C.filmes.some(f=>f.id===id))id=slug(base)+'-'+i++;return id}
+
+function renderFilms(){const box=$('#tab-filmes');box.innerHTML='';
+  // vitrine
+  const v=document.createElement('div');v.className='cat';
+  v.innerHTML='<div class="cat-h"><h2>Vitrine</h2><span class="n">Case stories em tela cheia, no topo do site. Marque com ★ na lista abaixo e ordene aqui.</span></div><div class="vit"></div>';
+  const vit=v.querySelector('.vit');
+  if(!C.destaques.length)vit.innerHTML='<span class="help">Nenhum filme na vitrine.</span>';
+  C.destaques.forEach((id,i)=>{const f=C.filmes.find(x=>x.id===id);if(!f)return;const ch=document.createElement('span');ch.className='chip';
+    ch.innerHTML='<b>'+(i+1)+'</b> '+esc(f.cliente)+' · '+esc(f.titulo.pt)+' <button class="ico" title="Antes" '+(i?'':'disabled')+'>←</button><button class="ico" title="Depois" '+(i<C.destaques.length-1?'':'disabled')+'>→</button>';
+    const [a,b]=ch.querySelectorAll('button');a.onclick=()=>{move(C.destaques,i,-1);renderFilms();mark()};b.onclick=()=>{move(C.destaques,i,1);renderFilms();mark()};vit.appendChild(ch)});
+  box.appendChild(v);
+  const top=document.createElement('div');top.style.cssText='display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px;gap:12px;flex-wrap:wrap';
+  top.innerHTML='<h2>Filmes</h2><button class="btn pri">+ Novo filme</button>';top.querySelector('button').onclick=()=>edit(null);box.appendChild(top);
+  CATS.forEach(([k,name])=>{const list=C.filmes.filter(f=>f.categoria===k);const sec=document.createElement('div');sec.className='cat';
+    sec.innerHTML='<div class="cat-h"><h2>'+name+'</h2><span class="n">'+list.length+(list.length===1?' filme':' filmes')+(list.length?'':' · a seção não aparece no site enquanto estiver vazia')+'</span></div>';
+    if(!list.length){box.appendChild(sec);return}
+    list.forEach((f,i)=>{const r=document.createElement('div');r.className='row';const feat=C.destaques.includes(f.id);
+      r.innerHTML='<div class="thumb"></div><div><div class="t1"></div><div class="t2"></div></div><div class="acts"><button class="ico" title="Subir" '+(i?'':'disabled')+'>↑</button><button class="ico" title="Descer" '+(i<list.length-1?'':'disabled')+'>↓</button><button class="star'+(feat?' on':'')+'" title="Vitrine">★ Vitrine</button><button class="btn sm">Editar</button><button class="btn sm ghost danger">Remover</button></div>';
+      r.querySelector('.thumb').style.backgroundImage=f.capa?'url("'+f.capa.replace(/"/g,'')+'")':'';r.querySelector('.t1').textContent=f.cliente;r.querySelector('.t2').textContent=f.titulo.pt+(f.agencia?' · '+f.agencia:'');
+      const [up,dn,st,ed,rm]=r.querySelectorAll('.acts button');
+      up.onclick=()=>{swapInCat(k,i,-1)};dn.onclick=()=>{swapInCat(k,i,1)};
+      st.onclick=()=>{if(feat)C.destaques=C.destaques.filter(x=>x!==f.id);else C.destaques.push(f.id);renderFilms();mark()};
+      ed.onclick=()=>edit(f);
+      rm.onclick=()=>{if(!confirm('Remover "'+f.cliente+' · '+f.titulo.pt+'" do site?'))return;C.filmes=C.filmes.filter(x=>x!==f);C.destaques=C.destaques.filter(x=>x!==f.id);renderFilms();mark()};
+      sec.appendChild(r)});
+    box.appendChild(sec)})}
+function move(arr,i,d){const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]}
+function swapInCat(k,i,d){const idx=C.filmes.map((f,n)=>f.categoria===k?n:-1).filter(n=>n>=0);const a=idx[i],b=idx[i+d];if(a==null||b==null)return;[C.filmes[a],C.filmes[b]]=[C.filmes[b],C.filmes[a]];renderFilms();mark()}
+
+function edit(orig){
+  const isNew=!orig;const f=JSON.parse(JSON.stringify(orig||{id:'',categoria:'campanha',cliente:'',titulo:{pt:'',en:''},agencia:'',vimeo:'',capa:'',vertical:false,descricao:{pt:'',en:''},creditos:[],premios:[]}));
+  f.titulo=bi(f.titulo);f.descricao=bi(f.descricao);f.creditos=f.creditos||[];f.premios=f.premios||[];
+  let feat=orig?C.destaques.includes(orig.id):false;
+  const ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML='<div class="drawer"><div class="dh"><h2 style="flex:1">'+(isNew?'Novo filme':'Editar filme')+'</h2><button class="btn" data-a="x">Cancelar</button><button class="btn pri" data-a="ok">'+(isNew?'Adicionar':'Aplicar')+'</button></div><div class="db">'+
+   '<div class="card"><h2>Vídeo</h2><p class="help">Cole o link do Vimeo. O vídeo precisa estar liberado para incorporação em qualquer lugar.</p>'+
+     '<label class="f"><span>Link ou número do Vimeo</span><div style="display:flex;gap:8px"><input type="text" id="e-vm" placeholder="https://vimeo.com/123456789"><button class="btn" id="e-fetch" type="button">Buscar no Vimeo</button></div></label>'+
+     '<label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="e-vert"> <span style="margin:0;font-weight:600">Vídeo vertical (9:16)</span></label></div>'+
+   '<div class="card"><h2>Informações</h2><p class="help">O que aparece embaixo da capa e no player.</p>'+
+     '<div class="grid2"><label class="f"><span>Cliente</span><input type="text" id="e-cl"></label><label class="f"><span>Agência <i>(opcional)</i></span><input type="text" id="e-ag"></label></div>'+
+     '<div class="grid2"><label class="f"><span>Título <i>português</i></span><input type="text" id="e-tpt"></label><label class="f"><span>Título <i>inglês</i></span><input type="text" id="e-ten"></label></div>'+
+     '<label class="f"><span>Categoria</span><select id="e-cat">'+CATS.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label>'+
+     '<label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="e-feat"> <span style="margin:0;font-weight:600">Mostrar na vitrine (tela cheia, no topo do site)</span></label>'+
+     '<div class="grid2"><label class="f"><span>Descrição <i>português (opcional)</i></span><textarea id="e-dpt"></textarea></label><label class="f"><span>Descrição <i>inglês</i></span><textarea id="e-den"></textarea></label></div></div>'+
+   '<div class="card"><h2>Capa</h2><p class="help">Imagem horizontal, de preferência 1280×720.</p><div class="capa"><div class="thumb" id="e-thumb"></div><div><button class="btn" type="button" id="e-vcap">Usar capa do Vimeo</button> <label class="btn" style="display:inline-block">Enviar imagem<input type="file" accept="image/*" id="e-file" class="hide"></label><p class="help" id="e-capmsg"></p></div></div></div>'+
+   '<div class="card"><h2>Créditos</h2><p class="help">Função em português e inglês, e o nome.</p><div id="e-cr"></div><button class="btn sm" type="button" id="e-addcr" style="margin:4px 0 14px">+ Crédito</button></div>'+
+   '<div class="card"><h2>Prêmios</h2><p class="help">Ex.: "Cannes Lions · Prata" / "Cannes Lions · Silver".</p><div id="e-aw"></div><button class="btn sm" type="button" id="e-addaw" style="margin:4px 0 14px">+ Prêmio</button></div>'+
+   '</div></div>';
+  document.body.appendChild(ov);document.body.style.overflow='hidden';
+  const q=s=>ov.querySelector(s);
+  q('#e-vm').value=f.vimeo?('https://vimeo.com/'+f.vimeo):'';q('#e-vert').checked=!!f.vertical;q('#e-cl').value=f.cliente;q('#e-ag').value=f.agencia||'';q('#e-tpt').value=f.titulo.pt;q('#e-ten').value=f.titulo.en;q('#e-cat').value=f.categoria;q('#e-feat').checked=feat;q('#e-dpt').value=f.descricao.pt;q('#e-den').value=f.descricao.en;
+  const setThumb=()=>{q('#e-thumb').style.backgroundImage=f.capa?'url("'+f.capa.replace(/"/g,'')+'")':''};setThumb();
+  function crRows(){const b=q('#e-cr');b.innerHTML='';f.creditos.forEach((c,i)=>{const r=document.createElement('div');r.className='list-item';r.innerHTML='<input type="text" placeholder="Função (pt)"><input type="text" placeholder="Function (en)"><input type="text" placeholder="Nome"><button class="ico" type="button" title="Remover">×</button>';const [a,bb,cc]=r.querySelectorAll('input');c.funcao=bi(c.funcao);a.value=c.funcao.pt;bb.value=c.funcao.en;cc.value=c.nome||'';a.oninput=()=>c.funcao.pt=a.value;bb.oninput=()=>c.funcao.en=bb.value;cc.oninput=()=>c.nome=cc.value;r.querySelector('button').onclick=()=>{f.creditos.splice(i,1);crRows()};b.appendChild(r)})}
+  function awRows(){const b=q('#e-aw');b.innerHTML='';f.premios.forEach((c,i)=>{const r=document.createElement('div');r.className='list-item two';r.innerHTML='<input type="text" placeholder="Prêmio (pt)"><input type="text" placeholder="Award (en)"><button class="ico" type="button" title="Remover">×</button>';const [a,bb]=r.querySelectorAll('input');a.value=c.pt||'';bb.value=c.en||'';a.oninput=()=>c.pt=a.value;bb.oninput=()=>c.en=bb.value;r.querySelector('button').onclick=()=>{f.premios.splice(i,1);awRows()};b.appendChild(r)})}
+  crRows();awRows();
+  q('#e-addcr').onclick=()=>{f.creditos.push({funcao:{pt:'',en:''},nome:''});crRows()};
+  q('#e-addaw').onclick=()=>{f.premios.push({pt:'',en:''});awRows()};
+  async function oembed(){const id=vimeoId(q('#e-vm').value);if(!id)throw new Error('Link do Vimeo inválido');const r=await fetch('https://vimeo.com/api/oembed.json?url='+encodeURIComponent('https://vimeo.com/'+id)+'&width=1280');if(!r.ok)throw new Error('O Vimeo não liberou esse vídeo. Confira se ele está público ou oculto e com incorporação em qualquer lugar.');const j=await r.json();if(!j.thumbnail_url)throw new Error('O Vimeo não liberou esse vídeo para incorporação. Em Privacidade, deixe "Onde pode ser incorporado: Em qualquer lugar".');return j}
+  q('#e-fetch').onclick=async()=>{const m=q('#e-capmsg');try{const j=await oembed();if(!q('#e-tpt').value)q('#e-tpt').value=String(j.title||'').replace(/\.(mp4|mov)$/i,'');if(!q('#e-ten').value)q('#e-ten').value=q('#e-tpt').value;if(!f.capa){f.capa=j.thumbnail_url;setThumb()}if(j.height>j.width)q('#e-vert').checked=true;m.textContent='Vídeo encontrado: '+(j.title||'')}catch(err){m.textContent=err.message;toast(err.message,true)}};
+  q('#e-vcap').onclick=async()=>{try{const j=await oembed();f.capa=j.thumbnail_url;setThumb();q('#e-capmsg').textContent='Capa do Vimeo aplicada.'}catch(err){toast(err.message,true)}};
+  q('#e-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;const m=q('#e-capmsg');m.textContent='Enviando…';
+    try{const data=await resize(file);const r=await fetch(API+'/capa',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({nome:q('#e-cl').value+' '+q('#e-tpt').value,dados:data})});const j=await r.json();if(!r.ok)throw new Error(j.erro||'Erro ao enviar');f.capa=j.url;setThumb();m.textContent='Imagem enviada.'}
+    catch(err){m.textContent=err.message;toast(err.message,true)}};
+  const close=()=>{ov.remove();document.body.style.overflow=''};
+  q('[data-a="x"]').onclick=close;
+  q('[data-a="ok"]').onclick=()=>{
+    f.vimeo=vimeoId(q('#e-vm').value);f.vertical=q('#e-vert').checked;f.cliente=q('#e-cl').value.trim();f.agencia=q('#e-ag').value.trim();f.titulo={pt:q('#e-tpt').value.trim(),en:q('#e-ten').value.trim()||q('#e-tpt').value.trim()};f.categoria=q('#e-cat').value;f.descricao={pt:q('#e-dpt').value.trim(),en:q('#e-den').value.trim()};
+    f.creditos=f.creditos.filter(c=>c.nome&&(c.funcao.pt||c.funcao.en));f.premios=f.premios.filter(a=>a.pt||a.en);
+    if(!f.vimeo)return toast('Falta o link do Vimeo',true);if(!f.cliente)return toast('Falta o cliente',true);if(!f.titulo.pt)return toast('Falta o título',true);if(!f.capa)return toast('Falta a capa',true);
+    if(isNew){f.id=uniqueId(f.cliente+' '+f.titulo.pt);C.filmes.push(f)}else{const i=C.filmes.indexOf(orig);if(orig.categoria!==f.categoria){C.filmes.splice(i,1);C.filmes.push(f)}else C.filmes[i]=f}
+    const wf=q('#e-feat').checked;if(wf){if(!C.destaques.includes(f.id))C.destaques.push(f.id)}else C.destaques=C.destaques.filter(x=>x!==f.id);
+    close();renderFilms();mark()};
+}
+function resize(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const W=1280,H=720;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');const s=Math.max(W/img.width,H/img.height);const w=img.width*s,h=img.height*s;g.drawImage(img,(W-w)/2,(H-h)/2,w,h);res(c.toDataURL('image/jpeg',.85))};img.onerror=()=>rej(new Error('Não consegui abrir essa imagem'));img.src=URL.createObjectURL(file)})}
+
+/* ---------- textos ---------- */
+function renderTexts(){const T=C.textos;const box=$('#tab-textos');box.innerHTML='';
+  T.tese=bi(T.tese);T.cases_intro=T.cases_intro||{pt:[],en:[]};T.estudio=bi(T.estudio);T.fluxo_titulo=bi(T.fluxo_titulo);T.fluxo=T.fluxo||[];while(T.fluxo.length<3)T.fluxo.push({nome:{pt:'',en:''},texto:{pt:'',en:''}});
+  T.clientes=T.clientes||[];T.agencias=T.agencias||[];T.contato=T.contato||{};const ct=T.contato;ct.cargo=bi(ct.cargo);ct.endereco=bi(ct.endereco);
+  const card=(title,help,html)=>{const d=document.createElement('div');d.className='card';d.innerHTML='<h2>'+title+'</h2><p class="help">'+help+'</p>'+html;box.appendChild(d);return d};
+  const pair=(id,lab,obj,ta)=>'<div class="grid2"><label class="f"><span>'+lab+' <i>português</i></span>'+(ta?'<textarea data-k="'+id+'.pt"></textarea>':'<input type="text" data-k="'+id+'.pt">')+'</label><label class="f"><span>'+lab+' <i>inglês</i></span>'+(ta?'<textarea data-k="'+id+'.en"></textarea>':'<input type="text" data-k="'+id+'.en">')+'</label></div>';
+  const bind=(el,get,set)=>{el.value=get();el.oninput=()=>{set(el.value);mark()}};
+  const c1=card('Frase de abertura','A frase grande sobre o fundo colorido. Quebre a linha com Enter.',pair('tese','Frase',T.tese,true));
+  bind(c1.querySelector('[data-k="tese.pt"]'),()=>T.tese.pt,v=>T.tese.pt=v);bind(c1.querySelector('[data-k="tese.en"]'),()=>T.tese.en,v=>T.tese.en=v);
+  const c2=card('Case stories','Texto acima dos case stories. O primeiro parágrafo aparece grande; o último, em destaque. Separe os parágrafos com uma linha em branco.',pair('ci','Texto',null,true));
+  const ci=c2.querySelectorAll('textarea');ci.forEach(t=>t.style.minHeight='260px');
+  bind(ci[0],()=>(T.cases_intro.pt||[]).join('\n\n'),v=>T.cases_intro.pt=v.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean));
+  bind(ci[1],()=>(T.cases_intro.en||[]).join('\n\n'),v=>T.cases_intro.en=v.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean));
+  const c3=card('Estúdio','A frase grande da seção Estúdio.',pair('est','Frase',null,true));const e3=c3.querySelectorAll('textarea');
+  bind(e3[0],()=>T.estudio.pt,v=>T.estudio.pt=v);bind(e3[1],()=>T.estudio.en,v=>T.estudio.en=v);
+  let fh=pair('ft','Título',null,false);T.fluxo.slice(0,3).forEach((e,i)=>{fh+='<h3>Etapa 0'+(i+1)+'</h3>'+pair('fn'+i,'Nome',null,false)+pair('fx'+i,'Texto',null,true)});
+  const c4=card('Etapas do Estúdio','A linha 01 → 02 → 03.',fh);const i4=c4.querySelectorAll('input,textarea');
+  bind(i4[0],()=>T.fluxo_titulo.pt,v=>T.fluxo_titulo.pt=v);bind(i4[1],()=>T.fluxo_titulo.en,v=>T.fluxo_titulo.en=v);
+  T.fluxo.slice(0,3).forEach((e,i)=>{e.nome=bi(e.nome);e.texto=bi(e.texto);const b=2+i*4;bind(i4[b],()=>e.nome.pt,v=>e.nome.pt=v);bind(i4[b+1],()=>e.nome.en,v=>e.nome.en=v);bind(i4[b+2],()=>e.texto.pt,v=>e.texto.pt=v);bind(i4[b+3],()=>e.texto.en,v=>e.texto.en=v)});
+  const c5=card('Clientes e agências','Um nome por linha. Os clientes formam a faixa grande; as agências aparecem em "Agências parceiras".','<div class="grid2"><label class="f"><span>Clientes</span><textarea style="min-height:320px"></textarea></label><label class="f"><span>Agências parceiras</span><textarea style="min-height:320px"></textarea></label></div>');
+  const t5=c5.querySelectorAll('textarea');bind(t5[0],()=>T.clientes.join('\n'),v=>T.clientes=v.split('\n').map(x=>x.trim()).filter(Boolean));bind(t5[1],()=>T.agencias.join('\n'),v=>T.agencias=v.split('\n').map(x=>x.trim()).filter(Boolean));
+  const c6=card('Contato','Rodapé do site.','<div class="grid2"><label class="f"><span>Nome</span><input type="text" data-c="nome"></label><label class="f"><span>Cidade</span><input type="text" data-c="cidade"></label></div><div class="grid2"><label class="f"><span>E-mail</span><input type="email" data-c="email"></label><label class="f"><span>Telefone</span><input type="text" data-c="telefone"></label></div>'+pair('cg','Cargo',null,false)+pair('ce','Endereço',null,true));
+  c6.querySelectorAll('[data-c]').forEach(el=>bind(el,()=>ct[el.dataset.c]||'',v=>ct[el.dataset.c]=v));
+  const i6=c6.querySelectorAll('[data-k]');bind(i6[0],()=>ct.cargo.pt,v=>ct.cargo.pt=v);bind(i6[1],()=>ct.cargo.en,v=>ct.cargo.en=v);bind(i6[2],()=>ct.endereco.pt,v=>ct.endereco.pt=v);bind(i6[3],()=>ct.endereco.en,v=>ct.endereco.en=v);
+}
+})();
+</script>
+</body>
+</html>

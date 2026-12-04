@@ -1,1 +1,10 @@
-{"buildCommand": "", "outputDirectory": "."}
+{
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "painel.animamus.art.br" }], "destination": "/painel/index.html" }
+  ],
+  "headers": [
+    { "source": "/painel/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }, { "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}
