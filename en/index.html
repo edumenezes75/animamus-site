@@ -188,11 +188,12 @@ background:
  radial-gradient(circle calc(40vmin * var(--k) * var(--z)) at 60% 58%,#FF3D9A 0%,rgba(255,61,154,.55) 42%,rgba(255,61,154,0) 78%),
  radial-gradient(circle calc(30vmin * var(--k) * var(--z)) at 33% 60%,#35C8FF 0%,rgba(53,200,255,.5) 40%,rgba(53,200,255,0) 76%),
  radial-gradient(circle calc(32vmin * var(--k) * var(--z)) at 50% 50%,rgba(255,61,154,.5) 0%,rgba(255,61,154,0) 72%)}
+.hero-blob{transition:opacity 1.6s cubic-bezier(.4,0,.25,1)}html.motion:not(.ready) .hero-blob{opacity:0}
 .hero-mark{position:absolute;left:50%;top:50%;width:min(54vw,980px);transform:translate(-50%,-50%);color:var(--ink);z-index:2}
 
-.mk-in svg path{fill-opacity:0;transition:fill-opacity 1.4s cubic-bezier(.4,0,.25,1)}
+
 .mk-in.ready svg path,html:not(.motion) .mk-in svg path{fill-opacity:1}
-.mk-in svg image{opacity:0;transition:opacity 1.4s cubic-bezier(.4,0,.25,1) .12s}
+
 .mk-in.ready svg image,html:not(.motion) .mk-in svg image{opacity:1}
 .bar .logo svg path{fill-opacity:0;transition:fill-opacity 1s cubic-bezier(.4,0,.25,1) .25s}
 html.ready .bar .logo svg path,html:not(.motion) .bar .logo svg path{fill-opacity:1}
