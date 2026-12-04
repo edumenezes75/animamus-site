@@ -384,7 +384,7 @@ html.motion .s-promise{background:var(--dark)}
 .fxo-x::before,.fxo-x::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:1.5px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
 .fxo-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .fxo-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:0 clamp(16px,6vw,96px) clamp(24px,4vh,48px)}
-.fxo-stage{position:relative;width:min(100%,calc((100svh - 300px) * 16 / 9));min-width:min(100%,560px);aspect-ratio:16/9;background:#000;flex:none}
+.fxo-stage{--ar:1.7778;position:relative;width:min(100%,calc((100svh - 300px) * var(--ar)));min-width:min(100%,280px);aspect-ratio:var(--ar);background:#000;flex:none}
 .fxo-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .fxo-info{width:min(100%,calc((100svh - 300px) * 16 / 9));min-width:min(100%,560px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;margin-top:20px;transition:opacity .35s}
 .fxo-info .k{opacity:.62;grid-column:1/-1}
@@ -499,7 +499,11 @@ const W=[
  {id:'acer',cl:'Acer',tt:{pt:'Acer',en:'Acer'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/acer.jpg',vm:'1247627454'},
  {id:'heineken-greenride',cl:'Heineken',tt:{pt:'Green Ride',en:'Green Ride'},ag:'—',k:'case',d:{pt:'',en:''},x:[],img:'/filmes/posters/heineken-green-ride.jpg',vm:'1240497709'},
  {id:'rayban-ocupa',cl:'Ray-Ban',tt:{pt:'Ocupa',en:'Ocupa'},ag:'—',k:'evento',d:{pt:'',en:''},x:[],img:'/filmes/posters/rayban-ocupa.jpg',vm:'1240930283'},
- {id:'google-itau',cl:'Google',tt:{pt:'Google + Itaú',en:'Google + Itaú'},ag:'—',k:'corporate',d:{pt:'',en:''},x:[],img:'/filmes/posters/google-itau.jpg',vm:'1240497602'}
+ {id:'google-itau',cl:'Google',tt:{pt:'Google + Itaú',en:'Google + Itaú'},ag:'—',k:'corporate',d:{pt:'',en:''},x:[],img:'/filmes/posters/google-itau.jpg',vm:'1240497602'},
+ {id:'amstel-district',cl:'Amstel',tt:{pt:'Amstel District',en:'Amstel District'},ag:'Hands',k:'case',d:{pt:'',en:''},x:[],img:'/filmes/posters/amstel-district.jpg',vm:'1252720432'},
+ {id:'dukan-1',cl:'Dr Dukan',tt:{pt:'Receita Dukan',en:'Receita Dukan'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/dukan-receita.jpg',vm:'1252720433'},
+ {id:'dukan-2',cl:'Dr Dukan',tt:{pt:'Receita Dukan 2',en:'Receita Dukan 2'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/dukan-receita-2.jpg',vm:'1252720434'},
+ {id:'rayban-gloria',cl:'Ray-Ban',tt:{pt:'Gloria Groove',en:'Gloria Groove'},ag:'—',k:'campanha',d:{pt:'',en:''},x:[],img:'/filmes/posters/rayban-gloria-groove.jpg',vm:'1252720678',ar:9/16}
 ];
 const FB="/filmes/";const LOC={"adidas": "adidas-inevitable","hermeto": "hermeto-made-of-music","airsilva": "air-silva","spaten": "spaten-fight-night","simone": "letters-from-simone","autism": "autism-journey", "youtube": "youtube-brandcast", "alvarez": "alvarez-marsal", "wellhub": "wellhub", "accenture": "accenture-telefonica", "googlebf": "google-black-friday-evento", "chilli": "chilli-beans", "bourbon": "bourbon-resort", "accenture-renew": "accenture-renew"};const VM={"adidas": "1241292110","hermeto": "1241299729","airsilva": "1241293210","spaten": "1241316363","simone": "1241305729","autism": "1241299730", "youtube": "1240949430", "alvarez": "1240991923", "wellhub": "1240940230", "accenture": "1240497375", "googlebf": "1240939093", "chilli": "1241115334", "bourbon": "1240982577", "accenture-renew": "1240920626"};
 W.forEach(w=>{const sl=LOC[w.id];if(sl)w.img=FB+'posters/'+sl+'.jpg';if(VM[w.id])w.vm=VM[w.id];w.x=(w.k==='case'?(w.x||[]):(w.x||[]).filter(r=>r[0].pt==='Direção'||(w.id==='wellhub'&&r[0].pt==='Edição')))});
@@ -567,7 +571,7 @@ if(MOTION)scene($('.s-hero'),p=>{
 if(MOTION)scene($('.s-prov'),p=>{const o=clamp01((p-.03)/.2);const l=$('#provLine');l.style.opacity=o.toFixed(3);l.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'});else $('#provLine').style.opacity=1;
 /* ---------- filmes: categorias (curadoria do Fabio) + grade + player em tela cheia ---------- */
 const CATS=[['case',{pt:'Video cases',en:'Video cases'}],['campanha',{pt:'Publicidade',en:'Advertising'}],['evento',{pt:'Eventos',en:'Events'}],['corporate',{pt:'Institucional',en:'Corporate'}],['sports',{pt:'Esporte',en:'Sports'}],['animacao',{pt:'Animação',en:'Animation'}]];
-const ORDER={case:['adidas','heineken-star','hermeto','desperados','airsilva','heineken-greenride','spaten','simone','autism'],campanha:['bourbon','eleve-bonitona','eleve-olheiras','eleve-bocejo','fmu','acer','chilli'],evento:['googlebf','youtube','rayban-ocupa'],corporate:['google-itau','wellhub','alvarez'],sports:[],animacao:['accenture','accenture-renew']};
+const ORDER={case:['adidas','heineken-star','hermeto','amstel-district','desperados','airsilva','heineken-greenride','spaten','simone','autism'],campanha:['bourbon','eleve-bonitona','eleve-olheiras','eleve-bocejo','dukan-1','dukan-2','fmu','acer','rayban-gloria','chilli'],evento:['googlebf','youtube','rayban-ocupa'],corporate:['google-itau','wellhub','alvarez'],sports:[],animacao:['accenture','accenture-renew']};
 const LIST={};CATS.forEach(([k])=>{LIST[k]=(ORDER[k]||[]).map(id=>W.find(w=>w.id===id)).filter(w=>w&&w.vm)});
 const F=[].concat(...CATS.map(([k])=>LIST[k]));
 const fxTabs=$('#fxTabs'),fxGrid=$('#fxGrid');let fxCat='case';
@@ -582,7 +586,7 @@ function openPlayer(items,i,opt){opt=opt||{};closePlayer();
   const s={items,i,o,opt,back:document.activeElement};PV=s;
   const stage=o.querySelector('.fxo-stage'),info=o.querySelector('.fxo-info'),num=o.querySelector('.fxo-n');
   const go=d=>{s.i=(s.i+d+items.length)%items.length;load()};
-  function load(){const w=items[s.i];stage.innerHTML='';
+  function load(){const w=items[s.i];stage.innerHTML='';stage.style.setProperty('--ar',w.ar||16/9);if(info)info.style.width=(w.ar&&w.ar<1)?'min(100%,560px)':'';
     const fr=document.createElement('iframe');fr.src=vurl(w);fr.title=t(w.cl)+' — '+t(w.tt);fr.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';fr.allowFullscreen=true;fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');stage.appendChild(fr);
     withVimeo(()=>{const pl=new Vimeo.Player(fr);const on=()=>{pl.setMuted(false).catch(()=>{});pl.setVolume(1).catch(()=>{});pl.disableTextTrack().catch(()=>{})};pl.ready().then(()=>{on();pl.play().catch(()=>{pl.setMuted(true).then(()=>pl.play()).catch(()=>{})})});pl.on('loaded',on);if(many)pl.on('ended',()=>{if(PV===s&&stage.contains(fr))go(1)})});
     num.textContent=opt.label?t(opt.label)+(many?' · '+String(s.i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0'):''):'';
