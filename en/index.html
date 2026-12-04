@@ -611,7 +611,7 @@ const fxCats=$('#fxCats');let fxIO=null;
 function buildFilms(){fxCats.innerHTML='';if(fxIO)fxIO.disconnect();fxIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fxIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
   $('#fxCount').textContent=String(F.length).padStart(2,'0')+(L==='en'?' films':' filmes');
   CATS.filter(([k])=>LIST[k].length).forEach(([k,lb])=>{const sec=document.createElement('div');sec.className='fx-cat';sec.id='fx-'+k;
-    const h=document.createElement('h3');h.className='fx-cat-h mono';h.textContent=t(lb);const sp=document.createElement('sup');sp.textContent=String(LIST[k].length).padStart(2,'0');h.appendChild(sp);sec.appendChild(h);
+    const h=document.createElement('h3');h.className='fx-cat-h mono';h.textContent=t(lb);sec.appendChild(h);
     const ul=document.createElement('ul');ul.className='fx-grid';
     LIST[k].forEach((w,i)=>{const li=document.createElement('li');li.style.setProperty('--d',i%3);
       li.innerHTML='<button type="button" class="fx-card"><span class="th"><i></i><span class="fx-play" aria-hidden="true"></span></span><span class="cap"><span><span class="cl"></span><span class="pj"></span></span><span class="ag mono"></span></span></button>';
