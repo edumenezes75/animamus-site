@@ -409,6 +409,8 @@ html.motion .s-promise{background:var(--dark)}
 .fxo-aw{display:flex;flex-wrap:wrap;gap:6px;grid-column:1}
 
 @media(min-width:861px){.bar #langSeg{margin-left:48px}}
+
+.cl-head{justify-content:flex-end}.cl-head .ag{display:flex;flex-direction:column;gap:10px}.cl-head .cl-lab{color:#9A9AA2;font-size:max(12px,.78vw);opacity:1}.cl-head .cl-list{color:#F2F2F0}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Animamus", "alternateName": "Animamus Production & Post Production", "url": "https://animamus.art.br/", "logo": "https://animamus.art.br/apple-touch-icon.png", "image": "https://animamus.art.br/og.jpg", "description": "Produtora criativa independente, fundada em São Paulo. Criação, produção e finalização de filmes.", "telephone": "+55 11 98983-7204", "email": "fabio@animamus.art.br", "address": {"@type": "PostalAddress", "streetAddress": "Av. Macuco, 726, 1 andar, sala 1101", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04523-001", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/animamusfilms/", "https://www.facebook.com/animamusfilms"]}</script>
@@ -453,9 +455,9 @@ html.motion .s-promise{background:var(--dark)}
     <li><strong>Finishing</strong><span>Editing, motion design, color, sound, versioning and delivery for every platform.</span></li>
   </ul>
 
-  <section class="scene s-clients" style="--len:600" aria-labelledby="clh">
+  <section class="scene s-clients" style="--len:600" aria-label="Who we’ve shot for">
     <div class="stage">
-      <div class="cl-head"><h2 id="clh" class="mono" style="font-family:var(--mono);font-weight:400">Who we’ve shot for</h2><span class="ag mono">Agency partners · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra</span></div>
+      <div class="cl-head"><div class="ag"><span class="mono cl-lab">Agency partners</span><span class="mono cl-list">Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra</span></div></div>
       <div class="strip" id="strip"></div>
     </div>
   </section>
@@ -660,7 +662,7 @@ const EN={"Produtora criativa independente, fundada em São Paulo.":"Independent
 "Criação":"Creative","Produção":"Production","Finalização":"Finishing","Conceito, roteiro, direção de arte, storyboard e animatic.":"Concept, script, art direction, storyboard and animatic.",
 "Direção, fotografia e equipe de set. Filmes de marca, conteúdo e cobertura de eventos.":"Direction, cinematography and crew. Brand films, content and event coverage.",
 "Edição, motion design, cor, som, versões e entregas para cada meio.":"Editing, motion design, color, sound, versioning and delivery for every platform.",
-"Com quem já filmamos":"Who we’ve shot for","Agências parceiras · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra":"Agency partners · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra",
+"Com quem já filmamos":"Who we’ve shot for","Agências parceiras":"Agency partners","Agências parceiras · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra":"Agency partners · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra",
 "Novo projeto?":"New project?","Let’s Talk":"Let’s Talk","Ver reel":"Watch reel","Produtor executivo":"Executive producer","Endereço":"Address","Escritório":"Office","Av. Macuco, 726, 1 andar, sala 1101":"Av. Macuco, 726, 1st floor, room 1101","Moema, São Paulo, SP, 04523-001":"Moema, São Paulo, SP, 04523-001"};
 const ATTR={'Animamus, início':'Animamus, home','Principal':'Main'};
 const META={pt:{t:'Animamus — Produtora de filmes em São Paulo',d:'Animamus, produtora de filmes em São Paulo. Criação, produção e finalização de filmes de marca, conteúdo e eventos.'},en:{t:'Animamus — Film production company in São Paulo',d:'Animamus, a film production company in São Paulo. Creation, production and post-production for brands, content and events.'}};
