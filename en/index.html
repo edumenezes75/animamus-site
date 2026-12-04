@@ -409,23 +409,6 @@ html.motion .s-promise{background:var(--dark)}
 @media(max-width:860px){.fe-cr{display:none}}
 .fxo-aw{display:flex;flex-wrap:wrap;gap:6px;grid-column:1}
 
-.s-clients .stage{position:relative;height:auto!important;min-height:0!important;display:block;padding:clamp(96px,9vw,150px) 0 clamp(72px,7vw,120px);overflow:hidden}
-.cl-rows{display:flex;flex-direction:column;gap:clamp(4px,.6vw,10px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.cl-row{overflow:hidden}
-.cl-track{display:flex;width:max-content;will-change:transform}
-.cl-group{display:flex;align-items:center;flex:none}
-.cl-n{font-family:var(--display);font-weight:700;font-size:clamp(46px,7vw,124px);line-height:1.08;letter-spacing:-.025em;white-space:nowrap;color:#F2F2F0;transition:color .35s}
-.cl-row.alt .cl-n{color:rgba(242,242,240,.3)}
-.cl-row.alt .cl-n:hover{color:#F2F2F0}
-.cl-row:not(.alt) .cl-n:hover{color:#9A9AA2}
-.cl-d{flex:none;width:clamp(10px,1vw,16px);height:clamp(10px,1vw,16px);border-radius:50%;background:#FF3D9A;margin:0 clamp(22px,2.6vw,48px);opacity:.9}
-.cl-row.alt .cl-d{background:#35C8FF}
-@media(prefers-reduced-motion:reduce){.cl-rows{-webkit-mask-image:none;mask-image:none;padding-inline:var(--gutter)}.cl-track{width:auto}.cl-group{flex-wrap:wrap}.cl-group[aria-hidden]{display:none}}
-.cl-ag{padding-inline:var(--gutter);margin-top:clamp(48px,5vw,80px);padding-top:20px;border-top:1px solid rgba(242,242,240,.16);display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:12px 32px;align-items:baseline}
-.cl-ag .cl-lab{color:#9A9AA2}
-.cl-ag p{margin:0;color:#F2F2F0;font-size:clamp(17px,1.5vw,22px);line-height:1.5}
-@media(max-width:700px){.cl-ag{grid-template-columns:1fr}}
-
 @media(min-width:861px){.bar #langSeg{margin-left:48px}}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
@@ -471,10 +454,10 @@ html.motion .s-promise{background:var(--dark)}
     <li><strong>Finishing</strong><span>Editing, motion design, color, sound, versioning and delivery for every platform.</span></li>
   </ul>
 
-  <section class="s-clients" aria-label="Who we’ve shot for">
+  <section class="scene s-clients" style="--len:350" aria-labelledby="clh">
     <div class="stage">
-      <div class="cl-rows" id="clRows"></div>
-      <div class="cl-ag"><span class="mono cl-lab">Agency partners</span><p>Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra</p></div>
+      <div class="cl-head"><h2 id="clh" class="mono" style="font-family:var(--mono);font-weight:400">Who we’ve shot for</h2><span class="ag mono">Agency partners · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra</span></div>
+      <div class="strip" id="strip"></div>
     </div>
   </section>
 
@@ -558,7 +541,7 @@ function bez(x1,y1,x2,y2){const A=(a,b)=>1-3*b+3*a,B=(a,b)=>3*b-6*a,C=a=>3*a;con
 const land=bez(.3,0,.4,1);
 function isDarkScene(el){return !!el&&(el.classList.contains('s-work')||el.classList.contains('s-prov')||el.classList.contains('s-promise')||el.classList.contains('s-gen')||el.classList.contains('s-feat')||el.classList.contains('s-clients')||el.classList.contains('s-archive'))}
 function setupTx(){txIns.length=0;
-  const blocks=[...$$('main .scene, main .s-films, main .s-clients, main .svc, main .offices')].sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  const blocks=[...$$('main .scene, main .s-films, main .svc, main .offices')].sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   blocks.forEach(b=>b.classList.remove('tx-in','tx-out','tx-pair'));
   blocks.forEach((b,i)=>{if(i===0||!b.classList.contains('scene'))return;const a=blocks[i-1];b.classList.add('tx-in');
     const pair=a.classList.contains('scene');if(pair){a.classList.add('tx-out');b.classList.add('tx-pair')}
@@ -666,18 +649,8 @@ buildWords();(function(){const h=$('#wordsH');if(!h)return;h.classList.add('rv')
 
 /* ---------- 5 · clients slide sideways ---------- */
 const CL=['Google','YouTube','Wellhub','Heineken','Budweiser','Spaten','Havaianas','Colgate','Itaú','Accenture','Ray-Ban','Electrolux','Red Bull','Monster Energy','Unilever','Cheetos','Lay’s','Chilli Beans','Alvarez & Marsal','Facebook','Bumble'];
-{const box=$('#clRows');const half=Math.ceil(CL.length/2);const rows=[CL.slice(0,half),CL.slice(half)];const tracks=[];
-  rows.forEach((names,r)=>{const row=document.createElement('div');row.className='cl-row'+(r?' alt':'');const tr=document.createElement('div');tr.className='cl-track';
-    for(let k=0;k<2;k++){const g=document.createElement('div');g.className='cl-group';if(k)g.setAttribute('aria-hidden','true');names.forEach(n=>{const s=document.createElement('span');s.className='cl-n';s.textContent=n;g.appendChild(s);const d=document.createElement('span');d.className='cl-d';d.setAttribute('aria-hidden','true');g.appendChild(d)});tr.appendChild(g)}
-    row.appendChild(tr);box.appendChild(row);tracks.push({tr,x:0,dir:r?1:-1})});
-  if(!reduce){let vis=false,last=performance.now(),lastY=scrollY,boost=0,sgn=1,hover=0;
-    new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){last=performance.now();requestAnimationFrame(tick)}}).observe(box);
-    box.addEventListener('pointerenter',()=>hover=1);box.addEventListener('pointerleave',()=>hover=0);
-    addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;if(dy){sgn=dy>0?1:-1;boost=Math.min(14,boost+Math.abs(dy)*.06)}},{passive:true});
-    function tick(now){if(!vis)return;const dt=Math.min(.05,(now-last)/1000);last=now;boost*=Math.pow(.04,dt);const base=hover?.25:1;
-      tracks.forEach(t=>{const w=t.tr.firstChild.offsetWidth;if(!w)return;t.x+=t.dir*sgn*(42*base+boost*60)*dt;t.x=((t.x%w)+w)%w;t.tr.style.transform='translate3d('+(-t.x).toFixed(2)+'px,0,0)'});
-      requestAnimationFrame(tick)}}}
-
+const strip=$('#strip');CL.forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;strip.appendChild(s);if(i<CL.length-1){const d=document.createElement('span');d.className='sl';d.textContent='/';d.setAttribute('aria-hidden','true');strip.appendChild(d)}});
+if(MOTION)scene($('.s-clients'),p=>{const max=Math.max(0,strip.scrollWidth-innerWidth+40);strip.style.transform='translate3d('+(-max*clamp01((p-.12)/.76)).toFixed(1)+'px,0,0)'});
 
 /* ---------- 6 · contact comes forward ---------- */
 
@@ -688,7 +661,7 @@ const EN={"Produtora criativa independente, fundada em São Paulo.":"Independent
 "Criação":"Creative","Produção":"Production","Finalização":"Finishing","Conceito, roteiro, direção de arte, storyboard e animatic.":"Concept, script, art direction, storyboard and animatic.",
 "Direção, fotografia e equipe de set. Filmes de marca, conteúdo e cobertura de eventos.":"Direction, cinematography and crew. Brand films, content and event coverage.",
 "Edição, motion design, cor, som, versões e entregas para cada meio.":"Editing, motion design, color, sound, versioning and delivery for every platform.",
-"Com quem já filmamos":"Who we’ve shot for","Agências parceiras":"Agency partners","Agências parceiras · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra":"Agency partners · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra",
+"Com quem já filmamos":"Who we’ve shot for","Agências parceiras · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra":"Agency partners · Africa · AlmapBBDO · GUT · Hands · RED · Grupo Nose · Tridente · Sherpa 42 · Touch Branding · PalmEra",
 "Novo projeto?":"New project?","Let’s Talk":"Let’s Talk","Ver reel":"Watch reel","Produtor executivo":"Executive producer","Endereço":"Address","Escritório":"Office","Av. Macuco, 726, 1 andar, sala 1101":"Av. Macuco, 726, 1st floor, room 1101","Moema, São Paulo, SP, 04523-001":"Moema, São Paulo, SP, 04523-001"};
 const ATTR={'Animamus, início':'Animamus, home','Principal':'Main'};
 const META={pt:{t:'Animamus — Produtora de filmes em São Paulo',d:'Animamus, produtora de filmes em São Paulo. Criação, produção e finalização de filmes de marca, conteúdo e eventos.'},en:{t:'Animamus — Film production company in São Paulo',d:'Animamus, a film production company in São Paulo. Creation, production and post-production for brands, content and events.'}};
