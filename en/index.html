@@ -642,7 +642,7 @@ function openPlayer(items,i,opt){opt=opt||{};closePlayer();
 function catOf(id){const c=CATS.find(([k])=>LIST[k].some(w=>w.id===id));return c?c[0]:null}
 function playFilm(id){const k=catOf(id);if(k)return openPlayer(LIST[k],LIST[k].findIndex(w=>w.id===id),{hash:1,label:CATS.find(c=>c[0]===k)[1]});const w=W.find(x=>x.id===id);if(w&&w.vm)openPlayer([w],0,{hash:1})}
 const FXI={"pt": ["A ação acaba. O filme fica.", "Nem toda ação nasce memorável. Algumas se tornam.", "Existe uma diferença entre registrar uma história e fazer dela um grande case.", "A gente conhece essa diferença. São mais de 20 anos de experiência, muitos filmes, prêmios, acertos e erros que viraram método.", "Fabio Aniya e Eduardo Menezes, nosso parceiro em direção criativa e motion, unem repertório, visão e uma certa obsessão por contar boas histórias.", "Não basta ter um case. Tem que saber contar."], "en": ["The activation ends. The film stays.", "Not every activation is born memorable. Some become it.", "There’s a difference between recording a story and turning it into a great case.", "We know that difference. More than 20 years of experience, many films, awards, hits and misses that became method.", "Fabio Aniya and Eduardo Menezes, our partner in creative direction and motion, bring together repertoire, vision and a certain obsession with telling good stories.", "Having a case isn’t enough. You have to know how to tell it."]};const fxCats=$('#fxCats');let fxIO=null;
-function buildFilms(){fxCats.innerHTML='';if(fxIO)fxIO.disconnect();fxIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fxIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function buildFilms(){fxCats.innerHTML='';if(fxIO)fxIO.disconnect();fxIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fxIO.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'}):null;
   $('#fxCount').textContent=String(F.length).padStart(2,'0')+(L==='en'?' films':' filmes');
   CATS.filter(([k])=>LIST[k].length).forEach(([k,lb])=>{const sec=document.createElement('div');sec.className='fx-cat';sec.id='fx-'+k;
     const h=document.createElement('h3');h.className='fx-cat-h mono';h.textContent=t(lb);sec.appendChild(h);if(k==='case'){const it=FXI[L]||FXI.pt;const d=document.createElement('div');d.className='fx-intro';d.innerHTML='<p class="fi-lead"></p><div class="fi-body"></div>';d.firstChild.textContent=it[0];const bd=d.lastChild;it.slice(1).forEach((x,i)=>{const p=document.createElement('p');p.textContent=x;if(i===it.length-2)p.className='fi-end';bd.appendChild(p)});sec.appendChild(d);[d.firstChild,...bd.children].forEach((e,i)=>{e.classList.add('fi-r');e.style.setProperty('--d',(i*.08).toFixed(2)+'s');if(fxIO)fxIO.observe(e);else e.classList.add('in')})}
@@ -660,7 +660,7 @@ const FEAT=['hermeto','simone','adidas','heineken-star','airsilva','spaten'];
 const feSec=$('#destaques'),feTrack=$('#feTrack'),feNav=$('#feNav');let feBtns=[];
 function buildFeat(){feTrack.innerHTML='';feNav.innerHTML='';
   const fs=FEAT.map(id=>({w:W.find(x=>x.id===id)})).filter(o=>o.w&&o.w.vm);
-  feSec.style.setProperty('--len',MOTION?100+110*(fs.length-1):0);
+  feSec.style.setProperty('--len',MOTION?Math.round(100+Math.min(110,550/Math.max(1,fs.length-1))*(fs.length-1)):0);
   fs.forEach((o,k)=>{const w=o.w;const sl=document.createElement('div');sl.className='fe-slide';
     sl.innerHTML='<button type="button" class="fe-card"><span class="fe-play"></span><span class="fe-info"><span class="k mono"></span><h3></h3><span class="fe-aw mono"></span></span></button>';
     const c=sl.firstChild;if(w.img){c.style.backgroundImage='url('+w.img+')';c.style.setProperty('--img','url('+w.img+')')}c.setAttribute('aria-label',t(w.cl)+' — '+t(w.tt));
@@ -729,7 +729,7 @@ $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.datas
 /* ---------- estúdio: Criação → Produção → Finalização se ligam com o scroll ---------- */
 (function(){const fl=document.getElementById('flow');if(!fl)return;const ln=fl.querySelector('.fl-line');const st=[...fl.querySelectorAll('.fl-steps li:not(.fl-line)')];const hd=fl.querySelector('.fl-h');
   if(!MOTION){st.forEach(x=>x.classList.add('on'));return}let rq=0,last=-1;
-  function draw(){rq=0;const r=fl.getBoundingClientRect();const p=clamp01((innerHeight*.92-r.top)/(innerHeight*.62));if(p===last)return;last=p;
+  function draw(){rq=0;const r=fl.getBoundingClientRect();const p=clamp01((innerHeight*.8-r.top)/(innerHeight*.55));if(p===last)return;last=p;
     const hv=ease(clamp01(p/.22));hd.style.opacity=hv.toFixed(3);hd.style.transform=hv>=1?'':'translateY('+((1-hv)*18).toFixed(1)+'px)';
     const lp=clamp01((p-.18)/.72);ln.style.setProperty('--p',ease(lp).toFixed(4));
     st.forEach((el,i)=>{const at=i/(st.length-1);const v=ease(clamp01((lp-at*.92+.06)/.22));el.style.opacity=v.toFixed(3);el.style.transform=v>=1?'':'translateY('+((1-v)*16).toFixed(1)+'px)';el.classList.toggle('on',lp>=at*.92)})}
@@ -738,14 +738,14 @@ $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.datas
 (function(){const bm=document.querySelector('.s-brand .bm');const pn=bm&&bm.querySelector('.pains');const tk=bm&&bm.querySelector('.talk');if(!pn||!tk)return;
   const lines=pn.innerHTML.split(/<br\s*\/?>/i).map(x=>x.trim()).filter(Boolean);pn.innerHTML=lines.map(l=>'<span class="pl">'+l+'</span>').join('');
   if(!MOTION)return;const pls=[...pn.querySelectorAll('.pl')];const n=pls.length;let lastP=-1,rq=0;
-  function draw(){rq=0;const r=bm.getBoundingClientRect();const p=clamp01((innerHeight-r.top)/(innerHeight*.75));if(p===lastP)return;lastP=p;
+  function draw(){rq=0;const r=bm.getBoundingClientRect();const p=clamp01((innerHeight*.8-r.top)/(innerHeight*.6));if(p===lastP)return;lastP=p;
     pls.forEach((el,i)=>{const a=i*.15;const v=ease(clamp01((p-a)/.16));const sx=ease(clamp01((p-a-.09)/.16));el.style.opacity=v.toFixed(3);el.style.transform=v>=1?'':'translateY('+((1-v)*20).toFixed(1)+'px)';el.style.setProperty('--s',sx.toFixed(3))});
     const v=ease(clamp01((p-(n*.15+.06))/.18));tk.style.opacity=v.toFixed(3);tk.style.transform=v>=1?'':'translateY('+((1-v)*20).toFixed(1)+'px)'}
   addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',()=>{lastP=-1;draw()});draw()})();
 (function(){
 if(!document.documentElement.classList.contains('motion')||!('IntersectionObserver' in window))return;
 const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['#estudio .mono',0,''],['.s-brand .offices>div',.14,''],['.s-brand .foot',.1,'rv-f']];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -15% 0px'});
 G.forEach(([sel,st,extra])=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(extra)el.classList.add(extra);if(st)el.style.setProperty('--d',(i*st).toFixed(2)+'s');io.observe(el)}));
 })();
 (function(){const b=document.querySelector('[data-brand]');if(!b||!('IntersectionObserver' in window)){if(b)b.classList.add('in');return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('in');io.disconnect()}}),{threshold:.4});io.observe(b)})();
