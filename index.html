@@ -419,6 +419,12 @@ html.motion .s-promise{background:var(--dark)}
 .s-brand{background:#0D0D0F!important}
 .s-brand .bm{justify-content:center!important;padding-bottom:clamp(72px,14vh,160px)!important}
 .s-brand .bm .pains{text-decoration:none!important}.s-brand .bm .pains .pl{display:block;position:relative;width:max-content;max-width:100%}.s-brand .bm .pains .pl::after{content:'';position:absolute;left:0;right:0;top:54%;height:.06em;background:currentColor;transform:scaleX(var(--s,1));transform-origin:left center}
+.fx-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);margin:0 0 clamp(48px,5.5vw,88px)}
+.fi-lead{margin:0;font-family:var(--display);font-weight:700;font-size:var(--fs-h1);line-height:1.04;letter-spacing:-.02em;color:#F2F2F0;max-width:12ch}
+.fi-body p{margin:0 0 1em;color:rgba(242,242,240,.74);font-size:clamp(16px,1.25vw,19px);line-height:1.55;max-width:46ch}
+.fi-body p.fi-end{margin:1.4em 0 0;color:#F2F2F0;font-family:var(--display);font-weight:600;font-size:clamp(20px,1.7vw,26px);line-height:1.25;letter-spacing:-.01em}
+.motion .fi-r{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.motion .fi-r.in{opacity:1;transform:none}
+@media(max-width:860px){.fx-intro{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Animamus", "alternateName": "Animamus Production & Post Production", "url": "https://animamus.art.br/", "logo": "https://animamus.art.br/apple-touch-icon.png", "image": "https://animamus.art.br/og.jpg", "description": "Produtora criativa independente, fundada em São Paulo. Criação, produção e finalização de filmes.", "telephone": "+55 11 98983-7204", "email": "fabio@animamus.art.br", "address": {"@type": "PostalAddress", "streetAddress": "Av. Macuco, 726, 1 andar, sala 1101", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04523-001", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/animamusfilms/", "https://www.facebook.com/animamusfilms"]}</script>
@@ -445,7 +451,7 @@ html.motion .s-promise{background:var(--dark)}
     </div>
   </section>
 
-  <section class="scene s-feat" id="destaques" style="--len:380" aria-label="Video cases"><div class="stage"><div class="fe-track" id="feTrack"></div><nav class="fe-nav" id="feNav" aria-label="Destaques"></nav></div></section>
+  <section class="scene s-feat" id="destaques" style="--len:380" aria-label="Case stories"><div class="stage"><div class="fe-track" id="feTrack"></div><nav class="fe-nav" id="feNav" aria-label="Destaques"></nav></div></section>
 
   <section class="s-films pad" id="trabalhos" aria-labelledby="fxH"><div class="fx-head"><h2 id="fxH">Filmes</h2><span class="mono" id="fxCount"></span></div><div id="fxCats"></div></section>
 
@@ -587,7 +593,7 @@ if(MOTION)scene($('.s-hero'),p=>{
 /* ---------- Provocação: line settles in ---------- */
 if(MOTION)scene($('.s-prov'),p=>{const o=clamp01((p-.03)/.2);const l=$('#provLine');l.style.opacity=o.toFixed(3);l.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'});else $('#provLine').style.opacity=1;
 /* ---------- filmes: categorias (curadoria do Fabio) + grade + player em tela cheia ---------- */
-const CATS=[['case',{pt:'Video cases',en:'Video cases'}],['campanha',{pt:'Publicidade',en:'Advertising'}],['evento',{pt:'Eventos',en:'Events'}],['corporate',{pt:'Institucional',en:'Corporate'}],['sports',{pt:'Esporte',en:'Sports'}],['animacao',{pt:'Animação',en:'Animation'}]];
+const CATS=[['case',{pt:'Case stories',en:'Case stories'}],['campanha',{pt:'Publicidade',en:'Advertising'}],['evento',{pt:'Eventos',en:'Events'}],['corporate',{pt:'Institucional',en:'Corporate'}],['sports',{pt:'Esporte',en:'Sports'}],['animacao',{pt:'Animação',en:'Animation'}]];
 const ORDER={case:['adidas','heineken-star','hermeto','amstel-district','desperados','airsilva','heineken-greenride','heineken-beco','spaten','simone','autism'],campanha:['bourbon','eleve-bonitona','eleve-olheiras','eleve-bocejo','dukan-1','dukan-2','fmu','acer','rayban-gloria','colgate','chilli'],evento:['googlebf','youtube','rayban-ocupa'],corporate:['google-itau','wellhub','alvarez'],sports:['redbull-station'],animacao:['accenture','accenture-renew','hotel-bourbon']};
 const LIST={};CATS.forEach(([k])=>{LIST[k]=(ORDER[k]||[]).map(id=>W.find(w=>w.id===id)).filter(w=>w&&w.vm)});
 const F=[].concat(...CATS.map(([k])=>LIST[k]));
@@ -618,11 +624,11 @@ function openPlayer(items,i,opt){opt=opt||{};closePlayer();
   requestAnimationFrame(()=>o.classList.add('on'));load();o.querySelector('.fxo-x').focus({preventScroll:true})}
 function catOf(id){const c=CATS.find(([k])=>LIST[k].some(w=>w.id===id));return c?c[0]:null}
 function playFilm(id){const k=catOf(id);if(k)return openPlayer(LIST[k],LIST[k].findIndex(w=>w.id===id),{hash:1,label:CATS.find(c=>c[0]===k)[1]});const w=W.find(x=>x.id===id);if(w&&w.vm)openPlayer([w],0,{hash:1})}
-const fxCats=$('#fxCats');let fxIO=null;
+const FXI={"pt": ["A ação acaba. O filme fica.", "Nem toda ação nasce memorável. Algumas se tornam.", "Existe uma diferença entre registrar uma história e fazer dela um grande case.", "A gente conhece essa diferença. São mais de 20 anos de experiência, muitos filmes, prêmios, acertos e erros que viraram método.", "Fabio Aniya e Eduardo Menezes, nosso parceiro em direção criativa e motion, unem repertório, visão e uma certa obsessão por contar boas histórias.", "Não basta ter um case. Tem que saber contar."], "en": ["The activation ends. The film stays.", "Not every activation is born memorable. Some become it.", "There’s a difference between recording a story and turning it into a great case.", "We know that difference. More than 20 years of experience, many films, awards, hits and misses that became method.", "Fabio Aniya and Eduardo Menezes, our partner in creative direction and motion, bring together repertoire, vision and a certain obsession with telling good stories.", "Having a case isn’t enough. You have to know how to tell it."]};const fxCats=$('#fxCats');let fxIO=null;
 function buildFilms(){fxCats.innerHTML='';if(fxIO)fxIO.disconnect();fxIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');fxIO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
   $('#fxCount').textContent=String(F.length).padStart(2,'0')+(L==='en'?' films':' filmes');
   CATS.filter(([k])=>LIST[k].length).forEach(([k,lb])=>{const sec=document.createElement('div');sec.className='fx-cat';sec.id='fx-'+k;
-    const h=document.createElement('h3');h.className='fx-cat-h mono';h.textContent=t(lb);sec.appendChild(h);
+    const h=document.createElement('h3');h.className='fx-cat-h mono';h.textContent=t(lb);sec.appendChild(h);if(k==='case'){const it=FXI[L]||FXI.pt;const d=document.createElement('div');d.className='fx-intro';d.innerHTML='<p class="fi-lead"></p><div class="fi-body"></div>';d.firstChild.textContent=it[0];const bd=d.lastChild;it.slice(1).forEach((x,i)=>{const p=document.createElement('p');p.textContent=x;if(i===it.length-2)p.className='fi-end';bd.appendChild(p)});sec.appendChild(d);[d.firstChild,...bd.children].forEach((e,i)=>{e.classList.add('fi-r');e.style.setProperty('--d',(i*.08).toFixed(2)+'s');if(fxIO)fxIO.observe(e);else e.classList.add('in')})}
     const ul=document.createElement('ul');ul.className='fx-grid';
     LIST[k].forEach((w,i)=>{const li=document.createElement('li');li.style.setProperty('--d',i%3);
       li.innerHTML='<button type="button" class="fx-card"><span class="th"><i></i><span class="fx-play" aria-hidden="true"></span></span><span class="cap"><span><span class="cl"></span><span class="pj"></span></span><span class="ag mono"></span></span></button>';
@@ -641,7 +647,7 @@ function buildFeat(){feTrack.innerHTML='';feNav.innerHTML='';
   fs.forEach((o,k)=>{const w=o.w;const sl=document.createElement('div');sl.className='fe-slide';
     sl.innerHTML='<button type="button" class="fe-card"><span class="fe-play"></span><span class="fe-info"><span class="fe-aw mono"></span><span class="k mono"></span><h3></h3><p></p><span class="fe-cr mono"></span></span></button>';
     const c=sl.firstChild;if(w.img){c.style.backgroundImage='url('+w.img+')';c.style.setProperty('--img','url('+w.img+')')}c.setAttribute('aria-label',t(w.cl)+' — '+t(w.tt));
-    c.querySelector('.k').textContent='Video case · '+t(w.cl)+(w.ag&&w.ag!=='—'?' · '+w.ag:'');c.querySelector('h3').textContent=t(w.tt);c.querySelector('p').textContent=t(w.d);const aw=c.querySelector('.fe-aw');(w.aw||[]).forEach(a=>{const e=document.createElement('span');e.textContent=t(a);aw.appendChild(e)});if(!aw.children.length)aw.remove();const cr=c.querySelector('.fe-cr');(w.x||[]).forEach(([k,v])=>{const e=document.createElement('span');e.innerHTML='<b></b>';e.firstChild.textContent=t(k);e.appendChild(document.createTextNode(v));cr.appendChild(e)});if(!cr.children.length)cr.remove();if(!c.querySelector('p').textContent)c.querySelector('p').remove();
+    c.querySelector('.k').textContent='Case story · '+t(w.cl)+(w.ag&&w.ag!=='—'?' · '+w.ag:'');c.querySelector('h3').textContent=t(w.tt);c.querySelector('p').textContent=t(w.d);const aw=c.querySelector('.fe-aw');(w.aw||[]).forEach(a=>{const e=document.createElement('span');e.textContent=t(a);aw.appendChild(e)});if(!aw.children.length)aw.remove();const cr=c.querySelector('.fe-cr');(w.x||[]).forEach(([k,v])=>{const e=document.createElement('span');e.innerHTML='<b></b>';e.firstChild.textContent=t(k);e.appendChild(document.createTextNode(v));cr.appendChild(e)});if(!cr.children.length)cr.remove();if(!c.querySelector('p').textContent)c.querySelector('p').remove();
     c.onclick=()=>playFilm(w.id);feTrack.appendChild(sl);
     const b=document.createElement('button');b.type='button';b.innerHTML='<i></i><span class="mono"></span>';b.lastChild.textContent=t(w.cl);b.setAttribute('aria-label',t(w.cl)+' — '+t(w.tt));
     b.onclick=()=>{const span=feSec.offsetHeight-VH-(feSec.classList.contains('tx-out')?TX:0);const p=.06+.88*(k/Math.max(1,fs.length-1));scrollTo({top:feSec.getBoundingClientRect().top+scrollY+span*p,behavior:reduce?'auto':'smooth'})};feNav.appendChild(b)});
