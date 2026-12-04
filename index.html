@@ -188,7 +188,7 @@ background:
  radial-gradient(circle calc(40vmin * var(--k) * var(--z)) at 60% 58%,#FF3D9A 0%,rgba(255,61,154,.55) 42%,rgba(255,61,154,0) 78%),
  radial-gradient(circle calc(30vmin * var(--k) * var(--z)) at 33% 60%,#35C8FF 0%,rgba(53,200,255,.5) 40%,rgba(53,200,255,0) 76%),
  radial-gradient(circle calc(32vmin * var(--k) * var(--z)) at 50% 50%,rgba(255,61,154,.5) 0%,rgba(255,61,154,0) 72%)}
-.hero-blob{transition:opacity 1.6s cubic-bezier(.4,0,.25,1)}html.motion:not(.ready) .hero-blob{opacity:0}
+.hero-blob{transition:opacity 1.6s cubic-bezier(.4,0,.25,1)}html.motion:not(.ready) .hero-blob{opacity:0}html.motion:not(.ready) .hero-mark{visibility:hidden}
 .hero-mark{position:absolute;left:50%;top:50%;width:min(54vw,980px);transform:translate(-50%,-50%);color:var(--ink);z-index:2}
 
 
@@ -586,7 +586,7 @@ let heroZoom=0;
 if(MOTION)scene($('.s-hero'),p=>{
   heroZoom=ease(clamp01((p-.06)/.6));
   const bl=$('#blob');bl.style.setProperty('--z',(1+3.6*heroZoom).toFixed(3));
-  const a=clamp01((p-.04)/.32);const mk=$('#heroMark');mk.style.opacity=(1-a).toFixed(3);mk.style.transform='translate(-50%,-50%) scale('+(1+.6*ease(a)).toFixed(4)+')';
+  const a=clamp01((p-.04)/.32);const mk=$('#heroMark');if(a<=0){mk.style.opacity='';mk.style.transform=''}else{mk.style.opacity=(1-a).toFixed(3);mk.style.transform='translate(-50%,-50%) scale('+(1+.6*ease(a)).toFixed(4)+')'}
   $('#heroFoot').style.opacity=(1-clamp01((p-.10)/.14)).toFixed(3);
   const so=ease(clamp01((heroZoom-.5)/.3));const st=$('#heroStep');st.style.opacity=so.toFixed(3);st.style.transform='translateY(-50%) translateY('+((1-so)*28).toFixed(1)+'px)';
   });
