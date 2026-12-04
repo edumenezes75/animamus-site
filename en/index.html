@@ -426,6 +426,19 @@ html.motion .s-promise{background:var(--dark)}
 .fi-body p.fi-end{margin:1.4em 0 0;color:#F2F2F0;font-family:var(--display);font-weight:600;font-size:clamp(20px,1.7vw,26px);line-height:1.25;letter-spacing:-.01em}
 .motion .fi-r{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.motion .fi-r.in{opacity:1;transform:none}
 @media(max-width:860px){.fx-intro{grid-template-columns:minmax(0,1fr)}}
+.svc.flow{display:block;list-style:none;padding:clamp(8px,2vw,24px) var(--gutter) calc(clamp(64px,8vw,120px) + var(--tx) * .5svh)}
+.fl-h{margin:0 0 clamp(36px,4.5vw,64px);font-family:var(--display);font-weight:700;font-size:var(--fs-h2);line-height:1.1;letter-spacing:-.015em;color:var(--ink);max-width:22ch}
+.fl-steps{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.svc.flow .fl-steps li{border:0;padding:0}
+.fl-steps .fl-line{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--line);pointer-events:none}
+.fl-steps .fl-line b{position:absolute;inset:0;background:var(--ink);transform-origin:left center;transform:scaleX(var(--p,1))}
+.svc.flow .fl-steps li:not(.fl-line){position:relative;padding-top:30px}
+.fl-steps li:not(.fl-line)::before{content:'';position:absolute;left:0;top:-5px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);transition:background .4s}
+.fl-steps li.on::before{background:var(--ink)}
+.fl-n{display:block;color:var(--ink-2);margin-bottom:10px}
+.fl-steps strong{display:block;font-family:var(--display);font-weight:700;font-size:clamp(22px,1.9vw,30px);line-height:1.1;letter-spacing:-.01em;margin-bottom:10px;color:var(--ink)}
+.fl-d{display:block;color:#3C3C42;font-size:max(16px,1.1vw);line-height:1.5;max-width:30ch}
+@media(max-width:860px){.fl-steps{grid-template-columns:1fr;gap:36px;padding-left:28px}.fl-steps .fl-line{left:5px;right:auto;top:0;bottom:0;width:1.5px;height:auto}.fl-steps .fl-line b{transform-origin:center top;transform:scaleY(var(--p,1))}.svc.flow .fl-steps li:not(.fl-line){padding-top:0}.fl-steps li:not(.fl-line)::before{left:-28px;top:4px}}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Animamus", "alternateName": "Animamus Production & Post Production", "url": "https://animamus.art.br/", "logo": "https://animamus.art.br/apple-touch-icon.png", "image": "https://animamus.art.br/og.jpg", "description": "Produtora criativa independente, fundada em São Paulo. Criação, produção e finalização de filmes.", "telephone": "+55 11 98983-7204", "email": "fabio@animamus.art.br", "address": {"@type": "PostalAddress", "streetAddress": "Av. Macuco, 726, 1 andar, sala 1101", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04523-001", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/animamusfilms/", "https://www.facebook.com/animamusfilms"]}</script>
@@ -464,11 +477,14 @@ html.motion .s-promise{background:var(--dark)}
       <p class="words" id="wordsH" data-words>22 years of experience have shaped a simple belief: good work doesn’t have to be complicated. We bring experience, curiosity and the right people to every challenge. We listen. We think. We make it happen. Less friction. More creation. That’s how we work.</p>
     </div>
   </section>
-  <ul class="svc">
-    <li><strong>Creative</strong><span>Concept, script, art direction, storyboard and animatic.</span></li>
-    <li><strong>Production</strong><span>Direction, cinematography and crew. Brand films, content and event coverage.</span></li>
-    <li><strong>Finishing</strong><span>Editing, motion design, color, sound, versioning and delivery for every platform.</span></li>
-  </ul>
+  <div class="svc flow" id="flow">
+    <p class="fl-h">From script to delivery, without changing hands.</p>
+    <ol class="fl-steps"><li class="fl-line" aria-hidden="true"><b></b></li>
+      <li><span class="mono fl-n">01</span><strong>Creative</strong><span class="fl-d">The idea is born already thinking about how it will be shot.</span></li>
+      <li><span class="mono fl-n">02</span><strong>Production</strong><span class="fl-d">Direction, cinematography and set, with the same team that wrote the script.</span></li>
+      <li><span class="mono fl-n">03</span><strong>Finishing</strong><span class="fl-d">Editing, motion, color and sound in-house, with versions for every platform.</span></li>
+    </ol>
+  </div>
 
   <section class="scene s-clients" style="--len:600" aria-label="Who we’ve shot for">
     <div class="stage">
@@ -658,7 +674,7 @@ if(MOTION)scene(feSec,p=>{const n=feTrack.children.length;if(!n)return;const x=c
 
 
 /* ---------- 4 · words light up one by one ---------- */
-const WORDS={pt:[{c:"l",t:"22 anos de experiência nos ensinaram uma coisa simples: trabalho bom não precisa ser complicado."},{c:"k",t:"Escutamos."},{c:"k",t:"Pensamos."},{c:"k",t:"Fazemos acontecer."}],en:[{c:"l",t:"22 years of experience have shaped a simple belief: good work doesn’t have to be complicated."},{c:"k",t:"We listen."},{c:"k",t:"We think."},{c:"k",t:"We make it happen."}]};
+const WORDS={pt:[{c:"l",t:"22 anos de experiência nos ensinaram uma coisa simples: trabalho bom não precisa ser complicado."}],en:[{c:"l",t:"22 years of experience have shaped a simple belief: good work doesn’t have to be complicated."}]};
 let wspans=[];function buildWords(){const h=$('#wordsH');h.innerHTML='';wspans=[];const segs=t(WORDS);segs.forEach(sg=>{const d=document.createElement('span');d.className='wseg '+sg.c;sg.t.split(' ').forEach((w,i,arr)=>{const s=document.createElement('span');s.textContent=w;d.appendChild(s);wspans.push(s);if(i<arr.length-1)d.appendChild(document.createTextNode(' '))});h.appendChild(d)});h.setAttribute('aria-label',segs.map(x=>x.t).join(' '))}
 function applyWords(p){const n=wspans.length;const lit=Math.round(clamp01((p-.08)/.72)*n);wspans.forEach((s,i)=>s.classList.toggle('on',i<lit))}
 buildWords();(function(){const h=$('#wordsH');if(!h)return;h.classList.add('rv');h.querySelectorAll('.wseg').forEach((x,i)=>x.style.setProperty('--d',(i*.12).toFixed(2)+'s'));if(!('IntersectionObserver' in window)){h.classList.add('in');return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){h.classList.add('in');io.disconnect()}}),{threshold:.25});io.observe(h)})();
@@ -689,6 +705,14 @@ function setLang(l){L=l;document.documentElement.lang=l==='en'?'en':'pt-BR';setM
   $$('#langSeg [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));buildFilms();buildFeat();buildWords();scenes.forEach(s=>s.last=-1);kick();try{localStorage.setItem('animamus-lang',l)}catch(e){}}
 $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang!==L)location.href=b.dataset.lang==='en'?'/en/':'/'}));
 
+/* ---------- estúdio: Criação → Produção → Finalização se ligam com o scroll ---------- */
+(function(){const fl=document.getElementById('flow');if(!fl)return;const ln=fl.querySelector('.fl-line');const st=[...fl.querySelectorAll('.fl-steps li:not(.fl-line)')];const hd=fl.querySelector('.fl-h');
+  if(!MOTION){st.forEach(x=>x.classList.add('on'));return}let rq=0,last=-1;
+  function draw(){rq=0;const r=fl.getBoundingClientRect();const p=clamp01((innerHeight*.92-r.top)/(innerHeight*.62));if(p===last)return;last=p;
+    const hv=ease(clamp01(p/.22));hd.style.opacity=hv.toFixed(3);hd.style.transform=hv>=1?'':'translateY('+((1-hv)*18).toFixed(1)+'px)';
+    const lp=clamp01((p-.18)/.72);ln.style.setProperty('--p',ease(lp).toFixed(4));
+    st.forEach((el,i)=>{const at=i/(st.length-1);const v=ease(clamp01((lp-at*.92+.06)/.22));el.style.opacity=v.toFixed(3);el.style.transform=v>=1?'':'translateY('+((1-v)*16).toFixed(1)+'px)';el.classList.toggle('on',lp>=at*.92)})}
+  addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',()=>{last=-1;draw()});draw()})();
 /* ---------- contato: linhas surgem e o risco é desenhado com a rolagem ---------- */
 (function(){const bm=document.querySelector('.s-brand .bm');const pn=bm&&bm.querySelector('.pains');const tk=bm&&bm.querySelector('.talk');if(!pn||!tk)return;
   const lines=pn.innerHTML.split(/<br\s*\/?>/i).map(x=>x.trim()).filter(Boolean);pn.innerHTML=lines.map(l=>'<span class="pl">'+l+'</span>').join('');
@@ -699,7 +723,7 @@ $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.datas
   addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',()=>{lastP=-1;draw()});draw()})();
 (function(){
 if(!document.documentElement.classList.contains('motion')||!('IntersectionObserver' in window))return;
-const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['#estudio .mono',0,''],['.svc li',.14,''],['.s-brand .offices>div',.14,''],['.s-brand .foot',.1,'rv-f']];
+const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['#estudio .mono',0,''],['.s-brand .offices>div',.14,''],['.s-brand .foot',.1,'rv-f']];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
 G.forEach(([sel,st,extra])=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(extra)el.classList.add(extra);if(st)el.style.setProperty('--d',(i*st).toFixed(2)+'s');io.observe(el)}));
 })();
