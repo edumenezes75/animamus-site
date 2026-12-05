@@ -762,7 +762,7 @@ function agList(el,a){el.textContent='';a.forEach(x=>{const e=document.createEle
   addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',()=>{lastP=-1;draw()});draw()})();
 (function(){
 if(!document.documentElement.classList.contains('motion')||!('IntersectionObserver' in window))return;
-const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['.s-words .mono',0,''],['.s-brand .offices>div',.14,''],['.s-brand .foot',.1,'rv-f']];
+const G=[['.fx-head',0,''],['.fx-main',0,'rv-f'],['.fx-side',.12,'rv-f'],['.s-words .mono',0,''],['.s-brand .offices>div',.14,'']];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -15% 0px'});
 G.forEach(([sel,st,extra])=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(extra)el.classList.add(extra);if(st)el.style.setProperty('--d',(i*st).toFixed(2)+'s');io.observe(el)}));
 })();
