@@ -490,6 +490,8 @@ body.veil-deep .bar::before{background:linear-gradient(to bottom,rgba(10,10,12,1
 .hero-mark{width:min(46vw,860px)!important}@media(max-width:860px){.hero-mark{width:76vw!important}}
 .prov-line .pv{display:block}
 .s-prov .pw-prov{background:linear-gradient(90deg,rgba(14,10,34,0) 30%,rgba(14,10,34,.34) 100%),linear-gradient(100deg,#232353 0%,#334694 40%,#CF5790 72%,#E8AA50 100%)}
+html.motion .s-brand .bm-wrap{height:320svh;flex:none}html.motion .s-brand .bm-wrap .bm{position:sticky;top:0;height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:var(--bar) var(--gutter) 0!important;margin:0}@media(max-width:860px){html.motion .s-brand .bm-wrap{height:300svh}}
+html.motion .s-brand{padding-top:0!important}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Animamus", "alternateName": "Animamus Production & Post Production", "url": "https://animamus.art.br/", "logo": "https://animamus.art.br/apple-touch-icon.png", "image": "https://animamus.art.br/og.jpg", "description": "Produtora criativa independente, fundada em São Paulo. Criação, produção e finalização de filmes.", "telephone": "+55 11 98983-7204", "email": "fabio@animamus.art.br", "address": {"@type": "PostalAddress", "streetAddress": "Av. Macuco, 726, 1º andar, sala 1101", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04523-001", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/animamusfilms/", "https://www.facebook.com/animamusfilms"]}</script>
@@ -540,7 +542,7 @@ body.veil-deep .bar::before{background:linear-gradient(to bottom,rgba(10,10,12,1
     </div>
   </section>
 
-  <section class="s-brand" aria-label="Animamus" data-brand><div class="bm"><span class="pains">Briefings longos<br>Reuniões intermináveis<br>Processos complicados<br>Camadas desnecessárias</span><a class="talk" href="mailto:fabio@animamus.art.br">Vamos conversar</a></div>
+  <section class="s-brand" aria-label="Animamus" data-brand><div class="bm-wrap"><div class="bm"><span class="pains">Briefings longos<br>Reuniões intermináveis<br>Processos complicados<br>Camadas desnecessárias</span><a class="talk" href="mailto:fabio@animamus.art.br">Vamos conversar</a></div></div>
   <div class="offices" id="contato">
     <div><span class="mono">Produtor executivo</span><h3>Fabio Aniya</h3><p><a href="mailto:fabio@animamus.art.br"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>fabio@animamus.art.br</a><br><a href="tel:+5511989837204"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg>+55 11 98983-7204</a></p></div>
     <div><span class="mono">Endereço</span><h3>São Paulo</h3><address><a class="addr" href="https://www.google.com/maps/search/?api=1&query=Av.+Macuco,+726,+Moema,+S%C3%A3o+Paulo,+SP" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Av. Macuco, 726, 1º andar, sala 1101<br>Moema, São Paulo, SP, 04523-001</span></a></address></div>
@@ -787,9 +789,9 @@ function agList(el,a){el.textContent='';a.forEach(x=>{const e=document.createEle
 (function(){const bm=document.querySelector('.s-brand .bm');const pn=bm&&bm.querySelector('.pains');const tk=bm&&bm.querySelector('.talk');if(!pn||!tk)return;
   const lines=pn.innerHTML.split(/<br\s*\/?>/i).map(x=>x.trim()).filter(Boolean);pn.innerHTML=lines.map(l=>'<span class="pl">'+l+'</span>').join('');
   if(!MOTION)return;const pls=[...pn.querySelectorAll('.pl')];const n=pls.length;let lastP=-1,rq=0;
-  function draw(){rq=0;const r=bm.getBoundingClientRect();const p=clamp01((innerHeight*.8-r.top)/(innerHeight*.6));if(p===lastP)return;lastP=p;
-    pls.forEach((el,i)=>{const a=i*.15;const v=ease(clamp01((p-a)/.16));const sx=ease(clamp01((p-a-.09)/.16));el.style.opacity=v.toFixed(3);el.style.transform=v>=1?'':'translateY('+((1-v)*20).toFixed(1)+'px)';el.style.setProperty('--s',sx.toFixed(3))});
-    const v=ease(clamp01((p-(n*.15+.06))/.18));tk.style.opacity=v.toFixed(3);tk.style.transform=v>=1?'':'translateY('+((1-v)*20).toFixed(1)+'px)'}
+  function draw(){rq=0;const w=bm.parentElement,r=w.getBoundingClientRect();const p=clamp01((innerHeight*.35-r.top)/(w.offsetHeight-innerHeight*.45));if(p===lastP)return;lastP=p;
+    const st=1/(n+1.2);pls.forEach((el,i)=>{const a=i*st;const v=ease(clamp01((p-a)/(st*.35)));const sx=ease(clamp01((p-a-st*.45)/(st*.4)));el.style.opacity=v.toFixed(3);el.style.transform=v>=1?'':'translateY('+((1-v)*20).toFixed(1)+'px)';el.style.setProperty('--s',sx.toFixed(3))});
+    const v=ease(clamp01((p-n*st)/(st*.45)));tk.style.opacity=v.toFixed(3);tk.style.transform=v>=1?'':'translateY('+((1-v)*20).toFixed(1)+'px)'}
   addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',()=>{lastP=-1;draw()});draw()})();
 (function(){
 if(!document.documentElement.classList.contains('motion')||!('IntersectionObserver' in window))return;
