@@ -605,7 +605,7 @@ function txDraw(x,q){const st=x.st;
   else if(q>=1){st.style.clipPath='none';st.style.transform='';st.style.visibility='';st.style.willChange=''}
   else{const E=land(q);const w=E,sc=1+.14*(1-E);const ins=Math.max(0,(1-w/sc)/2*100).toFixed(3)+'%';
     st.style.visibility='';st.style.willChange='transform,clip-path';st.style.clipPath='inset('+ins+' '+ins+' '+ins+' '+ins+')';st.style.transform='scale('+sc.toFixed(5)+')'}
-  if(x.prev){const k=q<=0?0:q>=1?1:land(q),on=q>0&&q<1;x.prev.style.transform=on?'scale('+(1-.08*k).toFixed(5)+')':'';x.prev.style.willChange=on?'transform':'';x.prev.style.setProperty('--dim',on?(.55*k).toFixed(4):'0')}}
+  if(x.prev){const k=q<=0?0:q>=1?1:land(q),on=q>0&&q<1;x.prev.style.transform='';x.prev.style.setProperty('--dim',on?(.55*k).toFixed(4):'0')}}
 function txRun(dt){let moving=false;barTx=null;
   txIns.forEach(x=>{const r=x.el.getBoundingClientRect();const tg=clamp01((1-r.top/TX)*(x.early?1.6:1));
     if(x.v<0||r.top>VH*4||r.bottom<-VH*3)x.v=tg;else{x.v=step(x.v,tg,2.6,dt,TMIN_TX);if(Math.abs(tg-x.v)<.0004)x.v=tg;else moving=true}
