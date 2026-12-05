@@ -488,6 +488,8 @@ body.veil-deep .bar::before{background:linear-gradient(to bottom,rgba(10,10,12,1
 .pains .pl::after,.s-brand .bm .pains .pl::after{content:none!important}.pains .pl{background:linear-gradient(currentColor,currentColor) no-repeat 0 56%/calc(var(--s,1) * 100%) .06em}
 .s-brand .bm,.s-brand .offices{background:#0A0A0C}
 .hero-mark{width:min(46vw,860px)!important}@media(max-width:860px){.hero-mark{width:76vw!important}}
+.prov-line .pv{display:block}
+.s-prov .pw-prov{background:linear-gradient(90deg,rgba(14,10,34,0) 30%,rgba(14,10,34,.34) 100%),linear-gradient(100deg,#232353 0%,#334694 40%,#CF5790 72%,#E8AA50 100%)}
 </style>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Animamus", "alternateName": "Animamus Production & Post Production", "url": "https://animamus.art.br/", "logo": "https://animamus.art.br/apple-touch-icon.png", "image": "https://animamus.art.br/og.jpg", "description": "Produtora criativa independente, fundada em São Paulo. Criação, produção e finalização de filmes.", "telephone": "+55 11 98983-7204", "email": "fabio@animamus.art.br", "address": {"@type": "PostalAddress", "streetAddress": "Av. Macuco, 726, 1º andar, sala 1101", "addressLocality": "São Paulo", "addressRegion": "SP", "postalCode": "04523-001", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/animamusfilms/", "https://www.facebook.com/animamusfilms"]}</script>
@@ -519,7 +521,7 @@ body.veil-deep .bar::before{background:linear-gradient(to bottom,rgba(10,10,12,1
 
   <section class="s-films pad" id="trabalhos" aria-labelledby="fxH"><div class="fx-head"><h2 id="fxH">Filmes</h2><span class="mono" id="fxCount"></span></div><div id="fxCats"></div></section>
 
-  <section class="scene s-prov" style="--len:300" aria-label="Provocação"><span class="pw-anchor" id="estudio" aria-hidden="true"></span><div class="stage"><div class="pw-track" id="pwTrack"><div class="pw-panel pw-prov"><h2 class="prov-line" id="provLine">Nunca foi tão fácil fazer uma imagem.<br>Nem tão difícil fazer uma que alguém lembre.</h2></div><div class="pw-panel s-words" aria-labelledby="wordsH"><div class="wst">
+  <section class="scene s-prov" style="--len:360" aria-label="Provocação"><span class="pw-anchor" id="estudio" aria-hidden="true"></span><div class="stage"><div class="pw-track" id="pwTrack"><div class="pw-panel pw-prov"><h2 class="prov-line" id="provLine"><span class="pv">Nunca foi tão fácil fazer uma imagem.</span><span class="pv">Nem tão difícil fazer uma que alguém lembre.</span></h2></div><div class="pw-panel s-words" aria-labelledby="wordsH"><div class="wst">
       <p class="words" id="wordsH" data-words>Em 22 anos, a ferramenta mudou: do analógico ao digital, do digital à IA. O trabalho continua o mesmo. Entender o que precisa ser dito, filmar, finalizar.</p>
     </div></div></div></div></section>
   <div class="svc flow" id="flow"><div class="fl-pin">
@@ -654,7 +656,7 @@ if(MOTION)scene($('.s-hero'),p=>{
 
 /* ---------- Provocação: line settles in ---------- */
 
-if(MOTION)scene($('.s-prov'),p=>{const o=clamp01((p-.02)/.12);const l=$('#provLine');l.style.opacity=o.toFixed(3);l.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)';const k=land(clamp01((p-.34)/.44));$('#pwTrack').style.transform='translate3d('+(-50*k).toFixed(4)+'%,0,0)';pwLight=k>.5;pwDone=k>.97});else $('#provLine').style.opacity=1;
+if(MOTION)scene($('.s-prov'),p=>{const pv=$$('#provLine .pv');pv.forEach((e,i)=>{const o=clamp01((p-.02-i*.15)/.1);e.style.opacity=o.toFixed(3);e.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'});const k=land(clamp01((p-.42)/.4));$('#pwTrack').style.transform='translate3d('+(-50*k).toFixed(4)+'%,0,0)';pwLight=k>.5;pwDone=k>.97});else $('#provLine').style.opacity=1;
 /* ---------- filmes: categorias (curadoria do Fabio) + grade + player em tela cheia ---------- */
 const CATS=[['case',{pt:'Case stories',en:'Case stories'}],['campanha',{pt:'Publicidade',en:'Advertising'}],['evento',{pt:'Eventos',en:'Events'}],['corporate',{pt:'Institucional',en:'Corporate'}],['sports',{pt:'Esporte',en:'Sports'}],['animacao',{pt:'Animação',en:'Animation'}]];
 const ORDER={case:['adidas','heineken-star','hermeto','amstel-district','desperados','airsilva','heineken-greenride','heineken-beco','spaten','simone','autism'],campanha:['bourbon','eleve-bonitona','eleve-olheiras','eleve-bocejo','dukan-1','dukan-2','fmu','acer','rayban-gloria','colgate','chilli'],evento:['googlebf','youtube','rayban-ocupa'],corporate:['google-itau','wellhub','alvarez'],sports:['redbull-station'],animacao:['accenture','accenture-renew','hotel-bourbon']};
@@ -761,7 +763,7 @@ $$('#langSeg [data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.datas
     if(Array.isArray(T.clientes)&&T.clientes.length){CL.length=0;CL.push(...T.clientes);buildStrip()}
     if(T.cases_intro){if(Array.isArray(T.cases_intro.pt))FXI.pt=T.cases_intro.pt;if(Array.isArray(T.cases_intro.en))FXI.en=T.cases_intro.en}
     if(T.estudio){WORDS.pt=[{c:'l',t:T.estudio.pt||''}];WORDS.en=[{c:'l',t:T.estudio.en||T.estudio.pt||''}]}
-    const pl=document.getElementById('provLine');if(pl&&T.tese)pl.innerHTML=tx(T.tese).split('\n').map(esc).join('<br>');
+    const pl=document.getElementById('provLine');if(pl&&T.tese)pl.innerHTML=tx(T.tese).split('\n').map(x=>'<span class="pv">'+esc(x)+'</span>').join('');
     const fl=document.getElementById('flow');if(fl){const h=fl.querySelector('.fl-h');if(h&&T.fluxo_titulo)h.textContent=tx(T.fluxo_titulo);const li=fl.querySelectorAll('.fl-steps li:not(.fl-line)');(T.fluxo||[]).forEach((e,i)=>{if(!li[i])return;li[i].querySelector('strong').textContent=tx(e.nome);li[i].querySelector('.fl-d').textContent=tx(e.texto)})}
     const ag=document.querySelector('.cl-list');if(ag&&Array.isArray(T.agencias))agList(ag,T.agencias.filter(Boolean));
     const ct=T.contato,box=document.getElementById('contato');if(ct&&box){const d=box.children;
