@@ -448,6 +448,7 @@ html.motion .s-promise{background:var(--dark)}
 .svc.flow{display:block;list-style:none;padding:clamp(8px,2vw,24px) var(--gutter) clamp(56px,6vw,96px)}
 .fl-h{margin:0 0 clamp(36px,4.5vw,64px);font-family:var(--display);font-weight:700;font-size:var(--fs-h2);line-height:1.1;letter-spacing:-.015em;color:var(--ink);max-width:22ch}
 .fl-steps{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+html.motion .svc.flow{height:230svh;padding:0!important}html.motion .svc.flow .fl-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:var(--bar) var(--gutter) 0;box-sizing:border-box}@media(max-width:860px){html.motion .svc.flow{height:260svh}}
 .svc.flow .fl-steps li{border:0;padding:0}
 .fl-steps .fl-line{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--line);pointer-events:none}
 .fl-steps .fl-line b{position:absolute;inset:0;background:var(--ink);transform-origin:left center;transform:scaleX(var(--p,1))}
@@ -498,14 +499,14 @@ html.motion .s-promise{background:var(--dark)}
   <section class="scene s-prov" style="--len:300" aria-label="Provocation"><span class="pw-anchor" id="estudio" aria-hidden="true"></span><div class="stage"><div class="pw-track" id="pwTrack"><div class="pw-panel pw-prov"><h2 class="prov-line" id="provLine">Making an image has never been easier.<br>Making one that someone remembers, never harder.</h2></div><div class="pw-panel s-words" aria-labelledby="wordsH"><div class="wst">
       <p class="words" id="wordsH" data-words>22 years of experience have shaped a simple belief: good work doesn’t have to be complicated. We bring experience, curiosity and the right people to every challenge. We listen. We think. We make it happen. Less friction. More creation. That’s how we work.</p>
     </div></div></div></div></section>
-  <div class="svc flow" id="flow">
+  <div class="svc flow" id="flow"><div class="fl-pin">
     <p class="fl-h">From idea to delivery.</p>
     <ol class="fl-steps"><li class="fl-line" aria-hidden="true"><b></b></li>
       <li><span class="mono fl-n">01</span><strong>Creative</strong><span class="fl-d">Concept, script, art direction, storyboard and animatic.</span></li>
       <li><span class="mono fl-n">02</span><strong>Production</strong><span class="fl-d">Direction, cinematography and crew. Brand films, content and event coverage.</span></li>
       <li><span class="mono fl-n">03</span><strong>Finishing</strong><span class="fl-d">Editing, motion design, color, sound, versioning and delivery for every platform.</span></li>
     </ol>
-  </div>
+  </div></div>
 
   <section class="scene s-clients" style="--len:600" aria-label="Who we’ve shot for">
     <div class="stage">
@@ -752,7 +753,7 @@ function agList(el,a){el.textContent='';a.forEach(x=>{const e=document.createEle
 /* ---------- estúdio: Criação → Produção → Finalização se ligam com o scroll ---------- */
 (function(){const fl=document.getElementById('flow');if(!fl)return;const ln=fl.querySelector('.fl-line');const st=[...fl.querySelectorAll('.fl-steps li:not(.fl-line)')];const hd=fl.querySelector('.fl-h');
   if(!MOTION){st.forEach(x=>x.classList.add('on'));return}let rq=0,last=-1;
-  function draw(){rq=0;const r=fl.getBoundingClientRect();const p=clamp01((innerHeight*.8-r.top)/(innerHeight*.55));if(p===last)return;last=p;
+  function draw(){rq=0;const r=fl.getBoundingClientRect();const p=clamp01((innerHeight*.5-r.top)/(fl.offsetHeight-innerHeight*.62));if(p===last)return;last=p;
     const hv=ease(clamp01(p/.22));hd.style.opacity=hv.toFixed(3);hd.style.transform=hv>=1?'':'translateY('+((1-hv)*18).toFixed(1)+'px)';
     const lp=clamp01((p-.18)/.72);ln.style.setProperty('--p',ease(lp).toFixed(4));
     st.forEach((el,i)=>{const at=i/(st.length-1);const v=ease(clamp01((lp-at*.92+.06)/.22));el.style.opacity=v.toFixed(3);el.style.transform=v>=1?'':'translateY('+((1-v)*16).toFixed(1)+'px)';el.classList.toggle('on',lp>=at*.92)})}
