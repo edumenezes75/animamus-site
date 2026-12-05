@@ -521,7 +521,7 @@ body.veil-deep .bar::before{background:linear-gradient(to bottom,rgba(10,10,12,1
 
   <section class="s-films pad" id="trabalhos" aria-labelledby="fxH"><div class="fx-head"><h2 id="fxH">Films</h2><span class="mono" id="fxCount"></span></div><div id="fxCats"></div></section>
 
-  <section class="scene s-prov" style="--len:360" aria-label="Provocation"><span class="pw-anchor" id="estudio" aria-hidden="true"></span><div class="stage"><div class="pw-track" id="pwTrack"><div class="pw-panel pw-prov"><h2 class="prov-line" id="provLine"><span class="pv">Making an image has never been easier.</span><span class="pv">Making one that someone remembers, never harder.</span></h2></div><div class="pw-panel s-words" aria-labelledby="wordsH"><div class="wst">
+  <section class="scene s-prov" style="--len:440" aria-label="Provocation"><span class="pw-anchor" id="estudio" aria-hidden="true"></span><div class="stage"><div class="pw-track" id="pwTrack"><div class="pw-panel pw-prov"><h2 class="prov-line" id="provLine"><span class="pv">Making an image has never been easier.</span><span class="pv">Making one that someone remembers, never harder.</span></h2></div><div class="pw-panel s-words" aria-labelledby="wordsH"><div class="wst">
       <p class="words" id="wordsH" data-words>22 years of experience have shaped a simple belief: good work doesn’t have to be complicated. We bring experience, curiosity and the right people to every challenge. We listen. We think. We make it happen. Less friction. More creation. That’s how we work.</p>
     </div></div></div></div></section>
   <div class="svc flow" id="flow"><div class="fl-pin">
@@ -656,7 +656,7 @@ if(MOTION)scene($('.s-hero'),p=>{
 
 /* ---------- Provocação: line settles in ---------- */
 
-if(MOTION)scene($('.s-prov'),p=>{const pv=$$('#provLine .pv');pv.forEach((e,i)=>{const o=clamp01((p-.02-i*.15)/.1);e.style.opacity=o.toFixed(3);e.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'});const k=land(clamp01((p-.42)/.4));$('#pwTrack').style.transform='translate3d('+(-50*k).toFixed(4)+'%,0,0)';pwLight=k>.5;pwDone=k>.97});else $('#provLine').style.opacity=1;
+if(MOTION)scene($('.s-prov'),p=>{const pv=$$('#provLine .pv');pv.forEach((e,i)=>{const o=clamp01((p-.02-i*.12)/.07);e.style.opacity=o.toFixed(3);e.style.transform='translateY('+((1-o)*24).toFixed(1)+'px)'});const k=land(clamp01((p-.33)/.33));$$('#wordsH .wpart').forEach((e,i)=>{const o=clamp01((p-(i?.83:.68))/.07);e.style.opacity=(.12+.88*o).toFixed(3)});$('#pwTrack').style.transform='translate3d('+(-50*k).toFixed(4)+'%,0,0)';pwLight=k>.5;pwDone=k>.97});else $('#provLine').style.opacity=1;
 /* ---------- filmes: categorias (curadoria do Fabio) + grade + player em tela cheia ---------- */
 const CATS=[['case',{pt:'Case stories',en:'Case stories'}],['campanha',{pt:'Publicidade',en:'Advertising'}],['evento',{pt:'Eventos',en:'Events'}],['corporate',{pt:'Institucional',en:'Corporate'}],['sports',{pt:'Esporte',en:'Sports'}],['animacao',{pt:'Animação',en:'Animation'}]];
 const ORDER={case:['adidas','heineken-star','hermeto','amstel-district','desperados','airsilva','heineken-greenride','heineken-beco','spaten','simone','autism'],campanha:['bourbon','eleve-bonitona','eleve-olheiras','eleve-bocejo','dukan-1','dukan-2','fmu','acer','rayban-gloria','colgate','chilli'],evento:['googlebf','youtube','rayban-ocupa'],corporate:['google-itau','wellhub','alvarez'],sports:['redbull-station'],animacao:['accenture','accenture-renew','hotel-bourbon']};
@@ -722,7 +722,7 @@ if(MOTION)scene(feSec,p=>{const n=feTrack.children.length;if(!n)return;const x=c
 
 /* ---------- 4 · words light up one by one ---------- */
 const WORDS={pt:[{c:"l",t:"22 anos de experiência nos ensinaram uma coisa simples: trabalho bom não precisa ser complicado."}],en:[{c:"l",t:"22 years of experience have shaped a simple belief: good work doesn’t have to be complicated."}]};
-let wspans=[];function buildWords(){const h=$('#wordsH');h.innerHTML='';wspans=[];const segs=t(WORDS);segs.forEach(sg=>{const d=document.createElement('span');d.className='wseg '+sg.c;sg.t.split(' ').forEach((w,i,arr)=>{const s=document.createElement('span');s.textContent=w;d.appendChild(s);wspans.push(s);if(i<arr.length-1)d.appendChild(document.createTextNode(' '))});h.appendChild(d)});h.setAttribute('aria-label',segs.map(x=>x.t).join(' '))}
+let wspans=[];function buildWords(){const h=$('#wordsH');h.innerHTML='';wspans=[];const segs=t(WORDS);segs.forEach(sg=>{const d=document.createElement('span');d.className='wseg '+sg.c;const m=sg.t.match(/^([^:]+:)\s*(.+)$/s);(m?[m[1],m[2]]:[sg.t]).forEach((tx,j,ar)=>{const q=document.createElement('span');q.className='wpart';q.textContent=tx;d.appendChild(q);if(j<ar.length-1)d.appendChild(document.createTextNode(' '))});h.appendChild(d)});h.setAttribute('aria-label',segs.map(x=>x.t).join(' '))}
 function applyWords(p){const n=wspans.length;const lit=Math.round(clamp01((p-.08)/.72)*n);wspans.forEach((s,i)=>s.classList.toggle('on',i<lit))}
 buildWords();(function(){const h=$('#wordsH');if(!h)return;h.classList.add('rv');h.querySelectorAll('.wseg').forEach((x,i)=>x.style.setProperty('--d',(i*.12).toFixed(2)+'s'));if(!('IntersectionObserver' in window)){h.classList.add('in');return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){h.classList.add('in');io.disconnect()}}),{threshold:.25});io.observe(h)})();
 
