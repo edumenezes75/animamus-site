@@ -107,7 +107,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)}
 
 <script>
 (function(){
-const API='/api';
+const API=location.hostname.endsWith('vercel.app')?'/api':'https://animamus.vercel.app/api';
 const CATS=[['case','Case stories'],['campanha','Publicidade'],['evento','Eventos'],['corporate','Institucional'],['sports','Esporte'],['animacao','Animação']];
 let C=null, dirty=false, token=localStorage.getItem('animamus-painel')||'';
 const $=s=>document.querySelector(s);
@@ -125,7 +125,7 @@ $('#loginForm').onsubmit=async e=>{e.preventDefault();$('#loginErr').textContent
   catch(err){$('#loginErr').textContent=err.message}};
 
 async function start(){$('#login').classList.add('hide');$('#app').classList.remove('hide');
-  try{let r=await fetch(API+'/content?fresh=1',{cache:'no-store'});if(r.status===404)r=await fetch('/conteudo/padrao.json',{cache:'no-store'});if(!r.ok)throw new Error();C=await r.json()}
+  try{let r=await fetch(API+'/content?fresh=1',{cache:'no-store'});if(r.status===404)r=await fetch((API==='/api'?'':'https://animamus.vercel.app')+'/conteudo/padrao.json',{cache:'no-store'});if(!r.ok)throw new Error();C=await r.json()}
   catch(e){status('Erro ao carregar o conteúdo','err');return}
   norm();renderFilms();renderTexts();status(C.atualizado?'Publicado em '+new Date(C.atualizado).toLocaleString('pt-BR'):'Conteúdo original do site','ok')}
 function norm(){C.filmes=C.filmes||[];C.destaques=(C.destaques||[]).filter(id=>C.filmes.some(f=>f.id===id));C.textos=C.textos||{};}

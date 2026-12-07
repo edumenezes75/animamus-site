@@ -7,7 +7,7 @@ c=urllib.request.urlopen('https://animamus.vercel.app/api/content?fresh=1').read
 snap=json.dumps(json.loads(c),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 out=os.path.join(R,'deploy','build');shutil.rmtree(out,ignore_errors=True);os.makedirs(out)
 for f in ['index.html','og.jpg','apple-touch-icon.png','robots.txt','sitemap.xml','.htaccess']:shutil.copy(os.path.join(R,f),out)
-for d in ['en','cases']:shutil.copytree(os.path.join(R,d),os.path.join(out,d))
+for d in ['en','cases','painel']:shutil.copytree(os.path.join(R,d),os.path.join(out,d))
 shutil.copytree(os.path.join(R,'filmes','posters'),os.path.join(out,'filmes','posters'))
 for f in ['index.html','en/index.html']:
   p=os.path.join(out,f);s=open(p,encoding='utf-8').read();assert '/*SNAP*/null/*/SNAP*/' in s
