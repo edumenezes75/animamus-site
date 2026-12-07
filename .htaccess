@@ -10,12 +10,6 @@ RewriteRule ^ https://animamus.art.br%{REQUEST_URI} [L,R=301]
 
 # Painel de edição: os dados ficam na Vercel
 RewriteRule ^painel$ /painel/ [L,R=301]
-<IfModule mod_headers.c>
-  <If "%{REQUEST_URI} =~ m#^/painel#">
-    Header set X-Robots-Tag "noindex, nofollow"
-    Header set Cache-Control "no-store"
-  </If>
-</IfModule>
 
 # Cache
 <IfModule mod_expires.c>
