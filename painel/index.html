@@ -76,6 +76,39 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;z-index:80;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.2)}
 .toast.err{background:var(--err)}
 @media(max-width:720px){.grid2,.capa,.list-item,.list-item.two{grid-template-columns:1fr}.row{grid-template-columns:72px minmax(0,1fr)}.row .acts{grid-column:1/-1;flex-wrap:wrap}.thumb{width:72px}.capa .thumb{width:100%}}
+/* acessos */
+.seg{display:inline-flex;gap:2px;background:#E6E6E2;border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-weight:600;color:var(--ink2);font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px;padding:6px 0 0}
+.chart i{flex:1;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart i.z{background:#D6D6D1}
+.chart i:hover{background:#4A4A50}
+.chart-x{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin:6px 0 14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols .card{margin:0}
+.rk{list-style:none;margin:0 0 12px;padding:0}
+.rk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid #EFEFEC;font-size:14px}
+.rk li:first-child{border-top:0}
+.rk .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .nm small{color:var(--ink2)}
+.rk .q{font-weight:700;font-variant-numeric:tabular-nums}
+.rk .br{grid-column:1/-1;height:4px;background:#EFEFEC;border-radius:2px;overflow:hidden}.rk .br i{display:block;height:100%;background:var(--ink)}
+.rk.film li{grid-template-columns:64px minmax(0,1fr) auto}.rk.film .br{grid-column:2/-1}
+.rk.film .thumb{width:64px}
+.vis{width:100%;border-collapse:collapse;font-size:14px}
+.vis th{text-align:left;font-size:12px;color:var(--ink2);font-weight:700;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+.vis td{padding:9px 8px 9px 0;border-bottom:1px solid #EFEFEC;vertical-align:top}
+.vis td.m{color:var(--ink2);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:0 4px 3px 0;background:#FAFAF8}
+.tag.c{background:#E3F2EA;border-color:#B5D9C4;color:#1F5A3B}
+.scroll-x{overflow-x:auto}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -93,7 +126,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)}
 <div id="app" class="hide">
   <header><div class="bar">
     <span class="brand">ANIMAMUS</span>
-    <div class="tabs" role="tablist"><button role="tab" data-tab="filmes" aria-selected="true">Filmes</button><button role="tab" data-tab="textos" aria-selected="false">Textos</button></div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="filmes" aria-selected="true">Filmes</button><button role="tab" data-tab="textos" aria-selected="false">Textos</button><button role="tab" data-tab="acessos" aria-selected="false">Acessos</button></div>
     <span class="sp"></span>
     <span class="status" id="status">Carregando…</span>
     <a class="btn" href="https://animamus.vercel.app/" target="_blank" rel="noopener">Ver site</a>
@@ -102,6 +135,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)}
   <main>
     <section id="tab-filmes"></section>
     <section id="tab-textos" class="hide"></section>
+    <section id="tab-acessos" class="hide"></section>
   </main>
 </div>
 
@@ -124,7 +158,7 @@ $('#loginForm').onsubmit=async e=>{e.preventDefault();$('#loginErr').textContent
     if(!r.ok)throw new Error(j.erro||'Não foi possível entrar');token=j.token;localStorage.setItem('animamus-painel',token);start()}
   catch(err){$('#loginErr').textContent=err.message}};
 
-async function start(){$('#login').classList.add('hide');$('#app').classList.remove('hide');
+async function start(){try{if(localStorage.getItem('animamus-nao-contar')==null)localStorage.setItem('animamus-nao-contar','1')}catch(e){}$('#login').classList.add('hide');$('#app').classList.remove('hide');
   try{let r=await fetch(API+'/content?fresh=1',{cache:'no-store'});if(r.status===404)r=await fetch((API==='/api'?'':'https://animamus.vercel.app')+'/conteudo/padrao.json',{cache:'no-store'});if(!r.ok)throw new Error();C=await r.json()}
   catch(e){status('Erro ao carregar o conteúdo','err');return}
   norm();renderFilms();renderTexts();status(C.atualizado?'Publicado em '+new Date(C.atualizado).toLocaleString('pt-BR'):'Conteúdo original do site','ok')}
@@ -132,7 +166,7 @@ function norm(){C.filmes=C.filmes||[];C.destaques=(C.destaques||[]).filter(id=>C
 if(token)start();
 
 /* ---------- tabs ---------- */
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#tab-filmes').classList.toggle('hide',b.dataset.tab!=='filmes');$('#tab-textos').classList.toggle('hide',b.dataset.tab!=='textos');scrollTo(0,0)});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const k=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['filmes','textos','acessos'].forEach(n=>$('#tab-'+n).classList.toggle('hide',k!==n));$('#save').classList.toggle('hide',k==='acessos');$('#status').classList.toggle('hide',k==='acessos');if(k==='acessos')loadStats();scrollTo(0,0)});
 
 /* ---------- publicar ---------- */
 $('#save').onclick=async()=>{const b=$('#save');b.disabled=true;status('Publicando…');
@@ -244,6 +278,74 @@ function renderTexts(){const T=C.textos;const box=$('#tab-textos');box.innerHTML
   const c6=card('Contato','Rodapé do site.','<div class="grid2"><label class="f"><span>Nome</span><input type="text" data-c="nome"></label><label class="f"><span>Cidade</span><input type="text" data-c="cidade"></label></div><div class="grid2"><label class="f"><span>E-mail</span><input type="email" data-c="email"></label><label class="f"><span>Telefone</span><input type="text" data-c="telefone"></label></div>'+pair('cg','Cargo',null,false)+pair('ce','Endereço',null,true));
   c6.querySelectorAll('[data-c]').forEach(el=>bind(el,()=>ct[el.dataset.c]||'',v=>ct[el.dataset.c]=v));
   const i6=c6.querySelectorAll('[data-k]');bind(i6[0],()=>ct.cargo.pt,v=>ct.cargo.pt=v);bind(i6[1],()=>ct.cargo.en,v=>ct.cargo.en=v);bind(i6[2],()=>ct.endereco.pt,v=>ct.endereco.pt=v);bind(i6[3],()=>ct.endereco.en,v=>ct.endereco.en=v);
+}
+
+/* ---------- acessos ---------- */
+let SD=30,SL=false;
+const nf=n=>Number(n||0).toLocaleString('pt-BR');
+let regionName=c=>c;try{const dn=new Intl.DisplayNames(['pt-BR'],{type:'region'});regionName=c=>{try{return c==='??'?'Desconhecido':(dn.of(c)||c)}catch(e){return c}}}catch(e){}
+const ORIG=[[/(^|\.)google\./,'Google'],[/(^|\.)bing\.com$/,'Bing'],[/duckduckgo/,'DuckDuckGo'],[/instagram/,'Instagram'],[/facebook|fb\.com|fb\.me/,'Facebook'],[/linkedin|lnkd\.in/,'LinkedIn'],[/^t\.co$|(^|\.)x\.com$|twitter/,'X / Twitter'],[/vimeo/,'Vimeo'],[/youtube|youtu\.be/,'YouTube'],[/whatsapp|wa\.me/,'WhatsApp'],[/chatgpt|openai/,'ChatGPT'],[/perplexity/,'Perplexity'],[/claude\.ai/,'Claude'],[/mail\.|outlook|gmail/,'E-mail']];
+function origem(h){if(!h||h==='direto')return 'Direto';for(const [re,n] of ORIG)if(re.test(h))return n;return h}
+const CTN={email:'E-mail',telefone:'Telefone',whatsapp:'WhatsApp',mapa:'Mapa do endereço',instagram:'Instagram',linkedin:'LinkedIn',vimeo:'Vimeo'};
+const RL={'25':'Só o começo','50':'Até a metade','75':'Quase tudo','100':'Até o fim'};
+function filmName(id){if(id==='reel')return{t:'Reel Animamus',s:'',c:''};const f=C&&C.filmes.find(x=>x.id===id);return f?{t:f.cliente,s:f.titulo.pt,c:f.capa}:{t:id,s:'removido do site',c:''}}
+function fmtDur(s){s=Math.round(s||0);if(s<60)return s+'s';const m=Math.floor(s/60),r=s%60;return m+'min'+(r?' '+String(r).padStart(2,'0')+'s':'')}
+function shortDay(d){const [y,m,dd]=d.split('-');return dd+'/'+m}
+
+async function loadStats(){const box=$('#tab-acessos');if(SL)return;SL=true;
+  if(!box.dataset.ready){box.dataset.ready=1;box.innerHTML='<p class="help">Carregando…</p>'}
+  try{const r=await fetch(API+'/acesso?dias='+SD,{headers:{Authorization:'Bearer '+token},cache:'no-store'});const j=await r.json().catch(()=>({}));
+    if(r.status===401){localStorage.removeItem('animamus-painel');throw new Error('Sessão expirada. Recarregue a página e entre de novo.')}
+    if(r.status===503&&j.erro==='sem-banco'){box.innerHTML='<div class="card"><h2>Relatório ainda não ligado</h2><p class="help">Falta conectar o banco de dados dos acessos ao projeto <b>animamus</b> na Vercel: Storage → Create Database → Upstash for Redis (plano gratuito) → conectar ao projeto animamus → refazer o deploy. Depois disso, as visitas passam a ser contadas.</p></div>';return}
+    if(!r.ok)throw new Error(j.erro||'Não consegui carregar os acessos');renderStats(j)}
+  catch(err){box.innerHTML='<div class="card"><h2>Acessos</h2><p class="help" style="color:var(--err)">'+esc(err.message)+'</p></div>'}
+  finally{SL=false}}
+
+function renderStats(R){const box=$('#tab-acessos');box.innerHTML='';
+  const tot={};R.porDia.forEach(d=>Object.entries(d.dados).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));
+  const pref=p=>Object.entries(tot).filter(([k])=>k.startsWith(p)).map(([k,v])=>[k.slice(p.length),v]).sort((a,b)=>b[1]-a[1]);
+  const sum=p=>pref(p).reduce((a,[,v])=>a+v,0);
+  const films=pref('f:'),plays=sum('f:'),contatos=sum('c:'),tn=tot.tn||0;
+  // cabeçalho
+  const head=document.createElement('div');head.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap';
+  head.innerHTML='<h2 style="flex:1">Acessos ao site</h2><div class="seg">'+[[7,'7 dias'],[30,'30 dias'],[90,'90 dias'],[365,'12 meses']].map(([d,l])=>'<button data-d="'+d+'" aria-pressed="'+(d===SD)+'">'+l+'</button>').join('')+'</div><button class="btn sm" id="st-ref">Atualizar</button>';
+  head.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{SD=+b.dataset.d;loadStats()});head.querySelector('#st-ref').onclick=loadStats;box.appendChild(head);
+  let nc=true;try{nc=localStorage.getItem('animamus-nao-contar')==='1'}catch(e){}
+  const hp=document.createElement('p');hp.className='help';hp.innerHTML=shortDay(R.inicio)+' a '+shortDay(R.fim)+' · horário de Brasília. Só conta visitas em animamus.art.br, sem cookies. <label style="white-space:nowrap;margin-left:6px"><input type="checkbox" id="st-nc"'+(nc?' checked':'')+'> Não contar as visitas deste navegador</label>';
+  hp.querySelector('#st-nc').onchange=e=>{try{localStorage.setItem('animamus-nao-contar',e.target.checked?'1':'0')}catch(_){}toast(e.target.checked?'Este navegador não entra na contagem':'Este navegador volta a ser contado')};box.appendChild(hp);
+  // números
+  const k=document.createElement('div');k.className='kpis';
+  const kp=[[nf(R.visitantesUnicos),'Visitantes'],[nf(tot.v),'Visitas'],[nf(plays),'Filmes assistidos'],[tn?Math.round((tot.ct||0)/tn*100)+'%':'—','Chegaram ao contato'],[nf(contatos),'Cliques em contato'],[tn?fmtDur(tot.ts/tn):'—','Tempo médio']];
+  k.innerHTML=kp.map(([b,l])=>'<div class="kpi"><b>'+b+'</b><span>'+l+'</span></div>').join('');box.appendChild(k);
+  if(!tot.v){const c=document.createElement('div');c.className='card';c.innerHTML='<h2>Ainda sem visitas no período</h2><p class="help">As visitas aparecem aqui assim que alguém abrir animamus.art.br.</p>';box.appendChild(c);return}
+  // gráfico por dia
+  const ch=document.createElement('div');ch.className='card';const mx=Math.max(1,...R.porDia.map(d=>d.visitantes));
+  ch.innerHTML='<h2>Visitantes por dia</h2><p class="help">Passe o mouse sobre a barra para ver o dia.</p><div class="chart">'+R.porDia.map(d=>'<i class="'+(d.visitantes?'':'z')+'" style="height:'+Math.max(1.5,d.visitantes/mx*100).toFixed(1)+'%" title="'+shortDay(d.dia)+': '+nf(d.visitantes)+(d.visitantes===1?' visitante':' visitantes')+' · '+nf(d.dados.v||0)+' visitas · '+nf(Object.entries(d.dados).filter(([k])=>k.startsWith('f:')).reduce((a,[,v])=>a+v,0))+' filmes"></i>').join('')+'</div><div class="chart-x"><span>'+shortDay(R.inicio)+'</span><span>máx. '+nf(mx)+' por dia</span><span>'+shortDay(R.fim)+'</span></div>';
+  box.appendChild(ch);
+  // listas
+  const rank=(rows,total,opt)=>{opt=opt||{};if(!rows.length)return '<p class="help" style="margin-bottom:14px">Nada ainda.</p>';const top=rows[0][1]||1;return '<ul class="rk'+(opt.film?' film':'')+'">'+rows.slice(0,opt.n||10).map(([n,v,sub,img])=>'<li>'+(opt.film?'<div class="thumb"'+(img?' style="background-image:url(&quot;'+esc(img.replace(/"/g,''))+'&quot;)"':'')+'></div>':'')+'<span class="nm">'+esc(n)+(sub?' <small>· '+esc(sub)+'</small>':'')+'</span><span class="q">'+nf(v)+(opt.pct&&total?' <small style="color:var(--ink2);font-weight:400">'+Math.round(v/total*100)+'%</small>':'')+'</span><span class="br"><i style="width:'+(v/top*100).toFixed(1)+'%"></i></span></li>').join('')+'</ul>'};
+  const merge=rows=>{const m={};rows.forEach(([n,v])=>m[n]=(m[n]||0)+v);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const grid=document.createElement('div');grid.className='cols';
+  const card=(t,h,html,wide)=>{const d=document.createElement('div');d.className='card';if(wide)d.style.gridColumn='1/-1';d.innerHTML='<h2>'+t+'</h2><p class="help">'+h+'</p>'+html;grid.appendChild(d)};
+  card('Filmes mais assistidos','Quantas vezes cada filme foi aberto no player (uma vez por visita).',rank(films.map(([id,v])=>{const f=filmName(id);return[f.t,v,f.s,f.c]}),plays,{film:1,n:15}),true);
+  card('De onde vieram','Site ou rede que trouxe a visita. "Direto": link colado, favoritos, WhatsApp ou app que não informa a origem.',rank(merge(pref('o:').map(([h,v])=>[origem(h),v])),tot.v,{pct:1}));
+  card('Cidades','Localização aproximada pela conexão.',rank(pref('ci:').map(([k,v])=>{const [p,c]=k.split('|');return[c,v,p!=='BR'?regionName(p):'']}),tot.v,{pct:1}));
+  card('Países','',rank(pref('pa:').map(([c,v])=>[regionName(c),v]),tot.v,{pct:1}));
+  card('Aparelho e idioma','',rank(pref('dv:').map(([d,v])=>[d[0].toUpperCase()+d.slice(1),v]),tot.v,{pct:1})+rank(pref('l:').map(([l,v])=>[l==='en'?'Site em inglês':'Site em português',v]),tot.v,{pct:1}));
+  card('Até onde rolaram','Quanto da página a pessoa percorreu antes de sair.',rank(['100','75','50','25'].map(f=>[RL[f],tot['r:'+f]||0]).filter(r=>r[1]),tn,{pct:1}));
+  card('Cliques em contato','E-mail, telefone, WhatsApp, mapa e redes.',rank(pref('c:').map(([c,v])=>[CTN[c]||c,v]),contatos));
+  box.appendChild(grid);
+  // últimas visitas
+  const V={},ord=[];[...R.log].reverse().forEach(e=>{const key=e.vid+'|'+new Date(e.ts).toLocaleDateString('pt-BR');let v=V[key];if(!v){if(e.t!=='v')return;v=V[key]={ini:e.ts,ult:e.ts,v:e,films:[],cts:[],fim:null,n:0};ord.push(v)}v.ult=e.ts;if(e.t==='v')v.n++;else if(e.t==='f'&&!v.films.includes(e.id))v.films.push(e.id);else if(e.t==='c')v.cts.push(e.k);else if(e.t==='e')v.fim=e});
+  const rows=ord.reverse().slice(0,40);
+  const lv=document.createElement('div');lv.className='card';lv.style.marginTop='16px';
+  lv.innerHTML='<h2>Últimas visitas</h2><p class="help">Cada linha é uma pessoa num dia (sem identificar quem é). Em verde, quem clicou em algum contato.</p>'+(rows.length?'<div class="scroll-x"><table class="vis"><thead><tr><th>Quando</th><th>Onde</th><th>Origem</th><th>Aparelho</th><th>Filmes vistos</th><th>Permanência</th></tr></thead><tbody>'+rows.map(v=>{const e=v.v,d=new Date(v.ini);
+    const quando=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    const onde=(e.cidade?e.cidade+', ':'')+(e.pais==='BR'&&e.cidade?'BR':regionName(e.pais));
+    const fl=v.films.map(id=>{const f=filmName(id);return '<span class="tag">'+esc(f.t)+'</span>'}).join('')+v.cts.map(c=>'<span class="tag c">'+esc(CTN[c]||c)+'</span>').join('');
+    const perm=v.fim?fmtDur(v.fim.s)+' · '+v.fim.p+'% da página':'—';
+    return '<tr><td class="m">'+quando+'</td><td>'+esc(onde)+'</td><td>'+esc(origem(e.origem))+'</td><td class="m">'+esc(e.disp)+(e.lang==='en'?' · EN':'')+'</td><td>'+(fl||'<span class="help">—</span>')+'</td><td class="m">'+perm+(v.n>1?' · '+v.n+' páginas':'')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="help">Nada ainda.</p>');
+  box.appendChild(lv);
 }
 })();
 </script>
