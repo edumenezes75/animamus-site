@@ -677,7 +677,7 @@ function openPlayer(items,i,opt){opt=opt||{};closePlayer();
   const s={items,i,o,opt,back:document.activeElement};PV=s;
   const stage=o.querySelector('.fxo-stage'),info=o.querySelector('.fxo-info'),num=o.querySelector('.fxo-n');
   const go=d=>{s.i=(s.i+d+items.length)%items.length;load()};
-  function load(){const w=items[s.i];stage.innerHTML='';stage.style.setProperty('--ar',w.ar||16/9);if(info)info.style.width=(w.ar&&w.ar<1)?'min(100%,560px)':'';
+  function load(){const w=items[s.i];try{window.AnaT&&AnaT('f',w.id||'reel')}catch(e){}stage.innerHTML='';stage.style.setProperty('--ar',w.ar||16/9);if(info)info.style.width=(w.ar&&w.ar<1)?'min(100%,560px)':'';
     const fr=document.createElement('iframe');fr.src=vurl(w);fr.title=t(w.cl)+' — '+t(w.tt);fr.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';fr.allowFullscreen=true;fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin');stage.appendChild(fr);
     withVimeo(()=>{const pl=new Vimeo.Player(fr);const on=()=>{pl.setMuted(false).catch(()=>{});pl.setVolume(1).catch(()=>{});pl.disableTextTrack().catch(()=>{})};pl.ready().then(()=>{on();pl.play().catch(()=>{pl.setMuted(true).then(()=>pl.play()).catch(()=>{})})});pl.on('loaded',on);pl.on('ended',()=>{if(PV!==s||!stage.contains(fr))return;const fs=document.fullscreenElement||document.webkitFullscreenElement;Promise.resolve().then(()=>pl.exitFullscreen()).catch(()=>{}).then(()=>{if(fs){const x=document.exitFullscreen||document.webkitExitFullscreen;if(x)return Promise.resolve(x.call(document)).catch(()=>{})}}).then(()=>setTimeout(()=>{if(PV===s)closePlayer()},250))})});
     num.textContent=opt.label?t(opt.label)+(many?' · '+String(s.i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0'):''):'';
@@ -827,5 +827,20 @@ const set=o=>{document.body.classList.toggle('mn-open',o);b.setAttribute('aria-e
 b.addEventListener('click',()=>set(!document.body.classList.contains('mn-open')));
 document.querySelectorAll('.bar nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});addEventListener('resize',()=>{if(innerWidth>860)set(false)})})();</script>
+<script>/* acessos: contagem sem cookie, só no animamus.art.br. Relatório no painel, aba Acessos. */
+(function(){var on=location.hostname==='animamus.art.br';try{if(localStorage.getItem('animamus-nao-contar')==='1')on=false}catch(e){}if(navigator.webdriver)on=false;
+var U='https://animamus.vercel.app/api/acesso',t0=Date.now(),mx=0,ct=false,sent=false,seen={};
+function send(o){if(!on)return;var b=JSON.stringify(o);try{if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})))return}catch(e){}try{fetch(U,{method:'POST',body:b,keepalive:true,mode:'no-cors'})}catch(e){}}
+window.AnaT=function(t,v){if(t==='f'){if(!v||seen[v])return;seen[v]=1;send({t:'f',id:v})}else if(t==='c')send({t:'c',k:v})};
+var o='';try{var q=new URLSearchParams(location.search);o=q.get('utm_source')||q.get('ref')||'';if(!o&&document.referrer){var h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&!/(^|\.)animamus\.(art\.br|vercel\.app)$/.test(h))o=h}}catch(e){}
+send({t:'v',l:document.documentElement.lang==='en'?'en':'pt',o:o});
+function depth(){var d=document.documentElement,h=d.scrollHeight-innerHeight;var p=h>0?Math.round(scrollY/h*100):100;if(p>mx)mx=p}
+addEventListener('scroll',depth,{passive:true});
+var cb=document.getElementById('contato');if(cb&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ct=true;io.disconnect()}})});io.observe(cb)}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',k='';
+  if(/^mailto:/i.test(h))k='email';else if(/^tel:/i.test(h))k='telefone';else if(/wa\.me|whatsapp/i.test(h))k='whatsapp';else if(/google\.[^/]+\/maps|maps\.google|goo\.gl\/maps/i.test(h))k='mapa';else if(/instagram\.com/i.test(h))k='instagram';else if(/linkedin\.com/i.test(h))k='linkedin';else if(/vimeo\.com/i.test(h))k='vimeo';
+  if(k)send({t:'c',k:k})},true);
+function end(){if(sent)return;sent=true;depth();send({t:'e',s:Math.round((Date.now()-t0)/1000),p:mx,ct:ct?1:0})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')end()});addEventListener('pagehide',end)})();</script>
 </body>
 </html>
